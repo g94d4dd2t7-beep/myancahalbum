@@ -67,17 +67,17 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
 .right .number{right:9px}
 .edit-page{position:absolute;right:8px;top:8px;z-index:8;border:0;background:#f7eafa;color:#987cac;border-radius:20px;padding:6px 10px;font-size:10px}
 
-/* Existing collage layouts stay unchanged */
+/* Collage layouts */
 .photos{
  position:absolute;inset:0;width:100%;height:100%;display:grid;
  min-width:0;min-height:0;gap:0;overflow:hidden;z-index:1;background:#fffafd;
 }
 
-/* Pastel scrapbook photo frames */
+/* Photo frames: 1pt outline, small inset */
 .photos .photo-frame{
  position:relative;min-width:0;min-height:0;width:100%;height:100%;
  overflow:hidden;background:var(--photo-color,#f6bfd5);
- padding:7px;border:1pt solid var(--photo-color,#f6bfd5);
+ padding:3px;border:1pt solid var(--photo-color,#f6bfd5);
  border-radius:5px;box-shadow:0 2px 6px #765c7b22;
 }
 .photos .photo-frame img{
@@ -85,14 +85,22 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
  min-width:0;min-height:0;border-radius:2px;
 }
 
-/* Small hand-drawn corner decorations */
+/* Fixed-size illustrated doodles */
 .photo-doodles{
- position:absolute;inset:0;width:100%;height:100%;
- z-index:4;pointer-events:none;overflow:hidden;
+ position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden;
 }
+.photo-doodles .doodle-corner{
+ position:absolute;width:34px;height:34px;display:block;
+}
+.photo-doodles .doodle-corner svg{
+ display:block;width:100%;height:100%;overflow:visible;
+}
+.photo-doodles .top-left{top:2px;left:2px}
+.photo-doodles .top-right{top:2px;right:2px;transform:scaleX(-1)}
+.photo-doodles .bottom-left{bottom:2px;left:2px;transform:scaleY(-1)}
+.photo-doodles .bottom-right{bottom:2px;right:2px;transform:scale(-1)}
 .photo-doodles .line{
- fill:#fffafc;fill-opacity:.96;
- stroke:var(--doodle-color,#df91b8);
+ fill:#fffafc;fill-opacity:.96;stroke:var(--doodle-color,#df91b8);
  stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
 }
 .photo-doodles .detail{
@@ -110,33 +118,15 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
 .photos .photo-frame[data-border="dotted"]:after{border:1pt dotted white}
 .photos .photo-frame[data-border="solid"]:after{border:1pt solid white}
 .photos .photo-frame[data-border="lace"]:after{border:1pt dotted white;inset:3px}
-.photos .photo-frame[data-border="scallop"]{border-radius:24px 24px 16px 16px}
-.photos .photo-frame[data-border="scallop"] img{border-radius:18px 18px 12px 12px}
-.photos .photo-frame[data-border="cloud"]{border-radius:32px 25px 34px 24px}
-.photos .photo-frame[data-border="cloud"] img{border-radius:25px 19px 27px 18px}
-.photos .photo-frame[data-border="flower"]{border-radius:45% 45% 38% 38% / 35% 35% 45% 45%}
-.photos .photo-frame[data-border="flower"] img{border-radius:inherit}
-.photos .photo-frame[data-border="polaroid"]{padding:2px 2px 10px;background:#fff;border:1pt solid #fff}
+.photos .photo-frame[data-border="scallop"]{border-radius:5px}
+.photos .photo-frame[data-border="cloud"]{border-radius:5px}
+.photos .photo-frame[data-border="flower"]{border-radius:5px}
+.photos .photo-frame[data-border="polaroid"]{padding:3px;background:#fff;border:1pt solid #fff}
 .photos .photo-frame[data-border="polaroid"] img{border-radius:1px}
 .photos .photo-frame[data-border="polaroid"]:after{display:none}
-.photos .photo-frame[data-border="ribbon"]{border-radius:20px}
-.photos .photo-frame[data-border="ribbon"]:after{border:1pt dashed white;border-radius:18px}
+.photos .photo-frame[data-border="ribbon"]{border-radius:5px}
+.photos .photo-frame[data-border="ribbon"]:after{border:1pt dashed white;border-radius:3px}
 .photos .photo-frame[data-border="sparkle"]:after{border:1pt dotted white;box-shadow:inset 0 0 0 1px #ffffff66}
-
-/* Same neat rectangular scrapbook frame on every photo size */
-.photos .photo-frame,
-.photos .photo-frame[data-border]{
- border-radius:5px !important;
- padding:7px !important;
-}
-.photos .photo-frame img,
-.photos .photo-frame[data-border] img{
- border-radius:2px !important;
-}
-.photos .photo-frame[data-border="polaroid"]{
- padding:7px 7px 10px !important;
- background:#fff !important;
-}
 
 .photos .empty{
  grid-area:1/1/-1/-1;display:flex;align-items:center;justify-content:center;
@@ -145,7 +135,7 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
  border:1pt dashed #e8d9eb;
 }
 
-/* Different collage cuts; unchanged */
+/* Collage cuts */
 .photos.layout-full{grid-template:1fr/1fr}
 .photos.layout-vertical{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
 .photos.layout-horizontal{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
@@ -215,7 +205,7 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
 .small-note{font-size:11px;color:#ad99b8;line-height:1.5}
 .photo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 .photo-item{min-width:0;padding:7px;border:1px solid #eaddec;border-radius:12px;background:#fff}
-.photo-thumb{position:relative;height:120px;padding:7px;border:1pt solid var(--thumb-color,#f6bfd5);border-radius:5px;overflow:hidden}
+.photo-thumb{position:relative;height:120px;padding:3px;border:1pt solid var(--thumb-color,#f6bfd5);border-radius:5px;overflow:hidden}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .photo-thumb[data-border="stitched"]:after,.photo-thumb[data-border="dotted"]:after{content:"";position:absolute;inset:2px;border:1pt dashed rgba(105,75,104,.7);pointer-events:none}
 .photo-thumb[data-border="dotted"]:after{border-style:dotted}
@@ -229,7 +219,7 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
 .photo-thumb,
 .photo-thumb[data-border]{
  border-radius:5px !important;
- padding:7px !important;
+ padding:3px !important;
 }
 .photo-thumb img,
 .photo-thumb[data-border] img{
@@ -256,20 +246,20 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
  .page{padding:5px 4px}
  .date{font-size:10px;top:12px;padding:4px 7px}
  .caption{font-size:10px;bottom:12px;padding:4px 7px}
- .photos .photo-frame{padding:5px}
- .photos .photo-frame:after{inset:3px}
+ .photos .photo-frame{padding:3px}
+ .photos .photo-frame:after{inset:2px}
  .controls{gap:7px}
  .controls .btn{min-width:80px}
  .photo-list{grid-template-columns:1fr 1fr}
  .photo-thumb{height:95px;padding:2px}
 }
 
-/* Keep the border consistent in every collage position and photo size */
+/* Consistent 1pt outline on mobile */
 @media(max-width:520px){
  .photos .photo-frame,
- .photos .photo-frame[data-border]{padding:5px !important}
+ .photos .photo-frame[data-border]{padding:3px !important}
  .photo-thumb,
- .photo-thumb[data-border]{padding:5px !important}
+ .photo-thumb[data-border]{padding:3px !important}
 }
 </style>
 </head>
@@ -458,7 +448,7 @@ function pageHTML(index){
  </div>`;
 }
 
-/* Small hand-drawn illustrations */
+/* Hand-drawn illustrations, each in its own fixed-size square */
 function doodleMarkup(theme,color){
  if(!theme||theme==='none')return '';
  const drawings={
@@ -473,12 +463,8 @@ function doodleMarkup(theme,color){
   bunny:`<g class="line"><path d="M18 27 Q5 0 17 4 Q28 8 25 27 M32 27 Q29 3 41 6 Q51 12 39 30"/><ellipse cx="28" cy="40" rx="17" ry="15"/><circle cx="22" cy="38" r="2" class="dot"/><circle cx="34" cy="38" r="2" class="dot"/><path d="M26 43 Q28 46 30 43 M28 46 Q24 51 21 47 M28 46 Q32 51 35 47 M54 52 Q61 40 70 49 Q74 61 62 63 Q50 63 54 52Z"/></g>`
  };
  const art=drawings[theme]||drawings.floral;
- return `<svg class="photo-doodles" viewBox="0 0 100 100" preserveAspectRatio="none" style="--doodle-color:${color}" aria-hidden="true">
- <g transform="translate(1 1) scale(.18)">${art}</g>
- <g transform="translate(99 1) scale(-.18 .18)">${art}</g>
- <g transform="translate(1 99) scale(.18 -.18)">${art}</g>
- <g transform="translate(99 99) scale(-.18 -.18)">${art}</g>
- </svg>`;
+ const sticker=(className)=>`<span class="doodle-corner ${className}"><svg viewBox="0 0 85 85" preserveAspectRatio="xMidYMid meet" style="--doodle-color:${color}" aria-hidden="true">${art}</svg></span>`;
+ return `<div class="photo-doodles" aria-hidden="true">${sticker('top-left')}${sticker('top-right')}${sticker('bottom-left')}${sticker('bottom-right')}</div>`;
 }
 
 function render(){
