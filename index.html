@@ -61,12 +61,34 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .number{position:absolute;z-index:33;bottom:7px;font-size:10px;color:#a58cae}
 .left .number{left:9px}
 .right .number{right:9px}
- /* PAGE NUMBERS: FIX FLIP POSITION */
-.flip.next .flip-face.front .page-inner .number,
-.flip.next .flip-face.back .page-inner .number {
+/* PAGE NUMBERS: CORRECT POSITION ON BOTH SIDES OF FLIP */
+
+/* Forward flip: front is right, back becomes left */
+.flip.next .flip-face.front .number {
   right: 9px !important;
   left: auto !important;
-  bottom: 7px !important;
+}
+
+.flip.next .flip-face.back .number {
+  left: 9px !important;
+  right: auto !important;
+}
+
+/* Cover opening: the first page is on the right */
+.flip.next.cover-turn .flip-face.back .number {
+  right: 9px !important;
+  left: auto !important;
+}
+
+/* Backward flip: front is left, back becomes right */
+.flip.prev .flip-face.front .number {
+  left: 9px !important;
+  right: auto !important;
+}
+
+.flip.prev .flip-face.back .number {
+  right: 9px !important;
+  left: auto !important;
 }
 
 .flip.prev .flip-face.front .page-inner .number,
@@ -631,7 +653,7 @@ function turnPage(dir){
   document.getElementById('prevBack').innerHTML=pageHTML(spread-1);
  }
 
- flip.className='flip '+dir;
+ flip.className='flip '+dir+(next&&spread===-1?' cover-turn':'');
  void flip.offsetWidth;
  flip.classList.add('go');
 
