@@ -633,7 +633,6 @@ function render(){
  document.getElementById('nextBtn').disabled=spread>=22;
 }
 
-
 /* PAGE FLIPPING */
 async function turnPage(dir){
  if(turning)return;
@@ -668,26 +667,30 @@ async function turnPage(dir){
   images.map(img=>img.decode().catch(()=>{}))
  );
 
- /* START ANIMATION ON A CLEAN FRAME */
- await new Promise(resolve=>requestAnimationFrame(()=>{
-  requestAnimationFrame(resolve);
- }));
 
- flip.addEventListener('animationend',function(e){
+/* START ANIMATION ON A CLEAN FRAME */
+await new Promise(resolve=>requestAnimationFrame(()=>{
+  requestAnimationFrame(resolve);
+}));
+
+flip.addEventListener('animationend',function(e){
   if(e.target!==flip)return;
 
   if(next&&spread===-1)spread=0;
   else if(!next&&spread===0)spread=-1;
   else spread+=next?2:-2;
 
+  /* UPDATE THE PAGES BEHIND THE FLIP FIRST */
+  render();
+
+  /* HIDE THE FLIP AFTER THE NEW PAGES ARE READY */
   flip.className='flip '+dir;
   flip.style.willChange='auto';
 
   turning=false;
-  render();
- },{once:true});
+},{once:true});
 
- flip.classList.add('go');
+flip.classList.add('go');
 }
 
 /* EDITOR */
