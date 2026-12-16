@@ -33,7 +33,7 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
 .btn.primary{background:linear-gradient(110deg,#e5a5c6,#b99bdb);color:white;border:0}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 
-/* Keep the entire album group centered and close together */
+/* Centered album */
 .book-area{
  min-height:0;width:100%;display:flex;align-items:center;
  justify-content:center;padding:7px 10px;overflow:visible;flex:0 0 auto;
@@ -84,6 +84,14 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
  display:block;width:100%;height:100%;object-fit:cover;
  min-width:0;min-height:0;border-radius:var(--image-radius,3px);
 }
+
+/* Hand-drawn illustrated scrapbook doodles */
+.photo-doodles{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
+.photo-doodles .line{fill:#fffafc;fill-opacity:.88;stroke:var(--doodle-color,#df91b8);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.photo-doodles .detail{fill:none;stroke:var(--doodle-color,#df91b8);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.photo-doodles .dot{fill:var(--doodle-color,#df91b8);stroke:none}
+.photo-frame[data-doodle="none"] .photo-doodles{display:none}
+
 .photos .photo-frame:after{
  content:"";position:absolute;inset:2px;pointer-events:none;z-index:2;border-radius:inherit;
 }
@@ -195,6 +203,10 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
 .photo-thumb[data-border="ribbon"]{border-radius:20px}
 .photo-controls{display:grid;gap:5px;margin-top:7px}
 .photo-controls label{font-size:10px;color:#987da7}
+.photo-controls .doodle-heading{margin-top:6px;padding-top:8px;border-top:1px dashed #eaddec;color:#b17fae;font-weight:700}
+.doodle-preview{height:58px;border-radius:9px;background:#fff8fc;border:1px solid #f0dfeb;display:flex;align-items:center;justify-content:center;margin-top:4px;overflow:hidden}
+.doodle-preview svg{width:100%;height:100%}
+.doodle-help{font-size:10px;color:#ad99b8;line-height:1.4}
 .photo-controls select{width:100%;padding:7px;border:1px solid #eaddec;border-radius:7px;background:#fffafd;color:#806a98;font-size:11px}
 .photo-color-row{display:flex;align-items:center;gap:6px}
 .photo-color-row input[type=color]{width:40px;height:30px;padding:2px;border:1px solid #eaddec;border-radius:7px}
@@ -322,6 +334,15 @@ const photoColors=[
  '#d9c6f2','#f4c6b5','#c5e5e7','#f2c7df'
 ];
 
+const doodleThemes=[
+ ['none','No doodles'],['floral','Flower garden'],['hearts','Hearts & bows'],
+ ['ribbon','Ribbon bows'],['fruit','Strawberries & cherries'],
+ ['sweets','Ice cream & sweets'],['sparkles','Stars & sparkles'],
+ ['garden','Carrots & mushrooms'],['teddy','Teddy bears'],
+ ['bunny','Bunnies & little paws']
+];
+const doodleColors=['#e99abb','#b99bd9','#91bfa0','#e7b66f','#9bb9e8','#d88b83','#b58b9d','#8ebfc1'];
+
 let pages=[];
 let spread=0;
 let editingIndex=0;
@@ -340,7 +361,9 @@ function normalizePhoto(photo,i){
   src:photo.src||photo.data||'',
   border:photoBorders.some(x=>x[0]===photo.border)?photo.border:'stitched',
   color:photo.color||fallback.color,
-  shape:photoShapes.some(x=>x[0]===photo.shape)?photo.shape:'square'
+  shape:photoShapes.some(x=>x[0]===photo.shape)?photo.shape:'square',
+  doodle:doodleThemes.some(x=>x[0]===photo.doodle)?photo.doodle:'floral',
+  doodleColor:photo.doodleColor||doodleColors[i%doodleColors.length]
  };
 }
 
@@ -382,7 +405,7 @@ function pageHTML(index){
  const photoContent=pics.length?pics.map((raw,i)=>{
   const photo=normalizePhoto(raw,i);
   const radius=photoShapes.find(x=>x[0]===photo.shape)?.[2]||'8px';
-  return `<div class="photo-frame" data-border="${photo.border}" style="--photo-color:${photo.color};--photo-radius:${radius};--image-radius:${radius}"><img src="${photo.src}" alt="Memory photo"></div>`;
+  return `<div class="photo-frame" data-border="${photo.border}" data-doodle="${photo.doodle}" style="--photo-color:${photo.color};--photo-radius:${radius};--image-radius:${radius};--doodle-color:${photo.doodleColor}"><img src="${photo.src}" alt="Memory photo">${doodleMarkup(photo.doodle,photo.doodleColor)}</div>`;
  }).join(''):'<div class="empty">your memory goes here ♡</div>';
 
  return `<div class="page-inner">
@@ -391,6 +414,29 @@ function pageHTML(index){
   ${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}
   <div class="number">${index+1}</div>
  </div>`;
+}
+
+/* Small hand-drawn illustrations, repeated around each photo */
+function doodleMarkup(theme,color){
+ if(!theme||theme==='none')return '';
+ const drawings={
+  floral:`<g class="line"><path d="M12 54 Q17 38 30 26 Q39 19 45 10"/><path d="M22 38 Q9 31 9 22 Q21 21 26 34 M29 28 Q41 27 45 17 Q33 14 29 28"/><g transform="translate(48 12)"><ellipse cy="-7" rx="4" ry="7"/><ellipse cy="7" rx="4" ry="7"/><ellipse cx="-7" rx="7" ry="4"/><ellipse cx="7" rx="7" ry="4"/><circle r="3" class="dot"/></g><path d="M53 55 Q60 43 72 40 M58 49 Q49 42 48 34 M64 45 Q73 34 79 37"/></g>`,
+  hearts:`<g class="line"><path d="M8 25 C-2 12 13 4 22 16 C31 3 45 13 33 26 L22 37Z"/><path d="M51 52 C41 41 53 33 61 43 C69 33 80 42 69 54 L61 63Z"/><path d="M47 12 Q54 4 61 12 Q68 4 75 12 Q75 21 61 29 Q47 21 47 12Z"/><path d="M13 59 Q19 52 25 59 Q31 52 37 59 Q37 67 25 73 Q13 67 13 59Z"/></g>`,
+  ribbon:`<g class="line"><path d="M25 24 C8 3 2 29 20 32 L29 26 L38 32 C56 29 50 3 33 24 L29 29Z"/><circle cx="29" cy="27" r="4"/><path d="M26 31 L15 54 Q26 49 29 65 L33 31 M51 51 Q59 39 72 47 Q74 58 58 63Z"/></g>`,
+  fruit:`<g class="line"><path d="M15 29 Q7 18 16 12 Q25 8 29 19 Q37 9 45 17 Q50 27 36 46 Q27 57 20 44Z"/><path d="M29 19 Q25 6 37 5 M30 15 Q42 2 46 11 Q39 19 30 15Z"/><path d="M20 29 l1 2 M31 34 l1 2 M25 42 l1 2 M57 47 C47 37 58 29 65 39 C72 29 83 37 73 48 L65 57Z"/><path d="M65 37 Q61 27 70 25"/></g>`,
+  sweets:`<g class="line"><path d="M12 31 Q10 19 22 18 Q31 8 40 19 Q51 20 46 32Z"/><path d="M17 31 L42 31 L36 58 L24 58Z"/><path d="M19 39 L40 39 M22 48 L38 48 M55 13 Q64 7 72 14 L68 26 Q62 32 57 25Z"/><path d="M55 13 L49 7 M72 14 L78 8 M57 25 L51 31 M68 25 L74 31"/></g>`,
+  sparkles:`<g class="line"><path d="M25 5 L29 20 L44 24 L29 28 L25 44 L21 28 L6 24 L21 20Z"/><path d="M62 39 L65 49 L75 52 L65 55 L62 65 L59 55 L49 52 L59 49Z"/><path d="M54 7 L56 13 L62 15 L56 17 L54 23 L52 17 L46 15 L52 13Z"/><path d="M13 51 L15 57 L21 59 L15 61 L13 67 L11 61 L5 59 L11 57Z"/></g>`,
+  garden:`<g class="line"><path d="M18 25 Q8 12 21 7 Q34 6 32 22 Q31 32 23 42 L18 58 L12 57 L18 40Z"/><path d="M21 13 Q13 2 8 11 Q11 20 21 17 M25 13 Q33 2 39 10 Q35 19 25 17"/><path d="M48 43 Q46 29 59 26 Q72 29 69 43Z"/><path d="M45 43 Q59 39 72 43 L69 57 Q59 63 49 57Z"/><circle cx="56" cy="39" r="2"/><circle cx="64" cy="38" r="2"/></g>`,
+  teddy:`<g class="line"><circle cx="28" cy="31" r="17"/><circle cx="15" cy="17" r="8"/><circle cx="41" cy="17" r="8"/><circle cx="22" cy="29" r="2.2" class="dot"/><circle cx="34" cy="29" r="2.2" class="dot"/><ellipse cx="28" cy="37" rx="6" ry="4"/><path d="M26 36 Q28 39 30 36 M53 53 Q46 43 55 37 Q64 32 71 42 Q77 52 66 60 L59 64Z"/></g>`,
+  bunny:`<g class="line"><path d="M18 27 Q5 0 17 4 Q28 8 25 27 M32 27 Q29 3 41 6 Q51 12 39 30"/><ellipse cx="28" cy="40" rx="17" ry="15"/><circle cx="22" cy="38" r="2" class="dot"/><circle cx="34" cy="38" r="2" class="dot"/><path d="M26 43 Q28 46 30 43 M28 46 Q24 51 21 47 M28 46 Q32 51 35 47 M54 52 Q61 40 70 49 Q74 61 62 63 Q50 63 54 52Z"/></g>`
+ };
+ const art=drawings[theme]||drawings.floral;
+ return `<svg class="photo-doodles" viewBox="0 0 100 100" preserveAspectRatio="none" style="--doodle-color:${color}" aria-hidden="true">
+ <g transform="translate(1 1) scale(.62)">${art}</g>
+ <g transform="translate(99 1) scale(-.62 .62)">${art}</g>
+ <g transform="translate(1 99) scale(.62 -.62)">${art}</g>
+ <g transform="translate(99 99) scale(-.62 -.62)">${art}</g>
+ </svg>`;
 }
 
 function render(){
@@ -459,6 +505,17 @@ function showPhotoList(){
     <select onchange="setPhotoShape(${i},this.value)">
      ${photoShapes.map(([id,name])=>`<option value="${id}" ${photo.shape===id?'selected':''}>${name}</option>`).join('')}
     </select>
+    <label class="doodle-heading">♡ Illustrated doodle pattern</label>
+    <select onchange="setPhotoDoodle(${i},this.value)">
+     ${doodleThemes.map(([id,name])=>`<option value="${id}" ${photo.doodle===id?'selected':''}>${name}</option>`).join('')}
+    </select>
+    <label>Doodle color</label>
+    <div class="photo-color-row">
+     <input type="color" value="${photo.doodleColor}" onchange="setPhotoDoodleColor(${i},this.value)">
+     <span class="small-note">Color of the drawings</span>
+    </div>
+    <div class="doodle-preview">${doodleMarkup(photo.doodle,photo.doodleColor)}</div>
+    <div class="doodle-help">Tiny illustrated stickers around this photo's corners.</div>
    </div>
    <button class="remove-photo" type="button" onclick="removePhoto(${i})">Remove photo ×</button>
   </div>`;
@@ -475,6 +532,14 @@ function setPhotoColor(i,value){
 }
 function setPhotoShape(i,value){
  pages[editingIndex].photos[i].shape=value;
+ showPhotoList();
+}
+function setPhotoDoodle(i,value){
+ pages[editingIndex].photos[i].doodle=value;
+ showPhotoList();
+}
+function setPhotoDoodleColor(i,value){
+ pages[editingIndex].photos[i].doodleColor=value;
  showPhotoList();
 }
 
@@ -517,7 +582,9 @@ document.getElementById('photoInput').addEventListener('change',async function()
     src:await resizeImage(file),
     border:'stitched',
     color:photoColors[current.length%photoColors.length],
-    shape:'square'
+    shape:'square',
+    doodle:'floral',
+    doodleColor:doodleColors[current.length%doodleColors.length]
    });
    showPhotoList();
   }catch(e){
