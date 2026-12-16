@@ -41,8 +41,8 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 @keyframes turnNext{to{transform:rotateY(-180deg)}}
 @keyframes turnPrev{to{transform:rotateY(180deg)}}
 
-/* SINGLE-PAGE FRONT COVER */
-.book.cover-mode{width:min(390px,calc((100svh - 240px)*.75),88vw);aspect-ratio:3/4;grid-template-columns:1fr}
+/* ONE CENTERED FRONT COVER, SAME SIZE AS ONE INSIDE PAGE */
+.book.cover-mode{width:min(480px,calc((100svh - 210px)*.75),50vw);aspect-ratio:3/4;grid-template-columns:1fr}
 .book.cover-mode .page.left{display:none}
 .book.cover-mode .page.right{grid-column:1;border-radius:9px;box-shadow:0 8px 18px #78628a20}
 .book.cover-mode .book-shadow{display:none}
@@ -154,7 +154,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 @media(max-width:520px){
  header{padding-top:4px}.toolbar{gap:6px;padding:7px}.btn{padding:9px 12px;font-size:11px}
  .book-area{padding:5px}.book:not(.cover-mode){width:min(100%,calc((100svh - 190px)*1.5));aspect-ratio:3/2}
- .book.cover-mode{width:min(310px,calc((100svh - 225px)*.75),84vw);aspect-ratio:3/4}
+ .book.cover-mode{width:min(50vw,calc((100svh - 190px)*.75),310px);aspect-ratio:3/4}
  .page{padding:5px 4px}.date{font-size:10px;top:12px;padding:4px 7px}.caption{font-size:10px;bottom:12px;padding:4px 7px}
  .doodle-sticker{width:19px;height:19px}.photo-list{grid-template-columns:1fr 1fr}
  .controls{gap:5px}.controls .btn{min-width:75px}
@@ -189,7 +189,6 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 <div class="hint">Flip the cover to begin your memories ♡</div>
 <footer>made with love ♡</footer>
 
-<!-- COVER EDITOR -->
 <div class="modal" id="coverEditor">
  <div class="modal-box">
   <h2>Edit your front cover ♡</h2>
@@ -200,7 +199,6 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  </div>
 </div>
 
-<!-- PAGE EDITOR -->
 <div class="modal" id="editor">
  <div class="modal-box">
   <h2>Edit your page ♡</h2>
@@ -308,7 +306,9 @@ function iconSVG(t){
 function sticker(t,pos){return `<span class="doodle-sticker ${pos}">${iconSVG(t)}</span>`}
 function doodleMarkup(theme){
  if(!theme||theme==='none')return '';
- const corners=theme==='mix'?['fruit','flower','flower','fruit']:[theme,theme,theme,theme];
+ const partners={mix:'flower',star:'flower',heart:'bow',flower:'fruit',bow:'heart',fruit:'flower',sweet:'star',carrot:'flower',bunny:'flower',teddy:'heart',envelope:'heart',music:'star'};
+ const second=partners[theme]||'flower';
+ const corners=[theme,second,second,theme];
  const positions=['tl','tr','br','bl'];
  return `<div class="photo-doodles">${corners.map((t,i)=>sticker(t,positions[i])).join('')}</div>`;
 }
@@ -320,7 +320,7 @@ function pageHTML(index){
   const ph=normalizePhoto(raw,i);
   return `<div class="photo-frame" data-border="${ph.border}" data-doodle="${ph.doodle}" style="--pc:${ph.color}"><img src="${ph.src}" alt="Memory photo">${doodleMarkup(ph.doodle)}</div>`;
  }).join(''):'<div class="empty">your memory goes here ♡</div>';
- return `<div class="page-inner"><div class="photos layout-${p.layout}">${content}</div>${p.date?`<div class="date">${esc(p.date)}</div>`:''}${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="number">${index}</div></div>`;
+ return `<div class="page-inner"><div class="photos layout-${p.layout}">${content}</div>${p.date?`<div class="date">${esc(p.date)}</div>`:''}${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="number">${index+1}</div></div>`;
 }
 function render(){
  const book=document.getElementById('book');
@@ -335,30 +335,28 @@ function render(){
  }else{
   left.innerHTML=`<button class="edit-page" onclick="openEditor(${spread})">edit ✎</button>${pageHTML(spread)}`;
   right.innerHTML=`<button class="edit-page" onclick="openEditor(${spread+1})">edit ✎</button>${pageHTML(spread+1)}`;
-  document.getElementById('pageInfo').textContent=`Pages ${spread}–${spread+1} / 24`;
+  document.getElementById('pageInfo').textContent=`Pages ${spread+1}–${spread+2} / 24`;
   document.getElementById('nextBtn').textContent='Next →';
   document.querySelector('.hint').textContent='24 little pages filled with memories ♡';
  }
  document.getElementById('prevBtn').disabled=spread===-1;
- document.getElementById('nextBtn').disabled=spread>=23;
+ document.getElementById('nextBtn').disabled=spread>=22;
 }
 function turnPage(dir){
  if(turning)return;
- if(dir==='next'&&spread>=23)return;
+ if(dir==='next'&&spread>=22)return;
  if(dir==='prev'&&spread===-1)return;
  turning=true;
  const next=dir==='next',flip=document.getElementById(next?'flipNext':'flipPrev');
- const book=document.getElementById('book');
  if(next&&spread===-1){
   document.getElementById('nextFront').innerHTML=coverHTML();
-  document.getElementById('nextBack').innerHTML='<div class="page-inner blank"></div>';
-  book.classList.remove('cover-mode');
+  document.getElementById('nextBack').innerHTML=pageHTML(0);
  }else if(next){
   document.getElementById('nextFront').innerHTML=pageHTML(spread+1);
   document.getElementById('nextBack').innerHTML=pageHTML(spread+2);
- }else if(spread===1){
-  document.getElementById('prevFront').innerHTML=pageHTML(1);
-  document.getElementById('prevBack').innerHTML='<div class="page-inner blank"></div>';
+ }else if(spread===0){
+  document.getElementById('prevFront').innerHTML=pageHTML(0);
+  document.getElementById('prevBack').innerHTML=coverHTML();
  }else{
   document.getElementById('prevFront').innerHTML=pageHTML(spread);
   document.getElementById('prevBack').innerHTML=pageHTML(spread-1);
@@ -367,7 +365,9 @@ function turnPage(dir){
  void flip.offsetWidth;
  flip.classList.add('go');
  setTimeout(()=>{
-  spread+=next?2:-2;
+  if(next&&spread===-1)spread=0;
+  else if(!next&&spread===0)spread=-1;
+  else spread+=next?2:-2;
   flip.className='flip '+dir;
   turning=false;
   render();
