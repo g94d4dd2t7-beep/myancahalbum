@@ -67,28 +67,38 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
 .right .number{right:9px}
 .edit-page{position:absolute;right:8px;top:8px;z-index:8;border:0;background:#f7eafa;color:#987cac;border-radius:20px;padding:6px 10px;font-size:10px}
 
-/* Full-page 3:4 collage */
+/* Existing collage layouts stay unchanged */
 .photos{
  position:absolute;inset:0;width:100%;height:100%;display:grid;
  min-width:0;min-height:0;gap:0;overflow:hidden;z-index:1;background:#fffafd;
 }
 
-/* Thin 1pt individual photo borders */
+/* Pastel scrapbook photo frames */
 .photos .photo-frame{
  position:relative;min-width:0;min-height:0;width:100%;height:100%;
  overflow:hidden;background:var(--photo-color,#f6bfd5);
- padding:2px;border:1pt solid var(--photo-color,#f6bfd5);
- border-radius:var(--photo-radius,8px);box-shadow:0 2px 6px #765c7b22;
+ padding:7px;border:1pt solid var(--photo-color,#f6bfd5);
+ border-radius:5px;box-shadow:0 2px 6px #765c7b22;
 }
 .photos .photo-frame img{
  display:block;width:100%;height:100%;object-fit:cover;
- min-width:0;min-height:0;border-radius:var(--image-radius,3px);
+ min-width:0;min-height:0;border-radius:2px;
 }
 
-/* Hand-drawn illustrated scrapbook doodles */
-.photo-doodles{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
-.photo-doodles .line{fill:#fffafc;fill-opacity:.88;stroke:var(--doodle-color,#df91b8);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.photo-doodles .detail{fill:none;stroke:var(--doodle-color,#df91b8);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Small hand-drawn corner decorations */
+.photo-doodles{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:4;pointer-events:none;overflow:hidden;
+}
+.photo-doodles .line{
+ fill:#fffafc;fill-opacity:.96;
+ stroke:var(--doodle-color,#df91b8);
+ stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;
+}
+.photo-doodles .detail{
+ fill:none;stroke:var(--doodle-color,#df91b8);
+ stroke-width:2;stroke-linecap:round;stroke-linejoin:round;
+}
 .photo-doodles .dot{fill:var(--doodle-color,#df91b8);stroke:none}
 .photo-frame[data-doodle="none"] .photo-doodles{display:none}
 
@@ -113,6 +123,21 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
 .photos .photo-frame[data-border="ribbon"]:after{border:1pt dashed white;border-radius:18px}
 .photos .photo-frame[data-border="sparkle"]:after{border:1pt dotted white;box-shadow:inset 0 0 0 1px #ffffff66}
 
+/* Same neat rectangular scrapbook frame on every photo size */
+.photos .photo-frame,
+.photos .photo-frame[data-border]{
+ border-radius:5px !important;
+ padding:7px !important;
+}
+.photos .photo-frame img,
+.photos .photo-frame[data-border] img{
+ border-radius:2px !important;
+}
+.photos .photo-frame[data-border="polaroid"]{
+ padding:7px 7px 10px !important;
+ background:#fff !important;
+}
+
 .photos .empty{
  grid-area:1/1/-1/-1;display:flex;align-items:center;justify-content:center;
  width:100%;height:100%;aspect-ratio:3/4;background:#fdf9fd;
@@ -120,7 +145,7 @@ h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0
  border:1pt dashed #e8d9eb;
 }
 
-/* Different collage cuts; every page remains 3:4 */
+/* Different collage cuts; unchanged */
 .photos.layout-full{grid-template:1fr/1fr}
 .photos.layout-vertical{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
 .photos.layout-horizontal{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
@@ -190,8 +215,8 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
 .small-note{font-size:11px;color:#ad99b8;line-height:1.5}
 .photo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 .photo-item{min-width:0;padding:7px;border:1px solid #eaddec;border-radius:12px;background:#fff}
-.photo-thumb{position:relative;height:120px;padding:2px;border:1pt solid var(--thumb-color,#f6bfd5);border-radius:var(--thumb-radius,8px);overflow:hidden}
-.photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.photo-thumb{position:relative;height:120px;padding:7px;border:1pt solid var(--thumb-color,#f6bfd5);border-radius:5px;overflow:hidden}
+.photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .photo-thumb[data-border="stitched"]:after,.photo-thumb[data-border="dotted"]:after{content:"";position:absolute;inset:2px;border:1pt dashed rgba(105,75,104,.7);pointer-events:none}
 .photo-thumb[data-border="dotted"]:after{border-style:dotted}
 .photo-thumb[data-border="double"]:after{content:"";position:absolute;inset:2px;border:1pt double white;pointer-events:none}
@@ -201,6 +226,15 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
 .photo-thumb[data-border="flower"]{border-radius:45% 45% 38% 38% / 35% 35% 45% 45%}
 .photo-thumb[data-border="polaroid"]{border:1pt solid white}
 .photo-thumb[data-border="ribbon"]{border-radius:20px}
+.photo-thumb,
+.photo-thumb[data-border]{
+ border-radius:5px !important;
+ padding:7px !important;
+}
+.photo-thumb img,
+.photo-thumb[data-border] img{
+ border-radius:2px !important;
+}
 .photo-controls{display:grid;gap:5px;margin-top:7px}
 .photo-controls label{font-size:10px;color:#987da7}
 .photo-controls .doodle-heading{margin-top:6px;padding-top:8px;border-top:1px dashed #eaddec;color:#b17fae;font-weight:700}
@@ -222,12 +256,20 @@ footer{text-align:center;padding:3px 10px;color:#ad99b8;font-size:11px;flex:0 0 
  .page{padding:5px 4px}
  .date{font-size:10px;top:12px;padding:4px 7px}
  .caption{font-size:10px;bottom:12px;padding:4px 7px}
- .photos .photo-frame{padding:2px}
- .photos .photo-frame:after{inset:2px}
+ .photos .photo-frame{padding:5px}
+ .photos .photo-frame:after{inset:3px}
  .controls{gap:7px}
  .controls .btn{min-width:80px}
  .photo-list{grid-template-columns:1fr 1fr}
  .photo-thumb{height:95px;padding:2px}
+}
+
+/* Keep the border consistent in every collage position and photo size */
+@media(max-width:520px){
+ .photos .photo-frame,
+ .photos .photo-frame[data-border]{padding:5px !important}
+ .photo-thumb,
+ .photo-thumb[data-border]{padding:5px !important}
 }
 </style>
 </head>
@@ -416,7 +458,7 @@ function pageHTML(index){
  </div>`;
 }
 
-/* Small hand-drawn illustrations, repeated around each photo */
+/* Small hand-drawn illustrations */
 function doodleMarkup(theme,color){
  if(!theme||theme==='none')return '';
  const drawings={
@@ -432,10 +474,10 @@ function doodleMarkup(theme,color){
  };
  const art=drawings[theme]||drawings.floral;
  return `<svg class="photo-doodles" viewBox="0 0 100 100" preserveAspectRatio="none" style="--doodle-color:${color}" aria-hidden="true">
- <g transform="translate(1 1) scale(.62)">${art}</g>
- <g transform="translate(99 1) scale(-.62 .62)">${art}</g>
- <g transform="translate(1 99) scale(.62 -.62)">${art}</g>
- <g transform="translate(99 99) scale(-.62 -.62)">${art}</g>
+ <g transform="translate(1 1) scale(.18)">${art}</g>
+ <g transform="translate(99 1) scale(-.18 .18)">${art}</g>
+ <g transform="translate(1 99) scale(.18 -.18)">${art}</g>
+ <g transform="translate(99 99) scale(-.18 -.18)">${art}</g>
  </svg>`;
 }
 
