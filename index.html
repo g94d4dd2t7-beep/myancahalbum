@@ -9,12 +9,8 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 :root {
-  --pink:#e9a9c8;
-  --rose:#d98fb7;
-  --lav:#c7afe8;
-  --purple:#a38acb;
-  --dark:#765c7b;
   --paper:#fffdfd;
+  --dark:#765c7b;
 }
 * {box-sizing:border-box}
 body {
@@ -24,16 +20,17 @@ body {
   color:var(--dark);
   background-color:#fcf5f9;
   background-image:
-    radial-gradient(circle,rgba(219,165,202,.32) 2px,transparent 2.5px),
-    radial-gradient(circle,rgba(187,165,220,.30) 2px,transparent 2.5px),
-    linear-gradient(135deg,rgba(252,233,241,.55),rgba(238,228,248,.55));
+    radial-gradient(circle,rgba(219,165,202,.25) 2px,transparent 2.5px),
+    radial-gradient(circle,rgba(187,165,220,.24) 2px,transparent 2.5px),
+    linear-gradient(135deg,#fcf5f9,#f7f0fa);
   background-size:28px 28px,28px 28px,100% 100%;
   background-position:0 0,14px 14px,0 0;
   background-attachment:fixed;
 }
 button,input,textarea,select {font:inherit}
 button {cursor:pointer}
-header {text-align:center;padding:27px 12px 10px}
+
+header {text-align:center;padding:25px 12px 8px}
 h1 {
   font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;
   color:#c17fa8;
@@ -51,7 +48,7 @@ h1 {
   justify-content:center;
   gap:8px;
   flex-wrap:wrap;
-  padding:15px;
+  padding:13px;
 }
 .btn {
   border:1px solid #ead5e8;
@@ -69,18 +66,17 @@ h1 {
 .btn:disabled {opacity:.35;cursor:not-allowed}
 
 .book-area {
-  min-height:calc(100svh - 245px);
+  min-height:calc(100svh - 230px);
   display:flex;
   align-items:center;
   justify-content:center;
-  padding:20px 12px;
+  padding:12px;
   overflow:hidden;
 }
 .book {
   width:min(960px,100%);
   aspect-ratio:3 / 2;
   height:auto;
-  min-height:0;
   margin:auto;
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -94,7 +90,7 @@ h1 {
   min-height:0;
   background:var(--paper);
   overflow:hidden;
-  padding:clamp(12px,2.5vw,26px);
+  padding:clamp(9px,1.5vw,16px);
   border:1px solid #eee4ef;
 }
 .page.left {
@@ -105,21 +101,25 @@ h1 {
   border-radius:0 9px 9px 0;
   box-shadow:inset 8px 0 12px -12px #745d82;
 }
+
+/* Each individual page is portrait 3:4.
+   The collage fills the entire page canvas. */
 .page-inner {
-  height:100%;
-  display:flex;
-  flex-direction:column;
-  min-height:0;
   position:relative;
+  width:100%;
+  height:100%;
+  min-height:0;
   isolation:isolate;
-  padding:clamp(18px,3vw,28px) 0;
+  overflow:hidden;
+  border-radius:4px;
 }
-.page-inner:before,.page-inner:after {
+.page-inner:before,
+.page-inner:after {
   content:"";
   position:absolute;
   inset:0;
   pointer-events:none;
-  z-index:3;
+  z-index:5;
 }
 .page-inner:before {
   border:var(--bw,5px) var(--bs,solid) var(--bc,#e9b4d0);
@@ -135,25 +135,12 @@ h1 {
 .border-double:before {border-style:double}
 .border-dashed:before {border-style:dashed}
 .border-dotted:before {border-style:dotted}
-.border-lace:before {
-  border-style:dotted;
-  border-radius:15px;
-}
+.border-lace:before {border-style:dotted;border-radius:15px}
 .border-vintage:before {border-style:ridge}
-.border-ribbon:before {
-  border-style:solid;
-  border-radius:18px;
-}
-.border-floral:before {
-  border-style:dashed;
-  border-radius:22px;
-}
-.border-sparkle:before {
-  border-style:dotted;
-  border-radius:5px;
-}
+.border-ribbon:before {border-radius:18px}
+.border-floral:before {border-style:dashed;border-radius:22px}
+.border-sparkle:before {border-style:dotted}
 .border-polaroid:before {
-  border-style:solid;
   border-color:#fff;
   box-shadow:inset 0 0 0 1px var(--bc);
 }
@@ -162,42 +149,53 @@ h1 {
   border-style:dashed;
   opacity:.65;
 }
-.page-inner .date,
-.page-inner .photos,
-.page-inner .caption,
-.page-inner .number {
-  position:relative;
-  z-index:1;
-}
+
+/* Date and caption sit over the full-size collage. */
 .date {
-  font:700 14px 'Playfair Display',serif;
-  font-weight:700;
-  text-align:center;
+  position:absolute;
+  z-index:4;
+  top:clamp(13px,2.5vw,23px);
+  left:50%;
+  transform:translateX(-50%);
+  max-width:80%;
+  padding:5px 12px;
+  border-radius:20px;
+  background:rgba(255,250,253,.88);
   color:#bd87ae;
-  margin-bottom:9px;
-  min-height:18px;
+  font:700 14px 'Playfair Display',serif;
+  text-align:center;
+  overflow-wrap:anywhere;
 }
 .caption {
+  position:absolute;
+  z-index:4;
+  bottom:clamp(13px,2.5vw,23px);
+  left:50%;
+  transform:translateX(-50%);
+  width:max-content;
+  max-width:82%;
+  padding:6px 12px;
+  border-radius:15px;
+  background:rgba(255,250,253,.88);
+  color:#987da7;
   font:italic 14px 'Playfair Display',serif;
   text-align:center;
-  color:#987da7;
-  padding:9px 4px 0;
-  min-height:34px;
   overflow-wrap:anywhere;
 }
 .number {
   position:absolute;
-  bottom:1px;
+  z-index:6;
+  bottom:7px;
   font-size:10px;
-  color:#c4b4ca;
+  color:#a58cae;
 }
-.left .number {left:2px}
-.right .number {right:2px}
+.left .number {left:9px}
+.right .number {right:9px}
 .edit-page {
   position:absolute;
   right:8px;
   top:8px;
-  z-index:5;
+  z-index:8;
   border:0;
   background:#f7eafa;
   color:#987cac;
@@ -205,105 +203,150 @@ h1 {
   padding:6px 10px;
   font-size:10px;
 }
-.photos {
-  flex:1;
-  min-height:0;
-  display:grid;
-  gap:7px;
-  overflow:hidden;
-}
 
-/* Scrapbook-style colored photo frames */
-.photo-frame {
-  --frame-color:#c8d9ff;
+/* Full-page 3:4 collage canvas */
+.photos {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:grid;
+  min-width:0;
+  min-height:0;
+  gap:0;
+  overflow:hidden;
+  z-index:1;
+  background:#fffafd;
+}
+.photos .photo-frame {
   position:relative;
   min-width:0;
   min-height:0;
   width:100%;
   height:100%;
-  padding:6px;
-  background:var(--frame-color);
-  border:2px solid color-mix(in srgb,var(--frame-color),#ffffff 18%);
-  box-shadow:0 2px 8px #7d638022;
   overflow:hidden;
+  background:var(--frame-color,#f6bfd5);
+  padding:var(--frame-padding,7px);
+  border:var(--frame-border,2px) solid var(--frame-edge,#fff);
+  box-shadow:0 1px 5px #765c7b20;
 }
-.photo-frame:after {
+.photos .photo-frame:after {
   content:"";
   position:absolute;
   inset:4px;
-  border:1.5px dashed rgba(116,83,105,.65);
+  border:var(--stitch-width,1.5px) dashed var(--stitch-color,rgba(116,83,105,.65));
   pointer-events:none;
   z-index:2;
 }
-.photo-frame img {
+.photos .photo-frame img {
   display:block;
   width:100%;
   height:100%;
+  object-fit:cover;
   min-width:0;
   min-height:0;
-  object-fit:cover;
-  border:0;
-  border-radius:0;
-  box-shadow:none;
-}
-.frame-pink {--frame-color:#f6bfd5}
-.frame-blue {--frame-color:#bfd3ff}
-.frame-mint {--frame-color:#c7edcf}
-.frame-yellow {--frame-color:#f8e9a9}
-.frame-lavender {--frame-color:#d9c6f2}
-.frame-peach {--frame-color:#f6d0b8}
-
-.photos.layout-polaroid .photo-frame {
-  padding:7px 7px 15px;
-}
-.photos.layout-polaroid .photo-frame:nth-child(odd) {
-  transform:rotate(-1.5deg);
-}
-.photos.layout-polaroid .photo-frame:nth-child(even) {
-  transform:rotate(1.5deg);
-}
-.photos.layout-polaroid .photo-frame:after {
-  inset:4px 4px 11px;
 }
 
-.photos:has(.empty) {
+/* Frame styles chosen in the page settings */
+.frame-scrapbook {
+  --frame-padding:7px;
+  --frame-border:2px;
+  --frame-edge:rgba(255,255,255,.75);
+  --stitch-width:1.5px;
+  --stitch-color:rgba(116,83,105,.65);
+}
+.frame-solid {
+  --frame-padding:6px;
+  --frame-border:2px;
+  --frame-edge:rgba(255,255,255,.8);
+  --stitch-width:0px;
+}
+.frame-white {
+  --frame-padding:7px;
+  --frame-border:2px;
+  --frame-edge:#fff;
+  --stitch-width:0px;
+}
+.frame-polaroid {
+  --frame-padding:7px 7px 17px;
+  --frame-border:2px;
+  --frame-edge:#fff;
+  --stitch-width:0px;
+}
+.frame-none {
+  --frame-padding:0px;
+  --frame-border:0px;
+  --frame-edge:transparent;
+  --stitch-width:0px;
+}
+.frame-none .photo-frame {box-shadow:none}
+
+.photos .empty {
+  grid-area:1 / 1 / -1 / -1;
   display:flex;
   align-items:center;
   justify-content:center;
-}
-.empty {
-  width:auto;
+  width:100%;
   height:100%;
-  max-width:100%;
   aspect-ratio:3 / 4;
-  flex:0 1 auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border:1px dashed #e8d9eb;
-  border-radius:8px;
   background:#fdf9fd;
   color:#c4afcf;
   font:20px 'Playfair Display',serif;
   text-align:center;
+  border:1px dashed #e8d9eb;
 }
 
-/* Collage cuts */
-.photos.layout-full {grid-template:1fr/1fr}
-.photos.layout-vertical {grid-template:1fr/1fr 1fr}
-.photos.layout-horizontal {grid-template:1fr 1fr/1fr}
-.photos.layout-feature-left {grid-template:1fr 1fr/1.5fr 1fr}
-.photos.layout-feature-left .photo-frame:first-child {grid-row:span 2}
-.photos.layout-feature-top {grid-template:1.4fr 1fr/1fr 1fr}
-.photos.layout-feature-top .photo-frame:first-child {grid-column:span 2}
-.photos.layout-grid {grid-template:1fr 1fr/1fr 1fr}
-.photos.layout-five {grid-template:1fr 1fr/1fr 1fr 1fr}
-.photos.layout-five .photo-frame:first-child {grid-column:span 2}
-.photos.layout-five .photo-frame:last-child {grid-column:span 2}
-.photos.layout-left-strip {grid-template:1fr/1.3fr .7fr}
-.photos.layout-right-strip {grid-template:1fr/.7fr 1.3fr}
-.photos.layout-polaroid {grid-template:1fr 1fr/1fr 1fr}
+/* Different cuts, always filling the same 3:4 canvas */
+.photos.layout-full {grid-template:1fr / 1fr}
 
+.photos.layout-vertical {
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr;
+}
+.photos.layout-horizontal {
+  grid-template-columns:1fr;
+  grid-template-rows:1fr 1fr;
+}
+.photos.layout-feature-left {
+  grid-template-columns:1.5fr 1fr;
+  grid-template-rows:1fr 1fr;
+}
+.photos.layout-feature-left .photo-frame:nth-child(1) {grid-area:1 / 1 / 3 / 2}
+.photos.layout-feature-left .photo-frame:nth-child(2) {grid-area:1 / 2 / 2 / 3}
+.photos.layout-feature-left .photo-frame:nth-child(3) {grid-area:2 / 2 / 3 / 3}
+
+.photos.layout-feature-top {
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1.35fr 1fr;
+}
+.photos.layout-feature-top .photo-frame:nth-child(1) {grid-area:1 / 1 / 2 / 3}
+.photos.layout-feature-top .photo-frame:nth-child(2) {grid-area:2 / 1 / 3 / 2}
+.photos.layout-feature-top .photo-frame:nth-child(3) {grid-area:2 / 2 / 3 / 3}
+
+.photos.layout-grid {
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+}
+.photos.layout-five {
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:1fr 1fr;
+}
+.photos.layout-five .photo-frame:nth-child(1) {grid-area:1 / 1 / 2 / 3}
+.photos.layout-five .photo-frame:nth-child(2) {grid-area:1 / 3 / 2 / 4}
+.photos.layout-five .photo-frame:nth-child(3) {grid-area:2 / 1 / 3 / 2}
+.photos.layout-five .photo-frame:nth-child(4) {grid-area:2 / 2 / 3 / 3}
+.photos.layout-five .photo-frame:nth-child(5) {grid-area:2 / 3 / 3 / 4}
+
+.photos.layout-left-strip {
+  grid-template-columns:1.3fr .7fr;
+  grid-template-rows:1fr;
+}
+.photos.layout-right-strip {
+  grid-template-columns:.7fr 1.3fr;
+  grid-template-rows:1fr;
+}
+
+/* Small layout previews inside the settings */
 .book-shadow {
   position:absolute;
   top:0;
@@ -335,18 +378,19 @@ h1 {
   background:var(--paper);
   backface-visibility:hidden;
   overflow:hidden;
-  padding:clamp(12px,2.5vw,26px);
+  padding:clamp(9px,1.5vw,16px);
   border:1px solid #eee4ef;
 }
 .flip-face.back {transform:rotateY(180deg)}
 @keyframes turnNext {to{transform:rotateY(-180deg)}}
 @keyframes turnPrev {to{transform:rotateY(180deg)}}
+
 .controls {
   display:flex;
   justify-content:center;
   align-items:center;
   gap:12px;
-  margin:15px auto 8px;
+  margin:13px auto 8px;
 }
 #pageInfo {
   font-size:12px;
@@ -358,14 +402,16 @@ h1 {
   text-align:center;
   color:#a995b5;
   font-size:11px;
-  padding:5px 12px 25px;
+  padding:5px 12px 20px;
 }
 footer {
   text-align:center;
-  padding:12px;
+  padding:10px;
   color:#ad99b8;
   font-size:11px;
 }
+
+/* Editor */
 .modal {
   display:none;
   position:fixed;
@@ -378,7 +424,7 @@ footer {
 }
 .modal.show {display:flex}
 .modal-box {
-  width:min(520px,100%);
+  width:min(540px,100%);
   max-height:92vh;
   overflow:auto;
   background:#fffafd;
@@ -414,13 +460,17 @@ footer {
   outline:none;
 }
 .field textarea {min-height:70px;resize:vertical}
-.field select {appearance:auto}
-.layout-options,.border-options {
+.field input[type=color] {
+  height:42px;
+  padding:3px;
+}
+.field input[type=range] {padding:0}
+.layout-options,.border-options,.frame-options {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8px;
 }
-.layout-choice,.border-choice {
+.layout-choice,.border-choice,.frame-choice {
   border:1px solid #eaddec;
   border-radius:10px;
   padding:9px;
@@ -429,35 +479,38 @@ footer {
   text-align:left;
   font-size:11px;
 }
-.layout-choice.selected,.border-choice.selected {
+.layout-choice.selected,.border-choice.selected,.frame-choice.selected {
   border:2px solid #c18fbd;
   background:#fcf0f7;
 }
 .layout-icon {
-  height:48px;
+  height:55px;
   display:grid;
   gap:3px;
   margin-bottom:6px;
+  overflow:hidden;
+  border-radius:4px;
 }
 .layout-icon i {
   display:block;
   background:linear-gradient(135deg,#f0c7dc,#d8c8ef);
-  border-radius:3px;
+  border:1px solid #fff;
+  border-radius:2px;
 }
 .layout-icon.full {grid-template:1fr/1fr}
 .layout-icon.vertical {grid-template:1fr/1fr 1fr}
 .layout-icon.horizontal {grid-template:1fr 1fr/1fr}
 .layout-icon.feature-left {grid-template:1fr 1fr/1.5fr 1fr}
 .layout-icon.feature-left i:first-child {grid-row:span 2}
-.layout-icon.feature-top {grid-template:1.4fr 1fr/1fr 1fr}
+.layout-icon.feature-top {grid-template:1.35fr 1fr/1fr 1fr}
 .layout-icon.feature-top i:first-child {grid-column:span 2}
 .layout-icon.grid {grid-template:1fr 1fr/1fr 1fr}
 .layout-icon.five {grid-template:1fr 1fr/1fr 1fr 1fr}
 .layout-icon.five i:first-child {grid-column:span 2}
-.layout-icon.five i:last-child {grid-column:span 2}
+.layout-icon.five i:last-child {grid-column:span 1}
 .layout-icon.left-strip {grid-template:1fr/1.3fr .7fr}
 .layout-icon.right-strip {grid-template:1fr/.7fr 1.3fr}
-.layout-icon.polaroid {grid-template:1fr 1fr/1fr 1fr}
+
 .border-swatch {
   height:36px;
   margin-bottom:5px;
@@ -474,6 +527,27 @@ footer {
 .border-swatch.sparkle {border:4px dotted #bda0dc}
 .border-swatch.polaroid {border:9px solid #fff;outline:1px solid #e6c4db}
 .border-swatch.inner {border:4px solid #e9b6d2;outline:2px dashed #c4a7df;outline-offset:2px}
+
+.frame-preview {
+  height:48px;
+  margin-bottom:6px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  padding:4px;
+  background:#f7edf5;
+}
+.frame-preview span {
+  display:block;
+  border:2px solid white;
+  background:#f6bfd5;
+  outline:1px dashed #9b7892;
+  outline-offset:-5px;
+}
+.frame-preview.solid span {outline:0;background:#c7d9f8}
+.frame-preview.white span {outline:0;background:white;border:5px solid #fff;box-shadow:inset 0 0 0 1px #e5d4e4}
+.frame-preview.polaroid span {outline:0;background:white;border:5px solid white;border-bottom-width:13px}
+.frame-preview.none span {outline:0;border:0;background:linear-gradient(135deg,#f6bfd5,#bfd3ff)}
 .color-row {
   display:flex;
   align-items:center;
@@ -524,21 +598,21 @@ footer {
   flex-wrap:wrap;
   margin-top:18px;
 }
+
 @media(max-width:520px) {
-  .toolbar {gap:6px}
+  header {padding-top:18px}
+  .toolbar {gap:6px;padding:9px}
   .btn {padding:9px 12px;font-size:11px}
-  .book {
-    width:100%;
-    aspect-ratio:3 / 2;
-    height:auto;
-  }
-  .page {padding:8px 6px}
-  .photos {gap:4px}
-  .date {font-size:11px}
-  .caption {font-size:11px}
-  .empty {font-size:16px}
+  .book-area {min-height:calc(100svh - 210px);padding:8px 5px}
+  .book {width:100%;aspect-ratio:3 / 2}
+  .page {padding:5px 4px}
+  .date {font-size:10px;top:12px;padding:4px 7px}
+  .caption {font-size:10px;bottom:12px;padding:4px 7px}
+  .photos .photo-frame {padding:4px}
+  .photos .photo-frame:after {inset:3px}
   .controls {gap:7px}
-  .controls .btn {min-width:85px}
+  .controls .btn {min-width:80px}
+  .empty {font-size:16px}
 }
 </style>
 </head>
@@ -577,7 +651,6 @@ footer {
   <span id="pageInfo">Pages 1–2 / 24</span>
   <button class="btn" id="nextBtn" onclick="turnPage('next')">Next →</button>
 </div>
-
 <div class="hint">24 little pages filled with memories ♡</div>
 <footer>made with love ♡</footer>
 
@@ -589,28 +662,21 @@ footer {
       <label>Date</label>
       <input id="dateInput" placeholder="e.g. January 1, 2027">
     </div>
-
     <div class="field">
       <label>Caption</label>
       <textarea id="captionInput" placeholder="Write something about this memory..."></textarea>
     </div>
 
-    <div class="section-title">♡ PHOTO LAYOUT</div>
+    <div class="section-title">♡ COLLAGE LAYOUT — FULL 3:4 PAGE</div>
+    <div class="small-note">Choose how to divide the full portrait page. Every layout fills the same space.</div>
     <div class="layout-options" id="layoutOptions"></div>
 
-    <div class="section-title">✿ PAGE BORDER</div>
-    <div class="border-options" id="borderOptions"></div>
+    <div class="section-title">✿ PHOTO FRAME DESIGN</div>
+    <div class="small-note">This setting applies to all photos on this page.</div>
+    <div class="frame-options" id="frameOptions"></div>
 
     <div class="field">
-      <label>Border color</label>
-      <div class="color-row">
-        <input type="color" id="borderColor">
-        <span class="small-note">Choose a different color for this page.</span>
-      </div>
-    </div>
-
-    <div class="field">
-      <label>Collage frame colors</label>
+      <label>Photo frame color palette</label>
       <select id="framePalette">
         <option value="mix">Pastel mix — blue, pink, mint, yellow</option>
         <option value="pink">Pink tones</option>
@@ -620,14 +686,25 @@ footer {
       </select>
     </div>
 
+    <div class="section-title">♡ PAGE BORDER</div>
+    <div class="border-options" id="borderOptions"></div>
+
     <div class="field">
-      <label>Border thickness</label>
+      <label>Page border color</label>
+      <div class="color-row">
+        <input type="color" id="borderColor">
+        <span class="small-note">Customize the outside border color.</span>
+      </div>
+    </div>
+    <div class="field">
+      <label>Page border thickness</label>
       <div class="color-row">
         <input type="range" id="borderWidth" min="1" max="12" value="5">
         <span id="widthValue">5 px</span>
       </div>
     </div>
 
+    <div class="section-title">♡ YOUR PHOTOS</div>
     <div class="field">
       <label>Add photos (maximum 5)</label>
       <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple>
@@ -650,20 +727,27 @@ const layouts=[
  ['full','One big photo','Full-page photo',1],
  ['vertical','Two vertical','Side by side',2],
  ['horizontal','Two stacked','Top and bottom',2],
- ['feature-left','Big + two small','Large left, small right',3],
- ['feature-top','Top + two small','Large top, two below',3],
- ['grid','Four equal','Four-photo grid',4],
- ['five','Five-photo collage','Five varied photos',5],
- ['left-strip','Tall left','Large left, small right',2],
- ['right-strip','Tall right','Small left, large right',2],
- ['polaroid','Polaroid collage','Cute tilted frames',4]
+ ['feature-left','Three photos','One large + two small',3],
+ ['feature-top','Three photos','One large top + two below',3],
+ ['grid','Four photos','Four equal sections',4],
+ ['five','Five photos','Five collage sections',5],
+ ['left-strip','Two photos','Large left + small right',2],
+ ['right-strip','Two photos','Small left + large right',2]
+];
+
+const frameStyles=[
+ ['scrapbook','Scrapbook stitching','Dashed stitched pastel frames'],
+ ['solid','Pastel solid','Simple colored frames'],
+ ['white','White border','Clean white photo frames'],
+ ['polaroid','Polaroid','White instant-photo frames'],
+ ['none','No frame','Photos touch edge to edge']
 ];
 
 const framePalettes={
- mix:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f6d0b8'],
+ mix:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2'],
  pink:['#f6bfd5','#f3aeca','#f9d4e3','#e9a8c7','#f8c7d8'],
  purple:['#d9c6f2','#cbb5e8','#e6d9f5','#bda9df','#e4c9ec'],
- candy:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f6d0b8'],
+ candy:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2'],
  soft:['#e7d9d0','#e8dfe9','#d7e3df','#eee6cf','#ddd6e9']
 };
 
@@ -688,6 +772,7 @@ let editingIndex=0;
 let turning=false;
 let selectedLayout='feature-left';
 let selectedBorder='solid';
+let selectedFrame='scrapbook';
 
 function blankPage(){
  return {
@@ -697,6 +782,7 @@ function blankPage(){
   border:'solid',
   borderColor:'#e9b4d0',
   borderWidth:5,
+  frameStyle:'scrapbook',
   framePalette:'mix',
   photos:[]
  };
@@ -710,24 +796,25 @@ function normalizePage(p){
   border:borders.some(x=>x[0]===p.border)?p.border:'solid',
   borderColor:p.borderColor||'#e9b4d0',
   borderWidth:Number(p.borderWidth)||5,
+  frameStyle:frameStyles.some(x=>x[0]===p.frameStyle)?p.frameStyle:'scrapbook',
   framePalette:framePalettes[p.framePalette]?p.framePalette:'mix',
   photos:Array.isArray(p.photos)?p.photos.slice(0,5):[]
  };
 }
 
 function load(){
- try{
+ try {
   const old=JSON.parse(localStorage.getItem(KEY));
   if(Array.isArray(old)) pages=old.slice(0,TOTAL).map(normalizePage);
- }catch(e){}
+ } catch(e) {}
  while(pages.length<TOTAL) pages.push(blankPage());
  render();
 }
 
 function save(){
- try{
+ try {
   localStorage.setItem(KEY,JSON.stringify(pages));
- }catch(e){
+ } catch(e) {
   alert('Your browser storage is full. Try using fewer or smaller photos.');
  }
 }
@@ -742,23 +829,25 @@ function pageHTML(index){
  const p=pages[index]||blankPage();
  const pics=p.photos||[];
  const palette=framePalettes[p.framePalette]||framePalettes.mix;
- const frameClasses=['frame-blue','frame-pink','frame-mint','frame-yellow','frame-lavender','frame-peach'];
 
  const photoContent=pics.length
-  ?pics.map((src,i)=>`<div class="photo-frame ${frameClasses[i%frameClasses.length]}" style="--frame-color:${palette[i%palette.length]}"><img src="${src}" alt="Memory photo"></div>`).join('')
+  ?pics.map((src,i)=>`
+    <div class="photo-frame" style="--frame-color:${palette[i%palette.length]}">
+      <img src="${src}" alt="Memory photo">
+    </div>
+   `).join('')
   :'<div class="empty">your memory goes here ♡</div>';
 
- const borderClass=p.border==='none'?'border-none':
-  'border-'+p.border;
-
+ const borderClass=p.border==='none'?'border-none':'border-'+p.border;
+ const frameClass='frame-'+(p.frameStyle||'scrapbook');
  const styles=`--bc:${esc(p.borderColor)};--bw:${Number(p.borderWidth)}px`;
 
  return `<div class="page-inner ${borderClass}" style="${styles}">
-  <div class="date">${esc(p.date)}</div>
-  <div class="photos layout-${p.layout}">${photoContent}</div>
-  <div class="caption">${esc(p.caption)}</div>
-  <div class="number">${index+1}</div>
- </div>`;
+   <div class="photos layout-${p.layout} ${frameClass}">${photoContent}</div>
+   ${p.date?`<div class="date">${esc(p.date)}</div>`:''}
+   ${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}
+   <div class="number">${index+1}</div>
+  </div>`;
 }
 
 function render(){
@@ -770,13 +859,10 @@ function render(){
 
  document.getElementById('prevBtn').disabled=spread===0;
  document.getElementById('nextBtn').disabled=spread>=TOTAL-2;
- document.getElementById('pageInfo').textContent=
-  `Pages ${spread+1}–${spread+2} / ${TOTAL}`;
+ document.getElementById('pageInfo').textContent=`Pages ${spread+1}–${spread+2} / ${TOTAL}`;
 }
 
-function editCurrent(){
- openEditor(spread);
-}
+function editCurrent(){openEditor(spread)}
 
 function openEditor(i){
  editingIndex=i;
@@ -787,15 +873,16 @@ function openEditor(i){
 
  selectedLayout=p.layout;
  selectedBorder=p.border;
+ selectedFrame=p.frameStyle||'scrapbook';
 
  document.getElementById('borderColor').value=p.borderColor;
  document.getElementById('framePalette').value=p.framePalette||'mix';
  document.getElementById('borderWidth').value=p.borderWidth;
  document.getElementById('widthValue').textContent=p.borderWidth+' px';
-
  document.getElementById('photoInput').value='';
 
  renderLayoutChoices();
+ renderFrameChoices();
  renderBorderChoices();
  showPhotoList();
 
@@ -808,14 +895,12 @@ function closeEditor(){
 
 function renderLayoutChoices(){
  const root=document.getElementById('layoutOptions');
-
  root.innerHTML=layouts.map(([id,name,desc,count])=>`
   <button type="button" class="layout-choice ${selectedLayout===id?'selected':''}" onclick="chooseLayout('${id}')">
    <div class="layout-icon ${id}">
     ${Array.from({length:count},()=>'<i></i>').join('')}
    </div>
-   <strong>${name}</strong><br>
-   <span>${desc}</span>
+   <strong>${name}</strong><br><span>${desc}</span>
   </button>
  `).join('');
 }
@@ -825,9 +910,25 @@ function chooseLayout(id){
  renderLayoutChoices();
 }
 
+function renderFrameChoices(){
+ const root=document.getElementById('frameOptions');
+ root.innerHTML=frameStyles.map(([id,name,desc])=>`
+  <button type="button" class="frame-choice ${selectedFrame===id?'selected':''}" onclick="chooseFrame('${id}')">
+   <div class="frame-preview ${id}">
+    <span></span><span></span>
+   </div>
+   <strong>${name}</strong><br><span>${desc}</span>
+  </button>
+ `).join('');
+}
+
+function chooseFrame(id){
+ selectedFrame=id;
+ renderFrameChoices();
+}
+
 function renderBorderChoices(){
  const root=document.getElementById('borderOptions');
-
  root.innerHTML=borders.map(([id,name])=>`
   <button type="button" class="border-choice ${selectedBorder===id?'selected':''}" onclick="chooseBorder('${id}')">
    <div class="border-swatch ${id}"></div>
@@ -847,7 +948,6 @@ document.getElementById('borderWidth').addEventListener('input',function(){
 
 function showPhotoList(){
  const list=document.getElementById('photoList');
-
  list.innerHTML=pages[editingIndex].photos.map((src,i)=>`
   <div class="photo-item">
    <img src="${src}" alt="Photo">
@@ -864,28 +964,19 @@ function removePhoto(i){
 function resizeImage(file){
  return new Promise((resolve,reject)=>{
   const reader=new FileReader();
-
   reader.onload=()=>{
    const img=new Image();
-
    img.onload=()=>{
     const scale=Math.min(1,1200/Math.max(img.width,img.height));
     const canvas=document.createElement('canvas');
-
     canvas.width=Math.round(img.width*scale);
     canvas.height=Math.round(img.height*scale);
-
-    canvas.getContext('2d').drawImage(
-     img,0,0,canvas.width,canvas.height
-    );
-
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
     resolve(canvas.toDataURL('image/jpeg',.78));
    };
-
    img.onerror=reject;
    img.src=reader.result;
   };
-
   reader.onerror=reject;
   reader.readAsDataURL(file);
  });
@@ -896,33 +987,29 @@ document.getElementById('photoInput').addEventListener('change',async function()
  const current=pages[editingIndex].photos;
  const allowed=files.slice(0,5-current.length);
 
- if(files.length>allowed.length){
-  alert('Maximum of 5 photos per page!');
- }
+ if(files.length>allowed.length) alert('Maximum of 5 photos per page!');
 
  for(const file of allowed){
   if(!file.type.startsWith('image/')) continue;
-
-  try{
+  try {
    current.push(await resizeImage(file));
    showPhotoList();
-  }catch(e){
+  } catch(e) {
    alert('Could not add one of your photos.');
   }
  }
-
  this.value='';
 });
 
 function savePage(){
  const p=pages[editingIndex];
-
  p.date=document.getElementById('dateInput').value.trim();
  p.caption=document.getElementById('captionInput').value.trim();
  p.layout=selectedLayout;
  p.border=selectedBorder;
  p.borderColor=document.getElementById('borderColor').value;
  p.framePalette=document.getElementById('framePalette').value;
+ p.frameStyle=selectedFrame;
  p.borderWidth=Number(document.getElementById('borderWidth').value);
 
  save();
@@ -932,18 +1019,15 @@ function savePage(){
 
 function turnPage(dir){
  if(turning)return;
-
  if(dir==='next'&&spread>=TOTAL-2)return;
  if(dir==='prev'&&spread<=0)return;
 
  turning=true;
-
  const next=dir==='next';
  const flip=document.getElementById(next?'flipNext':'flipPrev');
 
  document.getElementById(next?'nextFront':'prevFront').innerHTML=
   pageHTML(next?spread+1:spread);
-
  document.getElementById(next?'nextBack':'prevBack').innerHTML=
   pageHTML(next?spread+2:spread-1);
 
@@ -963,42 +1047,34 @@ function backup(){
  const blob=new Blob([JSON.stringify(pages)],{type:'application/json'});
  const url=URL.createObjectURL(blob);
  const a=document.createElement('a');
-
  a.href=url;
  a.download='2027-with-heart-backup.json';
  a.click();
-
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function restoreBackup(event){
  const file=event.target.files[0];
  if(!file)return;
-
  const reader=new FileReader();
 
  reader.onload=()=>{
-  try{
+  try {
    const data=JSON.parse(reader.result);
-
    if(!Array.isArray(data))throw Error();
 
    pages=data.slice(0,TOTAL).map(normalizePage);
-
    while(pages.length<TOTAL)pages.push(blankPage());
 
    spread=0;
    save();
    render();
-
    alert('Your album backup has been restored ♡');
-  }catch(e){
+  } catch(e) {
    alert('Invalid backup file.');
   }
-
   event.target.value='';
  };
-
  reader.readAsText(file);
 }
 
