@@ -4,286 +4,560 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>myancahalbum ♡</title>
+<title>2027 ♡</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 :root {
-  --pink:#f5d9e9;
-  --lavender:#e6ddf8;
-  --purple:#9c80c9;
-  --dark:#655477;
+  --pink:#e9a9c8;
+  --rose:#d98fb7;
+  --lav:#c7afe8;
+  --purple:#a38acb;
+  --dark:#765c7b;
   --paper:#fffdfd;
 }
-*{box-sizing:border-box}
-body{
+* {box-sizing:border-box}
+body {
   margin:0;
   min-height:100vh;
   font-family:'DM Sans',sans-serif;
   color:var(--dark);
-  background:
-    radial-gradient(circle at 15% 15%,#fff8fc 0,transparent 32%),
-    radial-gradient(circle at 85% 80%,#e8ddfa 0,transparent 35%),
-    linear-gradient(135deg,#f9e7f1,#e9e1fa);
+  background-color:#f9e8f1;
+  background-image:
+    radial-gradient(circle,#dba5ca 2px,transparent 2.5px),
+    radial-gradient(circle,#bba5dc 2px,transparent 2.5px),
+    linear-gradient(135deg,#fce9f1,#eee4f8);
+  background-size:28px 28px,28px 28px,100% 100%;
+  background-position:0 0,14px 14px,0 0;
+  background-attachment:fixed;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-header{text-align:center;padding:30px 15px 12px}
-h1{
-  font-family:'Playfair Display',serif;
-  font-size:clamp(30px,6vw,48px);
-  font-weight:500;
+button,input,textarea,select {font:inherit}
+button {cursor:pointer}
+header {text-align:center;padding:27px 12px 10px}
+h1 {
+  font:500 clamp(36px,7vw,53px) 'Playfair Display',serif;
+  color:#c17fa8;
   margin:0;
-  color:#866ba8;
 }
-.subtitle{font-size:12px;letter-spacing:2px;margin-top:7px;color:#a38bb8}
-.toolbar{
-  display:flex;justify-content:center;align-items:center;
-  gap:9px;flex-wrap:wrap;padding:15px;
+.subtitle {
+  font-size:12px;
+  letter-spacing:1.8px;
+  color:#a48ab9;
+  margin-top:7px;
 }
-.btn{
-  border:1px solid #ead9ef;background:#fff9fd;color:#806a98;
-  padding:10px 16px;border-radius:22px;font-size:12px;
-  box-shadow:0 3px 10px #9b80b31a;
+.toolbar {
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  padding:15px;
 }
-.btn:hover{background:#f6e8f4;transform:translateY(-1px)}
-.btn.primary{background:#a88bc9;color:white;border-color:#a88bc9}
-.btn.danger{color:#b87591}
-.book-area{width:100%;padding:15px 16px 10px;overflow:hidden}
-.book{
+.btn {
+  border:1px solid #ead5e8;
+  background:#fff9fd;
+  color:#936f9d;
+  padding:10px 15px;
+  border-radius:22px;
+  font-size:12px;
+}
+.btn.primary {
+  background:linear-gradient(110deg,#e5a5c6,#b99bdb);
+  color:white;
+  border:0;
+}
+.btn:disabled {opacity:.35;cursor:not-allowed}
+.book-area {padding:12px;overflow:hidden}
+.book {
   width:min(960px,100%);
-  height:clamp(330px,60vw,570px);
-  min-height:330px;
+  height:clamp(350px,62vw,570px);
+  min-height:350px;
   margin:auto;
   display:grid;
   grid-template-columns:1fr 1fr;
   position:relative;
   perspective:2000px;
-  filter:drop-shadow(0 16px 20px #78628a25);
+  filter:drop-shadow(0 15px 20px #78628a25);
 }
-.page{
-  position:relative;min-width:0;min-height:0;
+.page {
+  position:relative;
+  min-width:0;
+  min-height:0;
   background:var(--paper);
   overflow:hidden;
-  padding:clamp(13px,2.5vw,28px);
+  padding:clamp(12px,2.5vw,26px);
   border:1px solid #eee4ef;
 }
-.page.left{
+.page.left {
   border-radius:9px 0 0 9px;
   box-shadow:inset -8px 0 12px -12px #745d82;
 }
-.page.right{
+.page.right {
   border-radius:0 9px 9px 0;
   box-shadow:inset 8px 0 12px -12px #745d82;
 }
-.page-inner{
-  height:100%;display:flex;flex-direction:column;
-  position:relative;min-height:0;
+.page-inner {
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  position:relative;
+  isolation:isolate;
 }
-.page-date{
-  text-align:center;font-family:'Playfair Display',serif;
-  color:#ad8bb8;font-size:clamp(11px,1.7vw,14px);
-  margin-bottom:8px;min-height:18px;
+.page-inner:before,.page-inner:after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:3;
 }
-.photo-grid{
-  flex:1;min-height:0;display:grid;gap:7px;
-  overflow:hidden;
+.page-inner:before {
+  border:var(--bw,5px) var(--bs,solid) var(--bc,#e9b4d0);
+  border-radius:var(--br,5px);
 }
-.photo-grid img{
-  width:100%;height:100%;min-height:0;min-width:0;
-  object-fit:cover;border-radius:5px;
-  border:3px solid white;box-shadow:0 2px 8px #7d638022;
+.page-inner:after {
+  inset:5px;
+  border:1px solid var(--bc,#e9b4d0);
+  border-radius:3px;
+  opacity:.5;
 }
-.photo-grid.one{grid-template:1fr/1fr}
-.photo-grid.two{grid-template:1fr/1fr 1fr}
-.photo-grid.three{grid-template:1fr 1fr/1fr 1fr}
-.photo-grid.three img:first-child{grid-row:span 2}
-.photo-grid.four{grid-template:1fr 1fr/1fr 1fr}
-.photo-grid.five{grid-template:1fr 1fr/1fr 1fr 1fr}
-.photo-grid.five img:first-child{grid-column:span 2}
-.photo-grid.five img:last-child{grid-column:span 2}
-.empty-photo{
-  display:flex;align-items:center;justify-content:center;
-  color:#c4afcf;font-family:'Playfair Display',serif;
-  font-size:clamp(15px,2.5vw,22px);
-  text-align:center;border:1px dashed #e8d9eb;
-  border-radius:8px;background:#fdf9fd;
+.border-none:before,.border-none:after {display:none}
+.border-double:before {border-style:double}
+.border-dashed:before {border-style:dashed}
+.border-dotted:before {border-style:dotted}
+.border-lace:before {
+  border-style:dotted;
+  border-radius:15px;
+  border-width:7px;
 }
-.caption{
-  font-family:'Playfair Display',serif;font-style:italic;
-  text-align:center;color:#967ca9;
-  font-size:clamp(11px,1.7vw,15px);
-  padding:9px 4px 0;min-height:35px;
+.border-vintage:before {
+  border-style:ridge;
+  border-width:7px;
+}
+.border-ribbon:before {
+  border-style:solid;
+  border-radius:18px;
+}
+.border-floral:before {
+  border-style:dashed;
+  border-radius:22px;
+}
+.border-sparkle:before {
+  border-style:dotted;
+  border-radius:5px;
+}
+.border-polaroid:before {
+  border:10px solid #fff;
+  box-shadow:inset 0 0 0 1px var(--bc);
+}
+.border-inner:after {
+  inset:9px;
+  border-style:dashed;
+  opacity:.65;
+}
+.page-inner .date,
+.page-inner .photos,
+.page-inner .caption,
+.page-inner .number {
+  position:relative;
+  z-index:1;
+}
+.date {
+  font:14px 'Playfair Display',serif;
+  text-align:center;
+  color:#bd87ae;
+  margin-bottom:9px;
+  min-height:18px;
+}
+.caption {
+  font:italic 14px 'Playfair Display',serif;
+  text-align:center;
+  color:#987da7;
+  padding:9px 4px 0;
+  min-height:34px;
   overflow-wrap:anywhere;
 }
-.page-number{
-  position:absolute;bottom:5px;font-size:10px;color:#c4b4ca;
+.number {
+  position:absolute;
+  bottom:1px;
+  font-size:10px;
+  color:#c4b4ca;
 }
-.left .page-number{left:5px}
-.right .page-number{right:5px}
-.edit-page{
-  position:absolute;top:9px;right:9px;z-index:3;
-  border:0;background:#f7eafa;color:#987cac;
-  border-radius:20px;padding:6px 10px;font-size:10px;
+.left .number {left:2px}
+.right .number {right:2px}
+.edit-page {
+  position:absolute;
+  right:8px;
+  top:8px;
+  z-index:5;
+  border:0;
+  background:#f7eafa;
+  color:#987cac;
+  border-radius:20px;
+  padding:6px 10px;
+  font-size:10px;
 }
-.flip{
-  position:absolute;top:0;bottom:0;width:50%;
-  z-index:5;transform-style:preserve-3d;
-  pointer-events:none;display:none;
+.photos {
+  flex:1;
+  min-height:0;
+  display:grid;
+  gap:7px;
+  overflow:hidden;
 }
-.flip.next{right:0;transform-origin:left center}
-.flip.prev{left:0;transform-origin:right center}
-.flip.go.next{display:block;animation:flipNext .72s ease-in-out forwards}
-.flip.go.prev{display:block;animation:flipPrev .72s ease-in-out forwards}
-.flip-face{
-  position:absolute;inset:0;background:var(--paper);
-  backface-visibility:hidden;overflow:hidden;
-  padding:clamp(13px,2.5vw,28px);
-  border:1px solid #eee4ef;
+.photos img {
+  width:100%;
+  height:100%;
+  min-width:0;
+  min-height:0;
+  object-fit:cover;
+  border:4px solid white;
+  border-radius:5px;
+  box-shadow:0 2px 8px #7d638022;
 }
-.flip-face.back{transform:rotateY(180deg)}
-.flip.next .flip-face.front{border-radius:0 9px 9px 0}
-.flip.next .flip-face.back{border-radius:9px 0 0 9px}
-.flip.prev .flip-face.front{border-radius:9px 0 0 9px}
-.flip.prev .flip-face.back{border-radius:0 9px 9px 0}
-@keyframes flipNext{
-  from{transform:rotateY(0)}
-  to{transform:rotateY(-180deg)}
+.empty {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:1px dashed #e8d9eb;
+  border-radius:8px;
+  background:#fdf9fd;
+  color:#c4afcf;
+  font:20px 'Playfair Display',serif;
+  text-align:center;
 }
-@keyframes flipPrev{
-  from{transform:rotateY(0)}
-  to{transform:rotateY(180deg)}
+.photos.layout-full {grid-template:1fr/1fr}
+.photos.layout-vertical {grid-template:1fr/1fr 1fr}
+.photos.layout-horizontal {grid-template:1fr 1fr/1fr}
+.photos.layout-feature-left {grid-template:1fr 1fr/1.5fr 1fr}
+.photos.layout-feature-left img:first-child {grid-row:span 2}
+.photos.layout-feature-top {grid-template:1.4fr 1fr/1fr 1fr}
+.photos.layout-feature-top img:first-child {grid-column:span 2}
+.photos.layout-grid {grid-template:1fr 1fr/1fr 1fr}
+.photos.layout-five {grid-template:1fr 1fr/1fr 1fr 1fr}
+.photos.layout-five img:first-child {grid-column:span 2}
+.photos.layout-five img:last-child {grid-column:span 2}
+.photos.layout-left-strip {grid-template:1fr/1.3fr .7fr}
+.photos.layout-right-strip {grid-template:1fr/.7fr 1.3fr}
+.photos.layout-polaroid {grid-template:1fr 1fr/1fr 1fr}
+.photos.layout-polaroid img {
+  border:7px solid white;
+  border-bottom-width:16px;
+  transform:rotate(-2deg);
 }
-.book-shadow{
-  position:absolute;top:0;bottom:0;left:50%;width:12px;
+.book-shadow {
+  position:absolute;
+  top:0;
+  bottom:0;
+  left:50%;
+  width:12px;
   transform:translateX(-50%);
   background:linear-gradient(90deg,#8c75901c,transparent,#8c759018);
-  z-index:2;pointer-events:none;
+  z-index:2;
+  pointer-events:none;
 }
-.controls{
-  display:flex;justify-content:center;align-items:center;
-  gap:12px;margin:18px auto 8px;
+.flip {
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:50%;
+  z-index:5;
+  transform-style:preserve-3d;
+  pointer-events:none;
+  display:none;
 }
-.controls button{min-width:105px}
-#pageInfo{font-size:12px;color:#9c87aa;min-width:85px;text-align:center}
-.hint{text-align:center;color:#a995b5;font-size:11px;padding:5px 12px 25px}
-footer{text-align:center;padding:15px;color:#ad99b8;font-size:11px}
-.modal{
-  display:none;position:fixed;inset:0;z-index:20;
-  background:#4c3c5866;align-items:center;justify-content:center;
-  padding:15px;
+.flip.next {right:0;transform-origin:left center}
+.flip.prev {left:0;transform-origin:right center}
+.flip.go.next {display:block;animation:turnNext .72s ease-in-out forwards}
+.flip.go.prev {display:block;animation:turnPrev .72s ease-in-out forwards}
+.flip-face {
+  position:absolute;
+  inset:0;
+  background:var(--paper);
+  backface-visibility:hidden;
+  overflow:hidden;
+  padding:clamp(12px,2.5vw,26px);
+  border:1px solid #eee4ef;
 }
-.modal.show{display:flex}
-.modal-box{
-  width:min(480px,100%);max-height:90vh;overflow:auto;
-  background:#fffafd;border-radius:20px;padding:22px;
+.flip-face.back {transform:rotateY(180deg)}
+@keyframes turnNext {to{transform:rotateY(-180deg)}}
+@keyframes turnPrev {to{transform:rotateY(180deg)}}
+.controls {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:15px auto 8px;
+}
+#pageInfo {
+  font-size:12px;
+  color:#9c87aa;
+  min-width:100px;
+  text-align:center;
+}
+.hint {
+  text-align:center;
+  color:#a995b5;
+  font-size:11px;
+  padding:5px 12px 25px;
+}
+footer {
+  text-align:center;
+  padding:12px;
+  color:#ad99b8;
+  font-size:11px;
+}
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:#4c3c5866;
+  align-items:center;
+  justify-content:center;
+  padding:14px;
+}
+.modal.show {display:flex}
+.modal-box {
+  width:min(520px,100%);
+  max-height:92vh;
+  overflow:auto;
+  background:#fffafd;
+  border-radius:20px;
+  padding:21px;
   box-shadow:0 15px 50px #39244730;
 }
-.modal-box h2{
-  font-family:'Playfair Display',serif;font-weight:500;
-  color:#9075a8;margin:0 0 15px;
+.modal-box h2 {
+  font:500 25px 'Playfair Display',serif;
+  color:#b17fae;
+  margin:0 0 14px;
 }
-.field{margin:13px 0}
-.field label{display:block;font-size:12px;margin-bottom:6px;color:#8e789d}
-.field input,.field textarea,.field select{
-  width:100%;border:1px solid #eaddec;background:white;
-  border-radius:10px;padding:11px;color:#665675;outline:none;
+.section-title {
+  font-size:13px;
+  color:#9b7ea9;
+  font-weight:700;
+  margin:20px 0 9px;
 }
-.field textarea{min-height:75px;resize:vertical}
-.photo-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.photo-item{position:relative;aspect-ratio:1}
-.photo-item img{width:100%;height:100%;object-fit:cover;border-radius:8px}
-.photo-item button{
-  position:absolute;right:4px;top:4px;border:0;
-  border-radius:50%;background:#fff;color:#a36f91;
-  width:23px;height:23px;font-weight:bold;
+.field {margin:12px 0}
+.field label {
+  display:block;
+  font-size:12px;
+  margin-bottom:6px;
+  color:#8e789d;
 }
-.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
-.small-note{font-size:11px;color:#ad99b8;line-height:1.5}
-@media(max-width:520px){
-  header{padding-top:22px}
-  .toolbar{gap:6px;padding:10px}
-  .btn{padding:9px 12px;font-size:11px}
-  .book-area{padding:10px 8px}
-  .book{height:clamp(330px,105vw,470px)}
-  .page{padding:12px 9px}
-  .photo-grid{gap:4px}
-  .photo-grid img{border-width:2px}
-  .controls{gap:7px}
-  .controls button{min-width:85px;padding:9px 12px}
+.field input,.field textarea,.field select {
+  width:100%;
+  border:1px solid #eaddec;
+  background:white;
+  border-radius:10px;
+  padding:11px;
+  color:#665675;
+  outline:none;
+}
+.field textarea {min-height:70px;resize:vertical}
+.layout-options,.border-options {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.layout-choice,.border-choice {
+  border:1px solid #eaddec;
+  border-radius:10px;
+  padding:9px;
+  background:white;
+  color:#806a98;
+  text-align:left;
+  font-size:11px;
+}
+.layout-choice.selected,.border-choice.selected {
+  border:2px solid #c18fbd;
+  background:#fcf0f7;
+}
+.layout-icon {
+  height:48px;
+  display:grid;
+  gap:3px;
+  margin-bottom:6px;
+}
+.layout-icon i {
+  display:block;
+  background:linear-gradient(135deg,#f0c7dc,#d8c8ef);
+  border-radius:3px;
+}
+.layout-icon.full {grid-template:1fr/1fr}
+.layout-icon.vertical {grid-template:1fr/1fr 1fr}
+.layout-icon.horizontal {grid-template:1fr 1fr/1fr}
+.layout-icon.feature-left {grid-template:1fr 1fr/1.5fr 1fr}
+.layout-icon.feature-left i:first-child {grid-row:span 2}
+.layout-icon.feature-top {grid-template:1.4fr 1fr/1fr 1fr}
+.layout-icon.feature-top i:first-child {grid-column:span 2}
+.layout-icon.grid {grid-template:1fr 1fr/1fr 1fr}
+.layout-icon.five {grid-template:1fr 1fr/1fr 1fr 1fr}
+.layout-icon.five i:first-child {grid-column:span 2}
+.layout-icon.five i:last-child {grid-column:span 2}
+.layout-icon.left-strip {grid-template:1fr/1.3fr .7fr}
+.layout-icon.right-strip {grid-template:1fr/.7fr 1.3fr}
+.layout-icon.polaroid {grid-template:1fr 1fr/1fr 1fr}
+.border-swatch {
+  height:36px;
+  margin-bottom:5px;
+  border:4px solid #e7b6d1;
+  border-radius:5px;
+}
+.border-swatch.double {border:6px double #b89ad9}
+.border-swatch.dashed {border-style:dashed}
+.border-swatch.dotted {border-style:dotted}
+.border-swatch.lace {border:6px dotted #e6b1cf;border-radius:13px}
+.border-swatch.vintage {border:6px ridge #c6a7dc}
+.border-swatch.ribbon {border-radius:15px}
+.border-swatch.floral {border:3px dashed #dca4c6;border-radius:18px}
+.border-swatch.sparkle {border:4px dotted #bda0dc}
+.border-swatch.polaroid {border:9px solid #fff;outline:1px solid #e6c4db}
+.border-swatch.inner {border:4px solid #e9b6d2;outline:2px dashed #c4a7df;outline-offset:2px}
+.color-row {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.color-row input[type=color] {
+  width:55px;
+  height:40px;
+  padding:3px;
+  border-radius:8px;
+  border:1px solid #eaddec;
+  background:white;
+}
+.color-row input[type=range] {flex:1}
+.small-note {
+  font-size:11px;
+  color:#ad99b8;
+  line-height:1.5;
+}
+.photo-list {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:10px;
+}
+.photo-item {position:relative;aspect-ratio:1}
+.photo-item img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:8px;
+}
+.photo-item button {
+  position:absolute;
+  right:4px;
+  top:4px;
+  border:0;
+  border-radius:50%;
+  background:white;
+  color:#a36f91;
+  width:23px;
+  height:23px;
+}
+.modal-actions {
+  display:flex;
+  gap:8px;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+@media(max-width:520px) {
+  .toolbar {gap:6px}
+  .btn {padding:9px 12px;font-size:11px}
+  .book {height:clamp(350px,108vw,470px)}
+  .page {padding:11px 8px}
+  .photos {gap:4px}
+  .photos img {border-width:2px}
+  .date {font-size:11px}
+  .caption {font-size:11px}
+  .controls {gap:7px}
+  .controls .btn {min-width:85px}
 }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>myancahalbum ♡</h1>
-  <div class="subtitle">A LITTLE BOOK OF OUR MEMORIES</div>
+  <h1>2027 ♡</h1>
+  <div class="subtitle">another 12 months of myancah</div>
 </header>
 
 <div class="toolbar">
-  <button class="btn primary" onclick="addPage()">＋ Add page</button>
-  <button class="btn" onclick="editCurrent()">✎ Edit page</button>
+  <button class="btn primary" onclick="editCurrent()">✎ Edit current page</button>
   <button class="btn" onclick="backup()">♡ Save backup</button>
-  <button class="btn" onclick="document.getElementById('restoreFile').click()">Restore</button>
+  <button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button>
   <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
 </div>
 
-<main>
-  <div class="book-area">
-    <div class="book" id="book">
-      <div class="page left" id="leftPage"></div>
-      <div class="page right" id="rightPage"></div>
-      <div class="book-shadow"></div>
-      <div class="flip next" id="flipNext">
-        <div class="flip-face front" id="nextFront"></div>
-        <div class="flip-face back" id="nextBack"></div>
-      </div>
-      <div class="flip prev" id="flipPrev">
-        <div class="flip-face front" id="prevFront"></div>
-        <div class="flip-face back" id="prevBack"></div>
-      </div>
+<div class="book-area">
+  <div class="book">
+    <div class="page left" id="leftPage"></div>
+    <div class="page right" id="rightPage"></div>
+    <div class="book-shadow"></div>
+    <div class="flip next" id="flipNext">
+      <div class="flip-face front" id="nextFront"></div>
+      <div class="flip-face back" id="nextBack"></div>
+    </div>
+    <div class="flip prev" id="flipPrev">
+      <div class="flip-face front" id="prevFront"></div>
+      <div class="flip-face back" id="prevBack"></div>
     </div>
   </div>
+</div>
 
-  <div class="controls">
-    <button class="btn" id="prevBtn" onclick="turnPage('prev')">← Previous</button>
-    <span id="pageInfo">Pages 1–2</span>
-    <button class="btn" id="nextBtn" onclick="turnPage('next')">Next →</button>
-  </div>
-  <div class="hint">♡ Add photos, write captions, and keep your memories here ♡</div>
-</main>
+<div class="controls">
+  <button class="btn" id="prevBtn" onclick="turnPage('prev')">← Previous</button>
+  <span id="pageInfo">Pages 1–2 / 24</span>
+  <button class="btn" id="nextBtn" onclick="turnPage('next')">Next →</button>
+</div>
 
+<div class="hint">24 little pages filled with memories ♡</div>
 <footer>made with love ♡</footer>
 
 <div class="modal" id="editor">
   <div class="modal-box">
     <h2>Edit your page ♡</h2>
+
     <div class="field">
       <label>Date</label>
-      <input type="text" id="dateInput" placeholder="e.g. December 16, 2026">
+      <input id="dateInput" placeholder="e.g. January 1, 2027">
     </div>
+
     <div class="field">
       <label>Caption</label>
       <textarea id="captionInput" placeholder="Write something about this memory..."></textarea>
     </div>
+
+    <div class="section-title">♡ PHOTO LAYOUT</div>
+    <div class="layout-options" id="layoutOptions"></div>
+
+    <div class="section-title">✿ PAGE BORDER</div>
+    <div class="border-options" id="borderOptions"></div>
+
     <div class="field">
-      <label>Photo layout</label>
-      <select id="layoutInput">
-        <option value="auto">Automatic collage</option>
-        <option value="one">One photo</option>
-        <option value="two">Two photos</option>
-        <option value="three">Three photos</option>
-        <option value="four">Four photos</option>
-        <option value="five">Five photos</option>
-      </select>
+      <label>Border color</label>
+      <div class="color-row">
+        <input type="color" id="borderColor">
+        <span class="small-note">Choose a different color for this page.</span>
+      </div>
     </div>
+
     <div class="field">
-      <label>Add photos (maximum 5 per page)</label>
+      <label>Border thickness</label>
+      <div class="color-row">
+        <input type="range" id="borderWidth" min="1" max="12" value="5">
+        <span id="widthValue">5 px</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Add photos (maximum 5)</label>
       <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" multiple>
-      <p class="small-note">Choose up to 5 photos. Images are resized to help save space on your device.</p>
+      <p class="small-note">Choose up to 5 photos for this page.</p>
       <div class="photo-list" id="photoList"></div>
     </div>
+
     <div class="modal-actions">
       <button class="btn" onclick="closeEditor()">Cancel</button>
       <button class="btn primary" onclick="savePage()">Save page ♡</button>
@@ -292,267 +566,354 @@ footer{text-align:center;padding:15px;color:#ad99b8;font-size:11px}
 </div>
 
 <script>
-const KEY = 'myancahalbum_flipbook_v2';
-let pages = [];
-let spread = 0;
-let editingIndex = 0;
-let turning = false;
+const KEY='myancahalbum_flipbook_v2';
+const TOTAL=24;
+
+const layouts=[
+ ['full','One big photo','Full-page photo',1],
+ ['vertical','Two vertical','Side by side',2],
+ ['horizontal','Two stacked','Top and bottom',2],
+ ['feature-left','Big + two small','Large left, small right',3],
+ ['feature-top','Top + two small','Large top, two below',3],
+ ['grid','Four equal','Four-photo grid',4],
+ ['five','Five-photo collage','Five varied photos',5],
+ ['left-strip','Tall left','Large left, small right',2],
+ ['right-strip','Tall right','Small left, large right',2],
+ ['polaroid','Polaroid collage','Cute tilted frames',4]
+];
+
+const borders=[
+ ['solid','Classic'],
+ ['double','Double line'],
+ ['dashed','Dashed'],
+ ['dotted','Dotted'],
+ ['lace','Lace'],
+ ['vintage','Vintage'],
+ ['ribbon','Ribbon'],
+ ['floral','Floral'],
+ ['sparkle','Sparkles'],
+ ['polaroid','Polaroid'],
+ ['inner','Double detail'],
+ ['none','No border']
+];
+
+const borderColors=['#e9b4d0','#c5a5df','#df9fbe','#ad91cf','#f0c5d9','#d5b7e9'];
+
+let pages=[];
+let spread=0;
+let editingIndex=0;
+let turning=false;
+let selectedLayout='feature-left';
+let selectedBorder='solid';
 
 function blankPage(){
-  return {date:'',caption:'',layout:'auto',photos:[]};
+ return {
+  date:'',
+  caption:'',
+  layout:'feature-left',
+  border:'solid',
+  borderColor:'#e9b4d0',
+  borderWidth:5,
+  photos:[]
+ };
+}
+
+function normalizePage(p){
+ return {
+  date:p.date||'',
+  caption:p.caption||'',
+  layout:layouts.some(x=>x[0]===p.layout)?p.layout:'feature-left',
+  border:borders.some(x=>x[0]===p.border)?p.border:'solid',
+  borderColor:p.borderColor||'#e9b4d0',
+  borderWidth:Number(p.borderWidth)||5,
+  photos:Array.isArray(p.photos)?p.photos.slice(0,5):[]
+ };
 }
 
 function load(){
-  try{
-    const saved = JSON.parse(localStorage.getItem(KEY));
-    if(Array.isArray(saved) && saved.length){
-      pages = saved.map(p=>({
-        date:p.date || '',
-        caption:p.caption || '',
-        layout:p.layout || 'auto',
-        photos:Array.isArray(p.photos)?p.photos.slice(0,5):[]
-      }));
-    }
-  }catch(e){}
-  if(!pages.length) pages = [blankPage(),blankPage()];
-  if(pages.length < 2) pages.push(blankPage());
-  render();
+ try{
+  const old=JSON.parse(localStorage.getItem(KEY));
+  if(Array.isArray(old)) pages=old.slice(0,TOTAL).map(normalizePage);
+ }catch(e){}
+ while(pages.length<TOTAL) pages.push(blankPage());
+ render();
 }
 
 function save(){
-  try{
-    localStorage.setItem(KEY,JSON.stringify(pages));
-  }catch(e){
-    alert('Your browser storage is full. Try using fewer or smaller photos.');
-  }
+ try{
+  localStorage.setItem(KEY,JSON.stringify(pages));
+ }catch(e){
+  alert('Your browser storage is full. Try using fewer or smaller photos.');
+ }
 }
 
-function safeText(value){
-  return String(value || '').replace(/[&<>"']/g,c=>({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  })[c]);
+function esc(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
 
 function pageHTML(index){
-  const page = pages[index] || blankPage();
-  const photos = page.photos || [];
-  const count = photos.length;
-  const layout = page.layout === 'auto'
-    ? (count ? ['','one','two','three','four','five'][count] : 'one')
-    : page.layout;
+ const p=pages[index]||blankPage();
+ const pics=p.photos||[];
+ const photoContent=pics.length
+  ?pics.map(src=>`<img src="${src}" alt="Memory photo">`).join('')
+  :'<div class="empty">your memory goes here ♡</div>';
 
-  let photoContent = '';
-  if(count){
-    photoContent = photos.map(src=>
-      `<img src="${src}" alt="Memory photo">`
-    ).join('');
-  }else{
-    photoContent = '<div class="empty-photo">your memory goes here ♡</div>';
-  }
+ const borderClass=p.border==='none'?'border-none':
+  'border-'+p.border;
 
-  return `
-    <div class="page-inner">
-      <div class="page-date">${safeText(page.date)}</div>
-      <div class="photo-grid ${layout}">${photoContent}</div>
-      <div class="caption">${safeText(page.caption)}</div>
-      <div class="page-number">${index+1}</div>
-    </div>`;
+ const styles=`--bc:${esc(p.borderColor)};--bw:${Number(p.borderWidth)}px`;
+
+ return `<div class="page-inner ${borderClass}" style="${styles}">
+  <div class="date">${esc(p.date)}</div>
+  <div class="photos layout-${p.layout}">${photoContent}</div>
+  <div class="caption">${esc(p.caption)}</div>
+  <div class="number">${index+1}</div>
+ </div>`;
 }
 
 function render(){
-  document.getElementById('leftPage').innerHTML =
-    `<button class="edit-page" onclick="openEditor(${spread})">edit ✎</button>` +
-    pageHTML(spread);
+ document.getElementById('leftPage').innerHTML=
+  `<button class="edit-page" onclick="openEditor(${spread})">edit ✎</button>${pageHTML(spread)}`;
 
-  document.getElementById('rightPage').innerHTML =
-    `<button class="edit-page" onclick="openEditor(${spread+1})">edit ✎</button>` +
-    pageHTML(spread+1);
+ document.getElementById('rightPage').innerHTML=
+  `<button class="edit-page" onclick="openEditor(${spread+1})">edit ✎</button>${pageHTML(spread+1)}`;
 
-  const lastSpread = Math.floor((pages.length-1)/2)*2;
-  document.getElementById('prevBtn').disabled = spread <= 0;
-  document.getElementById('nextBtn').disabled = spread >= lastSpread;
-  document.getElementById('prevBtn').style.opacity = spread<=0 ? '.4':'1';
-  document.getElementById('nextBtn').style.opacity = spread>=lastSpread ? '.4':'1';
-
-  document.getElementById('pageInfo').textContent =
-    `Pages ${spread+1}–${spread+2} · ${pages.length} total`;
-}
-
-function addPage(){
-  pages.push(blankPage());
-  if(pages.length % 2 === 1) pages.push(blankPage());
-  spread = pages.length-2;
-  save();
-  render();
-  openEditor(spread);
+ document.getElementById('prevBtn').disabled=spread===0;
+ document.getElementById('nextBtn').disabled=spread>=TOTAL-2;
+ document.getElementById('pageInfo').textContent=
+  `Pages ${spread+1}–${spread+2} / ${TOTAL}`;
 }
 
 function editCurrent(){
-  openEditor(spread);
+ openEditor(spread);
 }
 
-function openEditor(index){
-  editingIndex = index;
-  while(pages.length <= index) pages.push(blankPage());
+function openEditor(i){
+ editingIndex=i;
+ const p=pages[i];
 
-  const p = pages[index];
-  document.getElementById('dateInput').value = p.date || '';
-  document.getElementById('captionInput').value = p.caption || '';
-  document.getElementById('layoutInput').value = p.layout || 'auto';
-  document.getElementById('photoInput').value = '';
-  showPhotoList();
-  document.getElementById('editor').classList.add('show');
+ document.getElementById('dateInput').value=p.date;
+ document.getElementById('captionInput').value=p.caption;
+
+ selectedLayout=p.layout;
+ selectedBorder=p.border;
+
+ document.getElementById('borderColor').value=p.borderColor;
+ document.getElementById('borderWidth').value=p.borderWidth;
+ document.getElementById('widthValue').textContent=p.borderWidth+' px';
+
+ document.getElementById('photoInput').value='';
+
+ renderLayoutChoices();
+ renderBorderChoices();
+ showPhotoList();
+
+ document.getElementById('editor').classList.add('show');
 }
 
 function closeEditor(){
-  document.getElementById('editor').classList.remove('show');
+ document.getElementById('editor').classList.remove('show');
 }
+
+function renderLayoutChoices(){
+ const root=document.getElementById('layoutOptions');
+
+ root.innerHTML=layouts.map(([id,name,desc,count])=>`
+  <button type="button" class="layout-choice ${selectedLayout===id?'selected':''}" onclick="chooseLayout('${id}')">
+   <div class="layout-icon ${id}">
+    ${Array.from({length:count},()=>'<i></i>').join('')}
+   </div>
+   <strong>${name}</strong><br>
+   <span>${desc}</span>
+  </button>
+ `).join('');
+}
+
+function chooseLayout(id){
+ selectedLayout=id;
+ renderLayoutChoices();
+}
+
+function renderBorderChoices(){
+ const root=document.getElementById('borderOptions');
+
+ root.innerHTML=borders.map(([id,name])=>`
+  <button type="button" class="border-choice ${selectedBorder===id?'selected':''}" onclick="chooseBorder('${id}')">
+   <div class="border-swatch ${id}"></div>
+   ${name}
+  </button>
+ `).join('');
+}
+
+function chooseBorder(id){
+ selectedBorder=id;
+ renderBorderChoices();
+}
+
+document.getElementById('borderWidth').addEventListener('input',function(){
+ document.getElementById('widthValue').textContent=this.value+' px';
+});
 
 function showPhotoList(){
-  const list = document.getElementById('photoList');
-  const photos = pages[editingIndex].photos || [];
-  list.innerHTML = photos.map((src,i)=>`
-    <div class="photo-item">
-      <img src="${src}" alt="Photo ${i+1}">
-      <button onclick="removePhoto(${i})" aria-label="Remove photo">×</button>
-    </div>
-  `).join('');
+ const list=document.getElementById('photoList');
+
+ list.innerHTML=pages[editingIndex].photos.map((src,i)=>`
+  <div class="photo-item">
+   <img src="${src}" alt="Photo">
+   <button type="button" onclick="removePhoto(${i})">×</button>
+  </div>
+ `).join('');
 }
 
-function removePhoto(index){
-  pages[editingIndex].photos.splice(index,1);
-  showPhotoList();
+function removePhoto(i){
+ pages[editingIndex].photos.splice(i,1);
+ showPhotoList();
 }
 
 function resizeImage(file){
-  return new Promise((resolve,reject)=>{
-    const reader = new FileReader();
-    reader.onload = ()=>{
-      const img = new Image();
-      img.onload = ()=>{
-        const max = 1200;
-        const scale = Math.min(1,max/Math.max(img.width,img.height));
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.round(img.width*scale);
-        canvas.height = Math.round(img.height*scale);
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img,0,0,canvas.width,canvas.height);
-        resolve(canvas.toDataURL('image/jpeg',0.78));
-      };
-      img.onerror = reject;
-      img.src = reader.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+
+  reader.onload=()=>{
+   const img=new Image();
+
+   img.onload=()=>{
+    const scale=Math.min(1,1200/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+
+    canvas.getContext('2d').drawImage(
+     img,0,0,canvas.width,canvas.height
+    );
+
+    resolve(canvas.toDataURL('image/jpeg',.78));
+   };
+
+   img.onerror=reject;
+   img.src=reader.result;
+  };
+
+  reader.onerror=reject;
+  reader.readAsDataURL(file);
+ });
 }
 
 document.getElementById('photoInput').addEventListener('change',async function(){
-  const files = Array.from(this.files || []);
-  const current = pages[editingIndex].photos || [];
-  const remaining = 5-current.length;
+ const files=Array.from(this.files||[]);
+ const current=pages[editingIndex].photos;
+ const allowed=files.slice(0,5-current.length);
 
-  if(files.length > remaining){
-    alert(`You can only have 5 photos per page. You can add ${remaining} more.`);
-  }
+ if(files.length>allowed.length){
+  alert('Maximum of 5 photos per page!');
+ }
 
-  const chosen = files.slice(0,remaining);
-  for(const file of chosen){
-    if(!file.type.startsWith('image/')) continue;
-    try{
-      const image = await resizeImage(file);
-      pages[editingIndex].photos.push(image);
-      showPhotoList();
-    }catch(e){
-      alert('One of your photos could not be added.');
-    }
+ for(const file of allowed){
+  if(!file.type.startsWith('image/')) continue;
+
+  try{
+   current.push(await resizeImage(file));
+   showPhotoList();
+  }catch(e){
+   alert('Could not add one of your photos.');
   }
-  this.value = '';
+ }
+
+ this.value='';
 });
 
 function savePage(){
-  const p = pages[editingIndex];
-  p.date = document.getElementById('dateInput').value.trim();
-  p.caption = document.getElementById('captionInput').value.trim();
-  p.layout = document.getElementById('layoutInput').value;
-  save();
-  closeEditor();
-  render();
+ const p=pages[editingIndex];
+
+ p.date=document.getElementById('dateInput').value.trim();
+ p.caption=document.getElementById('captionInput').value.trim();
+ p.layout=selectedLayout;
+ p.border=selectedBorder;
+ p.borderColor=document.getElementById('borderColor').value;
+ p.borderWidth=Number(document.getElementById('borderWidth').value);
+
+ save();
+ closeEditor();
+ render();
 }
 
-function turnPage(direction){
-  if(turning) return;
+function turnPage(dir){
+ if(turning)return;
 
-  const lastSpread = Math.floor((pages.length-1)/2)*2;
-  if(direction === 'next' && spread >= lastSpread) return;
-  if(direction === 'prev' && spread <= 0) return;
+ if(dir==='next'&&spread>=TOTAL-2)return;
+ if(dir==='prev'&&spread<=0)return;
 
-  turning = true;
+ turning=true;
 
-  const flip = document.getElementById(direction==='next'?'flipNext':'flipPrev');
-  const front = document.getElementById(direction==='next'?'nextFront':'prevFront');
-  const back = document.getElementById(direction==='next'?'nextBack':'prevBack');
+ const next=dir==='next';
+ const flip=document.getElementById(next?'flipNext':'flipPrev');
 
-  if(direction === 'next'){
-    front.innerHTML = pageHTML(spread+1);
-    back.innerHTML = pageHTML(spread+2);
-  }else{
-    front.innerHTML = pageHTML(spread);
-    back.innerHTML = pageHTML(spread-1);
-  }
+ document.getElementById(next?'nextFront':'prevFront').innerHTML=
+  pageHTML(next?spread+1:spread);
 
-  flip.className = 'flip ' + direction;
-  void flip.offsetWidth;
-  flip.classList.add('go');
+ document.getElementById(next?'nextBack':'prevBack').innerHTML=
+  pageHTML(next?spread+2:spread-1);
 
-  setTimeout(()=>{
-    spread += direction==='next' ? 2 : -2;
-    flip.className = 'flip ' + direction;
-    turning = false;
-    render();
-  },730);
+ flip.className='flip '+dir;
+ void flip.offsetWidth;
+ flip.classList.add('go');
+
+ setTimeout(()=>{
+  spread+=next?2:-2;
+  flip.className='flip '+dir;
+  turning=false;
+  render();
+ },730);
 }
 
 function backup(){
-  const blob = new Blob([JSON.stringify(pages)],{type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'myancahalbum-backup.json';
-  a.click();
-  URL.revokeObjectURL(url);
+ const blob=new Blob([JSON.stringify(pages)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+
+ a.href=url;
+ a.download='2027-with-heart-backup.json';
+ a.click();
+
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
 function restoreBackup(event){
-  const file = event.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
+ const file=event.target.files[0];
+ if(!file)return;
 
-  reader.onload = ()=>{
-    try{
-      const data = JSON.parse(reader.result);
-      if(!Array.isArray(data) || !data.length) throw new Error();
-      pages = data.map(p=>({
-        date:p.date || '',
-        caption:p.caption || '',
-        layout:p.layout || 'auto',
-        photos:Array.isArray(p.photos)?p.photos.slice(0,5):[]
-      }));
-      if(pages.length % 2 === 1) pages.push(blankPage());
-      spread = 0;
-      save();
-      render();
-      alert('Your album backup has been restored! ♡');
-    }catch(e){
-      alert('That backup file is not valid.');
-    }
-    event.target.value = '';
-  };
-  reader.readAsText(file);
+ const reader=new FileReader();
+
+ reader.onload=()=>{
+  try{
+   const data=JSON.parse(reader.result);
+
+   if(!Array.isArray(data))throw Error();
+
+   pages=data.slice(0,TOTAL).map(normalizePage);
+
+   while(pages.length<TOTAL)pages.push(blankPage());
+
+   spread=0;
+   save();
+   render();
+
+   alert('Your album backup has been restored ♡');
+  }catch(e){
+   alert('Invalid backup file.');
+  }
+
+  event.target.value='';
+ };
+
+ reader.readAsText(file);
 }
 
 document.getElementById('editor').addEventListener('click',e=>{
-  if(e.target.id === 'editor') closeEditor();
+ if(e.target.id==='editor')closeEditor();
 });
 
 load();
