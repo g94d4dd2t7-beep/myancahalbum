@@ -139,9 +139,7 @@ h1 {
   border-style:dotted;
   border-radius:15px;
 }
-.border-vintage:before {
-  border-style:ridge;
-}
+.border-vintage:before {border-style:ridge}
 .border-ribbon:before {
   border-style:solid;
   border-radius:18px;
@@ -214,16 +212,60 @@ h1 {
   gap:7px;
   overflow:hidden;
 }
-.photos img {
+
+/* Scrapbook-style colored photo frames */
+.photo-frame {
+  --frame-color:#c8d9ff;
+  position:relative;
+  min-width:0;
+  min-height:0;
+  width:100%;
+  height:100%;
+  padding:6px;
+  background:var(--frame-color);
+  border:2px solid color-mix(in srgb,var(--frame-color),#ffffff 18%);
+  box-shadow:0 2px 8px #7d638022;
+  overflow:hidden;
+}
+.photo-frame:after {
+  content:"";
+  position:absolute;
+  inset:4px;
+  border:1.5px dashed rgba(116,83,105,.65);
+  pointer-events:none;
+  z-index:2;
+}
+.photo-frame img {
+  display:block;
   width:100%;
   height:100%;
   min-width:0;
   min-height:0;
   object-fit:cover;
-  border:4px solid white;
-  border-radius:5px;
-  box-shadow:0 2px 8px #7d638022;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
 }
+.frame-pink {--frame-color:#f6bfd5}
+.frame-blue {--frame-color:#bfd3ff}
+.frame-mint {--frame-color:#c7edcf}
+.frame-yellow {--frame-color:#f8e9a9}
+.frame-lavender {--frame-color:#d9c6f2}
+.frame-peach {--frame-color:#f6d0b8}
+
+.photos.layout-polaroid .photo-frame {
+  padding:7px 7px 15px;
+}
+.photos.layout-polaroid .photo-frame:nth-child(odd) {
+  transform:rotate(-1.5deg);
+}
+.photos.layout-polaroid .photo-frame:nth-child(even) {
+  transform:rotate(1.5deg);
+}
+.photos.layout-polaroid .photo-frame:after {
+  inset:4px 4px 11px;
+}
+
 .photos:has(.empty) {
   display:flex;
   align-items:center;
@@ -245,25 +287,23 @@ h1 {
   font:20px 'Playfair Display',serif;
   text-align:center;
 }
+
+/* Collage cuts */
 .photos.layout-full {grid-template:1fr/1fr}
 .photos.layout-vertical {grid-template:1fr/1fr 1fr}
 .photos.layout-horizontal {grid-template:1fr 1fr/1fr}
 .photos.layout-feature-left {grid-template:1fr 1fr/1.5fr 1fr}
-.photos.layout-feature-left img:first-child {grid-row:span 2}
+.photos.layout-feature-left .photo-frame:first-child {grid-row:span 2}
 .photos.layout-feature-top {grid-template:1.4fr 1fr/1fr 1fr}
-.photos.layout-feature-top img:first-child {grid-column:span 2}
+.photos.layout-feature-top .photo-frame:first-child {grid-column:span 2}
 .photos.layout-grid {grid-template:1fr 1fr/1fr 1fr}
 .photos.layout-five {grid-template:1fr 1fr/1fr 1fr 1fr}
-.photos.layout-five img:first-child {grid-column:span 2}
-.photos.layout-five img:last-child {grid-column:span 2}
+.photos.layout-five .photo-frame:first-child {grid-column:span 2}
+.photos.layout-five .photo-frame:last-child {grid-column:span 2}
 .photos.layout-left-strip {grid-template:1fr/1.3fr .7fr}
 .photos.layout-right-strip {grid-template:1fr/.7fr 1.3fr}
 .photos.layout-polaroid {grid-template:1fr 1fr/1fr 1fr}
-.photos.layout-polaroid img {
-  border:7px solid white;
-  border-bottom-width:16px;
-  transform:rotate(-2deg);
-}
+
 .book-shadow {
   position:absolute;
   top:0;
@@ -374,6 +414,7 @@ footer {
   outline:none;
 }
 .field textarea {min-height:70px;resize:vertical}
+.field select {appearance:auto}
 .layout-options,.border-options {
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -493,7 +534,6 @@ footer {
   }
   .page {padding:8px 6px}
   .photos {gap:4px}
-  .photos img {border-width:2px}
   .date {font-size:11px}
   .caption {font-size:11px}
   .empty {font-size:16px}
@@ -570,6 +610,17 @@ footer {
     </div>
 
     <div class="field">
+      <label>Collage frame colors</label>
+      <select id="framePalette">
+        <option value="mix">Pastel mix — blue, pink, mint, yellow</option>
+        <option value="pink">Pink tones</option>
+        <option value="purple">Purple and lavender</option>
+        <option value="candy">Candy pastels</option>
+        <option value="soft">Soft neutrals</option>
+      </select>
+    </div>
+
+    <div class="field">
       <label>Border thickness</label>
       <div class="color-row">
         <input type="range" id="borderWidth" min="1" max="12" value="5">
@@ -608,6 +659,14 @@ const layouts=[
  ['polaroid','Polaroid collage','Cute tilted frames',4]
 ];
 
+const framePalettes={
+ mix:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f6d0b8'],
+ pink:['#f6bfd5','#f3aeca','#f9d4e3','#e9a8c7','#f8c7d8'],
+ purple:['#d9c6f2','#cbb5e8','#e6d9f5','#bda9df','#e4c9ec'],
+ candy:['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f6d0b8'],
+ soft:['#e7d9d0','#e8dfe9','#d7e3df','#eee6cf','#ddd6e9']
+};
+
 const borders=[
  ['solid','Classic'],
  ['double','Double line'],
@@ -638,6 +697,7 @@ function blankPage(){
   border:'solid',
   borderColor:'#e9b4d0',
   borderWidth:5,
+  framePalette:'mix',
   photos:[]
  };
 }
@@ -650,6 +710,7 @@ function normalizePage(p){
   border:borders.some(x=>x[0]===p.border)?p.border:'solid',
   borderColor:p.borderColor||'#e9b4d0',
   borderWidth:Number(p.borderWidth)||5,
+  framePalette:framePalettes[p.framePalette]?p.framePalette:'mix',
   photos:Array.isArray(p.photos)?p.photos.slice(0,5):[]
  };
 }
@@ -680,8 +741,11 @@ function esc(s){
 function pageHTML(index){
  const p=pages[index]||blankPage();
  const pics=p.photos||[];
+ const palette=framePalettes[p.framePalette]||framePalettes.mix;
+ const frameClasses=['frame-blue','frame-pink','frame-mint','frame-yellow','frame-lavender','frame-peach'];
+
  const photoContent=pics.length
-  ?pics.map(src=>`<img src="${src}" alt="Memory photo">`).join('')
+  ?pics.map((src,i)=>`<div class="photo-frame ${frameClasses[i%frameClasses.length]}" style="--frame-color:${palette[i%palette.length]}"><img src="${src}" alt="Memory photo"></div>`).join('')
   :'<div class="empty">your memory goes here ♡</div>';
 
  const borderClass=p.border==='none'?'border-none':
@@ -725,6 +789,7 @@ function openEditor(i){
  selectedBorder=p.border;
 
  document.getElementById('borderColor').value=p.borderColor;
+ document.getElementById('framePalette').value=p.framePalette||'mix';
  document.getElementById('borderWidth').value=p.borderWidth;
  document.getElementById('widthValue').textContent=p.borderWidth+' px';
 
@@ -857,6 +922,7 @@ function savePage(){
  p.layout=selectedLayout;
  p.border=selectedBorder;
  p.borderColor=document.getElementById('borderColor').value;
+ p.framePalette=document.getElementById('framePalette').value;
  p.borderWidth=Number(document.getElementById('borderWidth').value);
 
  save();
