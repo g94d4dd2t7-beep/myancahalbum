@@ -686,11 +686,16 @@ flip.addEventListener('animationend',function(e){
   /* UPDATE THE PAGES BEHIND THE FLIP FIRST */
   render();
 
-  /* HIDE THE FLIP AFTER THE NEW PAGES ARE READY */
-  flip.className='flip '+dir;
-  flip.style.willChange='auto';
+  /* CLEAN UP THE FLIP LAYER */
+flip.className='flip '+dir;
+flip.style.display='none';
+flip.style.transform='none';
+flip.style.willChange='auto';
 
-  turning=false;
+requestAnimationFrame(()=>{
+ flip.style.display='';
+ turning=false;
+});
 },{once:true});
 
 flip.classList.add('go');
