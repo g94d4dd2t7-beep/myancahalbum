@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>myancahalbum ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+*{box-sizing:border-box}
+body{
+ margin:0;padding:25px 12px 45px;
+ font-family:'DM Sans',sans-serif;color:#684d79;
+ background:linear-gradient(135deg,#fce4f1,#eadfff,#f9e8f5);
+ min-height:100vh
+}
+header{text-align:center;margin-bottom:22px}
+h1{font:700 clamp(2rem,6vw,3.2rem) 'Playfair Display',serif;color:#956db7;margin:5px}
+header p{color:#a17eae}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:0;border-radius:25px;padding:11px 17px;background:#a982cb;color:white;font-weight:bold}
+button.pink{background:#e9adce}
+button.light{background:white;color:#906da9}
+.toolbar{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px}
+.book{max-width:850px;margin:auto;background:#fffaff;border:9px solid #c7a8df;border-radius:17px;padding:22px;box-shadow:0 18px 40px #87649a55;transition:.3s}
+.book.turn{transform:rotateY(-5deg)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.title{font:600 1.4rem 'Playfair Display',serif;color:#936eae;border:0;border-bottom:1px dashed #d8b9e8;background:transparent;width:70%;padding:8px}
+.count{font-size:12px;background:#f5e7fa;padding:8px 12px;border-radius:20px}
+.photos{display:grid;gap:12px;margin-top:18px}
+.photos.one{grid-template-columns:1fr}
+.photos.two,.photos.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos.three{grid-template-columns:repeat(2,minmax(0,1fr))}
+.photos.three .card:first-child{grid-row:span 2}
+.photos.five{grid-template-columns:repeat(6,minmax(0,1fr))}
+.photos.five .card:nth-child(-n+2){grid-column:span 3}
+.photos.five .card:nth-child(n+3){grid-column:span 2}
+.card{background:white;border:1px solid #ead9ef;padding:8px;border-radius:12px;min-width:0;box-shadow:0 4px 12px #b58bc51c}
+.card img{width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;background:#f5eafa}
+.photos.one .card img{height:350px}
+.photos.three .card:first-child img{height:100%;min-height:220px}
+.photos.five .card img{height:130px}
+.card input,.card textarea{width:100%;margin-top:7px;padding:8px;border:0;border-radius:7px;background:#fff4fa;color:#765987;font-size:13px}
+.card textarea{min-height:55px;resize:vertical}
+.remove{background:#f8e3ef;color:#a25d84;padding:6px 10px;font-size:12px;margin-top:7px}
+.empty{min-height:300px;display:grid;place-items:center;text-align:center;border:2px dashed #d8bce9;border-radius:14px;color:#a184b6;padding:20px;margin-top:18px}
+.empty strong{display:block;font:600 1.4rem 'Playfair Display';margin-bottom:8px}
+.note{width:100%;margin-top:17px;border:1px dashed #d9c1e8;border-radius:10px;padding:12px;background:#fff8fd;color:#765987}
+.settings,.controls{max-width:850px;margin:15px auto;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.settings{background:#ffffffaa;padding:13px;border-radius:15px}
+select{border:1px solid #dac3e9;border-radius:20px;padding:9px;color:#765987;background:white}
+input[type=file]{display:none}
+.hint{text-align:center;font-size:12px;color:#987da9;margin-top:17px}
+@media(max-width:550px){
+ .book{padding:12px;border-width:5px}
+ .card{padding:5px}
+ .card img{height:140px}
+ .photos.one .card img{height:260px}
+ .photos.five .card img{height:105px}
+}
+</style>
+</head>
+<body>
+<header>
+<h1>myancahalbum ♡</h1>
+<p>a little book of our favorite memories ✧</p>
+</header>
+
+<div class="toolbar">
+<button class="pink" id="addPage">＋ Add a page</button>
+<button id="addPhotos">♡ Add photos</button>
+<button class="light" id="backup">Save album backup</button>
+<button class="light" id="restore">Restore backup</button>
+<input type="file" id="files" accept="image/*" multiple>
+<input type="file" id="backupFile" accept=".json">
+</div>
+
+<div class="settings">
+<strong>Page layout:</strong>
+<select id="layout">
+<option value="one">1 photo · Solo</option>
+<option value="two">2 photos · Classic</option>
+<option value="three">3 photos · Trio</option>
+<option value="four">4 photos · Grid</option>
+<option value="five">5 photos · Collage</option>
+</select>
+<span class="count" id="limit">0 / 5 photos</span>
+</div>
+
+<main class="book" id="book">
+<div class="top">
+<input class="title" id="pageTitle" value="little moments ♡">
+<span class="count" id="pageCount">Page 1 of 1</span>
+</div>
+<div class="photos two" id="photos"></div>
+<textarea class="note" id="note" rows="2" placeholder="Write a little note for this page..."></textarea>
+</main>
+
+<div class="controls">
+<button class="light" id="prev">← Back</button>
+<button class="pink" id="delete">Delete page</button>
+<button id="next">Next →</button>
+</div>
+<p class="hint">♡ Up to 5 photos per page · Unlimited pages · Made with love ♡</p>
+
+<script>
+const KEY='myancahalbum_v1';
+const blank=()=>({title:'little moments ♡',note:'',layout:'two',photos:[]});
+let pages;
+try{pages=JSON.parse(localStorage.getItem(KEY))||[blank()]}catch(e){pages=[blank()]}
+if(!Array.isArray(pages)||!pages.length)pages=[blank()];
+let current=0;
+const $=id=>document.getElementById(id);
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(pages))}
+ catch(e){alert('Storage full! Save a backup and use smaller photos.')}
+}
+function render(){
+ let p=pages[current];
+ $('pageTitle').value=p.title;
+ $('note').value=p.note;
+ $('layout').value=p.layout;
+ $('pageCount').textContent=`Page ${current+1} of ${pages.length}`;
+ $('limit').textContent=`${p.photos.length} / 5 photos`;
+ $('prev').disabled=current===0;
+ $('next').disabled=current===pages.length-1;
+ const area=$('photos');
+ area.className='photos '+p.layout;
+ area.innerHTML='';
+ if(!p.photos.length){
+ area.innerHTML='<div class="empty"><div><strong>Your memories go here ♡</strong>Tap Add photos to begin!<br>Choose up to five pictures.</div></div>';
+ return;
+ }
+ p.photos.forEach((photo,i)=>{
+ const card=document.createElement('div');
+ card.className='card';
+ const img=document.createElement('img');
+ img.src=photo.src;
+ const date=document.createElement('input');
+ date.type='date';date.value=photo.date||'';
+ date.addEventListener('change',()=>{photo.date=date.value;save()});
+ const caption=document.createElement('textarea');
+ caption.placeholder='Write a caption ♡';
+ caption.value=photo.caption||'';
+ caption.addEventListener('input',()=>{photo.caption=caption.value;save()});
+ const remove=document.createElement('button');
+ remove.className='remove';remove.textContent='Remove photo ×';
+ remove.onclick=()=>{p.photos.splice(i,1);save();render()};
+ card.append(img,date,caption,remove);
+ area.append(card);
+ });
+}
+$('pageTitle').oninput=e=>{pages[current].title=e.target.value;save()};
+$('note').oninput=e=>{pages[current].note=e.target.value;save()};
+$('layout').onchange=e=>{pages[current].layout=e.target.value;save();render()};
+$('addPage').onclick=()=>{
+ pages.splice(current+1,0,blank());current++;save();render();
+};
+$('addPhotos').onclick=()=>{
+ if(pages[current].photos.length>=5)return alert('Maximum 5 photos per page! Add another page ♡');
+ $('files').click();
+};
+$('files').onchange=async e=>{
+ const p=pages[current];
+ const selected=Array.from(e.target.files).slice(0,5-p.photos.length);
+ for(const file of selected){
+ if(!file.type.startsWith('image/'))continue;
+ const src=await compress(file);
+ p.photos.push({src,date:'',caption:''});
+ }
+ save();render();e.target.value='';
+};
+function compress(file){
+ return new Promise((resolve,reject)=>{
+ const reader=new FileReader();
+ reader.onload=()=>{
+ const image=new Image();
+ image.onload=()=>{
+ const scale=Math.min(1,1200/Math.max(image.width,image.height));
+ const canvas=document.createElement('canvas');
+ canvas.width=image.width*scale;canvas.height=image.height*scale;
+ canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+ resolve(canvas.toDataURL('image/jpeg',.78));
+ };
+ image.onerror=reject;image.src=reader.result;
+ };
+ reader.onerror=reject;reader.readAsDataURL(file);
+ });
+}
+function turn(n){
+ if(n<0||n>=pages.length)return;
+ $('book').classList.add('turn');
+ setTimeout(()=>{current=n;render();$('book').classList.remove('turn')},180);
+}
+$('prev').onclick=()=>turn(current-1);
+$('next').onclick=()=>turn(current+1);
+$('delete').onclick=()=>{
+ if(!confirm('Delete this page and its photos?'))return;
+ if(pages.length===1)pages[0]=blank();
+ else{pages.splice(current,1);current=Math.min(current,pages.length-1)}
+ save();render();
+};
+$('backup').onclick=()=>{
+ const blob=new Blob([JSON.stringify(pages)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;
+ a.download='myancahalbum-backup.json';a.click();
+ URL.revokeObjectURL(url);
+};
+$('restore').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ try{
+ const data=JSON.parse(await e.target.files[0].text());
+ if(!Array.isArray(data)||!data.length||!data.every(p=>Array.isArray(p.photos)&&p.photos.length<=5))throw Error();
+ pages=data;current=0;save();render();alert('Album restored! ♡');
+ }catch(err){alert('Invalid backup file.')}
+ e.target.value='';
+};
+render();
+</script>
+</body>
+</html>
