@@ -285,15 +285,18 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  .controls .btn{min-width:75px}
  .empty{font-size:clamp(22px,6vw,34px);padding:12px}
 }
- /* CENTER EMPTY COVER PHOTO TEMPLATE */
-.cover-photo:has(.placeholder),
-.cover-photo:has(.empty-cover),
-.cover-photo:has(.add-cover),
-.cover-photo:has(input[type="file"]) {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+/* CENTER COVER PHOTO PLACEHOLDER */
+.cover-photo.empty {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  position: absolute !important;
+  inset: 5% !important;
+  width: 90% !important;
+  height: 90% !important;
+  box-sizing: border-box !important;
+  padding: 12px !important;
 }
 </style>
 </head>
