@@ -35,12 +35,13 @@ button,input,textarea,select {font:inherit}
 button {cursor:pointer}
 header {text-align:center;padding:27px 12px 10px}
 h1 {
-  font:500 clamp(36px,7vw,53px) 'Playfair Display',serif;
+  font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;
   color:#c17fa8;
   margin:0;
 }
 .subtitle {
   font-size:12px;
+  font-weight:700;
   letter-spacing:1.8px;
   color:#a48ab9;
   margin-top:7px;
@@ -66,7 +67,15 @@ h1 {
   border:0;
 }
 .btn:disabled {opacity:.35;cursor:not-allowed}
-.book-area {padding:12px;overflow:hidden}
+
+.book-area {
+  min-height:calc(100svh - 245px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px 12px;
+  overflow:hidden;
+}
 .book {
   width:min(960px,100%);
   aspect-ratio:3 / 2;
@@ -103,6 +112,7 @@ h1 {
   min-height:0;
   position:relative;
   isolation:isolate;
+  padding:clamp(18px,3vw,28px) 0;
 }
 .page-inner:before,.page-inner:after {
   content:"";
@@ -112,9 +122,7 @@ h1 {
   z-index:3;
 }
 .page-inner:before {
-  border-style:var(--bs,solid);
-  border-color:var(--bc,#e9b4d0);
-  border-width:calc(var(--bw,5px) * 3) var(--bw,5px);
+  border:var(--bw,5px) var(--bs,solid) var(--bc,#e9b4d0);
   border-radius:var(--br,5px);
 }
 .page-inner:after {
@@ -216,7 +224,17 @@ h1 {
   border-radius:5px;
   box-shadow:0 2px 8px #7d638022;
 }
+.photos:has(.empty) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
 .empty {
+  width:auto;
+  height:100%;
+  max-width:100%;
+  aspect-ratio:3 / 4;
+  flex:0 1 auto;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -478,6 +496,7 @@ footer {
   .photos img {border-width:2px}
   .date {font-size:11px}
   .caption {font-size:11px}
+  .empty {font-size:16px}
   .controls {gap:7px}
   .controls .btn {min-width:85px}
 }
