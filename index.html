@@ -107,30 +107,52 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  z-index:3;pointer-events:none
 }
 .flip{
- position:absolute;top:0;bottom:0;width:50%;z-index:40;
- transform-style:preserve-3d;pointer-events:none;display:none
+ position:absolute;
+ top:0;
+ bottom:0;
+ width:50%;
+ z-index:40;
+ transform-style:preserve-3d;
+ pointer-events:none;
+ display:none;
 }
+
 .flip.next{right:0;transform-origin:left center}
 .flip.prev{left:0;transform-origin:right center}
+
 .flip.go.next{
  display:block;
- animation:turnNext .5s cubic-bezier(.22,.61,.36,1) forwards;
- will-change:transform;
+ animation:turnNext .5s ease-in-out forwards;
 }
 
 .flip.go.prev{
  display:block;
- animation:turnPrev .5s cubic-bezier(.22,.61,.36,1) forwards;
- will-change:transform;
+ animation:turnPrev .5s ease-in-out forwards;
 }
- .flip-face{
- position:absolute;inset:0;background:var(--paper);
- backface-visibility:hidden;overflow:hidden;
- padding:clamp(8px,1.2vw,13px);border:1px solid #eee4ef
+
+.flip-face{
+ position:absolute;
+ inset:0;
+ background:#fff !important;
+ backface-visibility:hidden;
+ overflow:hidden;
+ padding:clamp(8px,1.2vw,13px);
+ border:1px solid #eee4ef;
 }
+
+.flip-face > *{
+ visibility:hidden !important;
+}
+
 .flip-face.back{transform:rotateY(180deg)}
-@keyframes turnNext{to{transform:rotateY(-180deg)}}
-@keyframes turnPrev{to{transform:rotateY(180deg)}}
+
+@keyframes turnNext{
+ to{transform:rotateY(-180deg)}
+}
+
+@keyframes turnPrev{
+ to{transform:rotateY(180deg)}
+}
 
 /* COVER */
 .book.cover-mode{
