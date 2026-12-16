@@ -75,7 +75,7 @@ button { cursor:pointer; }
   width:min(100%,270px);
   aspect-ratio:3/4;
   overflow:hidden;
-  border:1pt solid #e8b9d3;
+  border:2pt solid #e8b9d3;
   border-radius:8px;
   background:#fbf1f8;
 }
@@ -286,7 +286,7 @@ header h1 {
   font-size:10px;
 }
 
-/* PHOTO FRAMES — EXACT 1PT OUTLINE */
+/* PHOTO FRAMES — 2PT BORDER */
 
 .photos {
   position:absolute;
@@ -311,7 +311,7 @@ header h1 {
   overflow:visible;
   background:var(--photo-color,#f6bfd5);
   padding:0;
-  border:1pt solid var(--photo-color,#f6bfd5);
+  border:2pt solid var(--photo-color,#f6bfd5);
   border-radius:5px;
   box-shadow:none;
 }
@@ -326,7 +326,7 @@ header h1 {
   border-radius:4px;
 }
 
-/* FIXED-SIZE DOODLES ATTACHED TO FRAME */
+/* SMALL FIXED-SIZE STICKERS */
 
 .photo-doodles {
   position:absolute;
@@ -338,8 +338,8 @@ header h1 {
 
 .doodle-sticker {
   position:absolute;
-  width:34px;
-  height:34px;
+  width:22px;
+  height:22px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -356,7 +356,7 @@ header h1 {
 .doodle-sticker svg .outline {
   fill:#fffaf4;
   stroke:#493126;
-  stroke-width:3.2;
+  stroke-width:12;
   stroke-linecap:round;
   stroke-linejoin:round;
 }
@@ -372,7 +372,7 @@ header h1 {
 .doodle-sticker svg .detail {
   fill:none;
   stroke:#493126;
-  stroke-width:2.5;
+  stroke-width:9;
   stroke-linecap:round;
   stroke-linejoin:round;
 }
@@ -387,20 +387,37 @@ header h1 {
 .doodle-sticker.bl { bottom:-5px; left:-5px; }
 .doodle-sticker.br { bottom:-5px; right:-5px; }
 
-.photo-frame[data-doodle="none"] .photo-doodles { display:none; }
+.photo-frame[data-doodle="none"] .photo-doodles {
+  display:none;
+}
 
-.photo-frame[data-border="stitched"] { border-style:dashed; }
-.photo-frame[data-border="double"] { border-style:double; }
-.photo-frame[data-border="dotted"] { border-style:dotted; }
-.photo-frame[data-border="solid"] { border-style:solid; }
-.photo-frame[data-border="lace"] { border-style:dotted; }
+/* BORDER PATTERNS */
+
+.photo-frame[data-border="stitched"] {
+  border-style:dashed;
+}
+
+.photo-frame[data-border="double"] {
+  border-style:double;
+}
+
+.photo-frame[data-border="dotted"],
+.photo-frame[data-border="lace"] {
+  border-style:dotted;
+}
+
+.photo-frame[data-border="solid"],
+.photo-frame[data-border="polaroid"] {
+  border-style:solid;
+}
+
 .photo-frame[data-border="scallop"] { border-radius:9px; }
 .photo-frame[data-border="cloud"] { border-radius:13px; }
 .photo-frame[data-border="flower"] { border-radius:18px; }
 .photo-frame[data-border="ribbon"] { border-radius:8px; }
 
 .photo-frame[data-border="polaroid"] {
-  border:1pt solid var(--photo-color,#f6bfd5);
+  border:2pt solid var(--photo-color,#f6bfd5);
   background:#fff;
 }
 
@@ -416,7 +433,7 @@ header h1 {
   color:#c4afcf;
   font:20px 'Playfair Display',serif;
   text-align:center;
-  border:1pt dashed #e8d9eb;
+  border:2pt dashed #e8d9eb;
 }
 
 /* COLLAGE LAYOUTS */
@@ -704,7 +721,7 @@ footer {
 .photo-thumb {
   position:relative;
   height:120px;
-  border:1pt solid var(--thumb-color,#f6bfd5);
+  border:2pt solid var(--thumb-color,#f6bfd5);
   border-radius:5px;
   overflow:hidden;
 }
@@ -713,6 +730,26 @@ footer {
   width:100%;
   height:100%;
   object-fit:cover;
+}
+
+/* PATTERNS ALSO SHOW IN EDITOR PREVIEW */
+
+.photo-thumb[data-border="stitched"] {
+  border-style:dashed;
+}
+
+.photo-thumb[data-border="dotted"],
+.photo-thumb[data-border="lace"] {
+  border-style:dotted;
+}
+
+.photo-thumb[data-border="double"] {
+  border-style:double;
+}
+
+.photo-thumb[data-border="solid"],
+.photo-thumb[data-border="polaroid"] {
+  border-style:solid;
 }
 
 .photo-controls {
@@ -777,8 +814,8 @@ footer {
 }
 
 .doodle-preview .doodle-sticker {
-  width:31px;
-  height:31px;
+  width:22px;
+  height:22px;
 }
 
 .doodle-help {
@@ -826,7 +863,7 @@ footer {
   .page { padding:5px 4px; }
   .date { font-size:10px; top:12px; padding:4px 7px; }
   .caption { font-size:10px; bottom:12px; padding:4px 7px; }
-  .doodle-sticker { width:29px; height:29px; }
+  .doodle-sticker { width:19px; height:19px; }
   .controls { gap:7px; }
   .controls .btn { min-width:80px; }
   .photo-list { grid-template-columns:1fr 1fr; }
@@ -1142,24 +1179,12 @@ function sticker(type,position){
   return `<span class="doodle-sticker ${position}">${iconSVG(type)}</span>`;
 }
 
+/* ALTERNATING STRAWBERRY + FLOWER CORNERS */
+
 function doodleMarkup(theme){
-  if(!theme||theme==='none')return '';
+  if(!theme || theme==='none') return '';
 
-  const mixed=['flower','heart','star','bow'];
-
-  const corners=theme==='mix'?mixed:
-    theme==='star'?['star','star','heart','star']:
-    theme==='heart'?['heart','heart','heart','heart']:
-    theme==='flower'?['flower','flower','flower','flower']:
-    theme==='bow'?['bow','bow','bow','bow']:
-    theme==='fruit'?['fruit','fruit','fruit','fruit']:
-    theme==='sweet'?['sweet','sweet','sweet','sweet']:
-    theme==='carrot'?['carrot','carrot','flower','carrot']:
-    theme==='bunny'?['bunny','bunny','bunny','bunny']:
-    theme==='teddy'?['teddy','teddy','teddy','teddy']:
-    theme==='envelope'?['envelope','envelope','heart','envelope']:
-    theme==='music'?['music','music','star','music']:mixed;
-
+  const corners=['fruit','flower','fruit','flower'];
   const positions=['tl','tr','bl','br'];
 
   return `<div class="photo-doodles">
@@ -1249,7 +1274,7 @@ function showPhotoList(){
     const photo=normalizePhoto(raw,i);
 
     return `<div class="photo-item">
-      <div class="photo-thumb" style="--thumb-color:${photo.color}">
+      <div class="photo-thumb" data-border="${photo.border}" style="--thumb-color:${photo.color}">
         <img src="${photo.src}" alt="Photo preview">
       </div>
 
@@ -1321,11 +1346,7 @@ function replacePhoto(index){
 
     try{
       const newPhoto=await resizeImage(file);
-
-      // Only replace the image source.
-      // The slot, position, border, color, and doodle remain unchanged.
       pages[editingIndex].photos[index].src=newPhoto;
-
       showPhotoList();
     }catch(e){
       alert('Could not replace this photo.');
