@@ -9,7 +9,7 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 :root{--pink:#e5a5c6;--purple:#b99bdb;--ink:#765c7b;--paper:#fffdfd}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle,#dbA5c244 2px,transparent 2.5px),linear-gradient(135deg,#fcf5f9,#f4effa);background-size:28px 28px,100% 100%;background-attachment:fixed}
+body{margin:0;min-height:100svh;padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle,#dba5c244 2px,transparent 2.5px),linear-gradient(135deg,#fcf5f9,#f4effa);background-size:28px 28px,100% 100%;background-attachment:fixed}
 button,input,textarea,select{font:inherit}button{cursor:pointer}
 header{text-align:center;padding:5px 12px}
 header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0}
@@ -41,7 +41,13 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 @keyframes turnNext{to{transform:rotateY(-180deg)}}
 @keyframes turnPrev{to{transform:rotateY(180deg)}}
 
-/* REAL FRONT COVER */
+/* SINGLE-PAGE FRONT COVER */
+.book.cover-mode{width:min(390px,calc((100svh - 240px)*.75),88vw);aspect-ratio:3/4;grid-template-columns:1fr}
+.book.cover-mode .page.left{display:none}
+.book.cover-mode .page.right{grid-column:1;border-radius:9px;box-shadow:0 8px 18px #78628a20}
+.book.cover-mode .book-shadow{display:none}
+.book.cover-mode .flip.next{width:100%;right:0;transform-origin:left center}
+.book.cover-mode .flip-face{padding:clamp(9px,1.5vw,16px)}
 .cover-inside{height:100%;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,18px);padding:8% 7%;text-align:center;background:linear-gradient(145deg,#fffafd,#fbf3fb);border:2pt solid #e8b9d3;position:relative}
 .cover-inside:before{content:"";position:absolute;inset:8px;border:1px dashed #e4c4dd;pointer-events:none}
 .cover-photo{width:min(72%,270px);height:auto;aspect-ratio:3/4;object-fit:cover;border:2pt solid #e8b9d3;border-radius:7px;background:#fbf1f8}
@@ -49,7 +55,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .cover-inside .cover-date{color:#b48eae;font-size:11px;letter-spacing:2px}
 .cover-inside h2{font:700 clamp(28px,5vw,48px) 'Playfair Display',serif;color:#c17fa8;margin:0}
 .cover-inside p{font-size:11px;letter-spacing:1px;color:#a48ab9;margin:0}
-.cover-edit{position:absolute;z-index:10;right:8px;top:8px;border:0;border-radius:20px;background:#f7eafa;color:#987cac;padding:6px 10px;font-size:10px}
+.cover-edit{position:absolute;z-index:10;right:8px;top:8px;border:0;border-radius:20px;background:#f7eafa;color:#987cac;padding:7px 11px;font-size:10px}
 #pageInfo{font-size:12px;color:#9c87aa;min-width:110px;text-align:center}
 .hint,footer{text-align:center;color:#a995b5;font-size:11px;padding:3px 12px}
 
@@ -71,7 +77,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .photo-frame[data-border="none"]{border:0}
 .photos .empty{grid-area:1/1/-1/-1;display:flex;align-items:center;justify-content:center;background:#fdf9fd;color:#c4afcf;font:20px 'Playfair Display',serif;border:2pt dashed #e8d9eb}
 
-/* LAYOUTS */
+/* COLLAGE LAYOUTS */
 .layout-full{grid-template:1fr/1fr}
 .layout-vertical{grid-template:1fr/1fr 1fr}
 .layout-horizontal{grid-template:1fr 1fr/1fr}
@@ -93,7 +99,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-left-strip{grid-template:1fr/1.3fr .7fr}
 .layout-right-strip{grid-template:1fr/.7fr 1.3fr}
 
-/* STICKERS */
+/* CUTE DOODLE STICKERS */
 .photo-doodles{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
 .doodle-sticker{position:absolute;width:22px;height:22px;display:block}
 .doodle-sticker svg{width:100%;height:100%;display:block;overflow:visible}
@@ -140,14 +146,15 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .photo-controls label{font-size:10px;color:#987da7}
 .photo-controls select{width:100%;padding:7px;border:1px solid #eaddec;border-radius:7px;background:#fffafd;color:#806a98;font-size:11px}
 .photo-controls input[type=color]{width:42px;height:30px;padding:2px}
-.photo-controls input[type=range]{width:100%;accent-color:#bd8eb8}
 .photo-preview-stickers{height:55px;position:relative;background:#fff8fc;border:1px solid #f0dfeb;border-radius:8px;margin-top:5px}
+.photo-preview-stickers .doodle-sticker{width:20px;height:20px}
 .replace-photo,.remove-photo{width:100%;margin-top:6px;padding:7px;border:0;border-radius:7px;font-size:11px}
 .replace-photo{background:#f0e9fa;color:#866b9c}.remove-photo{background:#faedf5;color:#a36f91}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
 @media(max-width:520px){
  header{padding-top:4px}.toolbar{gap:6px;padding:7px}.btn{padding:9px 12px;font-size:11px}
- .book-area{padding:5px}.book{width:min(100%,calc((100svh - 190px)*1.5));aspect-ratio:3/2}
+ .book-area{padding:5px}.book:not(.cover-mode){width:min(100%,calc((100svh - 190px)*1.5));aspect-ratio:3/2}
+ .book.cover-mode{width:min(310px,calc((100svh - 225px)*.75),84vw);aspect-ratio:3/4}
  .page{padding:5px 4px}.date{font-size:10px;top:12px;padding:4px 7px}.caption{font-size:10px;bottom:12px;padding:4px 7px}
  .doodle-sticker{width:19px;height:19px}.photo-list{grid-template-columns:1fr 1fr}
  .controls{gap:5px}.controls .btn{min-width:75px}
@@ -166,7 +173,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 </div>
 
 <div class="book-area">
- <div class="book" id="book">
+ <div class="book cover-mode" id="book">
   <div class="page left" id="leftPage"></div>
   <div class="page right" id="rightPage"></div>
   <div class="book-shadow"></div>
@@ -258,13 +265,13 @@ function resizeImage(file){
  });
 }
 
-/* COVER: PAGE ZERO, PHYSICALLY FLIPS TO PAGES 1–2 */
+/* FRONT COVER */
 function coverHTML(){
  return `<div class="page-inner"><div class="cover-inside">
  ${cover.photo?`<img class="cover-photo" src="${cover.photo}" alt="Cover photo">`:`<div class="cover-photo empty">your favorite memory ♡</div>`}
  ${cover.date?`<div class="cover-date">${esc(cover.date)}</div>`:''}
  <h2>${esc(cover.title||'2027 ♡')}</h2><p>another 12 months of myancah</p>
- </div><button class="cover-edit" onclick="editCover()">edit cover ✎</button></div>`;
+ </div><button class="cover-edit" onclick="editCover()">Replace the photo / Edit cover ✎</button></div>`;
 }
 function editCover(){
  document.getElementById('coverDate').value=cover.date||'';
@@ -306,7 +313,7 @@ function doodleMarkup(theme){
  return `<div class="photo-doodles">${corners.map((t,i)=>sticker(t,positions[i])).join('')}</div>`;
 }
 
-/* RENDER */
+/* RENDER PAGES */
 function pageHTML(index){
  const p=pages[index]||blankPage();
  const content=p.photos.length?p.photos.map((raw,i)=>{
@@ -316,9 +323,11 @@ function pageHTML(index){
  return `<div class="page-inner"><div class="photos layout-${p.layout}">${content}</div>${p.date?`<div class="date">${esc(p.date)}</div>`:''}${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="number">${index}</div></div>`;
 }
 function render(){
+ const book=document.getElementById('book');
  const left=document.getElementById('leftPage'),right=document.getElementById('rightPage');
+ book.classList.toggle('cover-mode',spread===-1);
  if(spread===-1){
-  left.innerHTML='<div class="page-inner blank"></div>';
+  left.innerHTML='';
   right.innerHTML=coverHTML();
   document.getElementById('pageInfo').textContent='Cover ♡';
   document.getElementById('nextBtn').textContent='Flip cover →';
@@ -339,9 +348,11 @@ function turnPage(dir){
  if(dir==='prev'&&spread===-1)return;
  turning=true;
  const next=dir==='next',flip=document.getElementById(next?'flipNext':'flipPrev');
+ const book=document.getElementById('book');
  if(next&&spread===-1){
   document.getElementById('nextFront').innerHTML=coverHTML();
   document.getElementById('nextBack').innerHTML='<div class="page-inner blank"></div>';
+  book.classList.remove('cover-mode');
  }else if(next){
   document.getElementById('nextFront').innerHTML=pageHTML(spread+1);
   document.getElementById('nextBack').innerHTML=pageHTML(spread+2);
@@ -352,8 +363,15 @@ function turnPage(dir){
   document.getElementById('prevFront').innerHTML=pageHTML(spread);
   document.getElementById('prevBack').innerHTML=pageHTML(spread-1);
  }
- flip.className='flip '+dir;void flip.offsetWidth;flip.classList.add('go');
- setTimeout(()=>{spread+=next?2:-2;flip.className='flip '+dir;turning=false;render()},740);
+ flip.className='flip '+dir;
+ void flip.offsetWidth;
+ flip.classList.add('go');
+ setTimeout(()=>{
+  spread+=next?2:-2;
+  flip.className='flip '+dir;
+  turning=false;
+  render();
+ },740);
 }
 
 /* PAGE EDITOR */
@@ -368,7 +386,6 @@ function openEditor(i){
  document.getElementById('editor').classList.add('show');
 }
 function closeEditor(){document.getElementById('editor').classList.remove('show')}
-let selectedLayout='feature-left';
 function renderLayouts(){
  document.getElementById('layoutOptions').innerHTML=layouts.map(([id,name,desc,n])=>`<button class="layout-choice ${selectedLayout===id?'selected':''}" onclick="chooseLayout('${id}')"><div class="layout-icon ${id}">${Array.from({length:n},()=>'<i></i>').join('')}</div><b>${name}</b><br>${desc}</button>`).join('');
 }
@@ -407,7 +424,7 @@ function savePage(){
  save();closeEditor();render();
 }
 
-/* BACKUP */
+/* BACKUP AND RESTORE */
 function backup(){
  const data={pages,cover};
  const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
