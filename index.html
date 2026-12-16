@@ -109,9 +109,18 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 }
 .flip.next{right:0;transform-origin:left center}
 .flip.prev{left:0;transform-origin:right center}
-.flip.go.next{display:block;animation:turnNext .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
-.flip.go.prev{display:block;animation:turnPrev .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
-.flip-face{
+.flip.go.next{
+ display:block;
+ animation:turnNext .5s cubic-bezier(.22,.61,.36,1) forwards;
+ will-change:transform;
+}
+
+.flip.go.prev{
+ display:block;
+ animation:turnPrev .5s cubic-bezier(.22,.61,.36,1) forwards;
+ will-change:transform;
+}
+ .flip-face{
  position:absolute;inset:0;background:var(--paper);
  backface-visibility:hidden;overflow:hidden;
  padding:clamp(8px,1.2vw,13px);border:1px solid #eee4ef
@@ -624,8 +633,9 @@ function render(){
  document.getElementById('nextBtn').disabled=spread>=22;
 }
 
+
 /* PAGE FLIPPING */
-function turnPage(dir){
+async function turnPage(dir){
  if(turning)return;
  if(dir==='next'&&spread>=22)return;
  if(dir==='prev'&&spread===-1)return;
@@ -649,18 +659,35 @@ function turnPage(dir){
  }
 
  flip.className='flip '+dir+(next&&spread===-1?' cover-turn':'');
- void flip.offsetWidth;
- flip.classList.add('go');
+ flip.style.willChange='transform';
 
- flip.addEventListener('animationend',function(){
+ /* WAIT FOR PHOTOS TO DECODE BEFORE FLIPPING */
+ const images=Array.from(flip.querySelectorAll('img'));
+
+ await Promise.all(
+  images.map(img=>img.decode().catch(()=>{}))
+ );
+
+ /* START ANIMATION ON A CLEAN FRAME */
+ await new Promise(resolve=>requestAnimationFrame(()=>{
+  requestAnimationFrame(resolve);
+ }));
+
+ flip.addEventListener('animationend',function(e){
+  if(e.target!==flip)return;
+
   if(next&&spread===-1)spread=0;
   else if(!next&&spread===0)spread=-1;
   else spread+=next?2:-2;
 
   flip.className='flip '+dir;
+  flip.style.willChange='auto';
+
   turning=false;
   render();
  },{once:true});
+
+ flip.classList.add('go');
 }
 
 /* EDITOR */
