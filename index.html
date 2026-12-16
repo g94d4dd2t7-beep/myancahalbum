@@ -10,8 +10,7 @@
 :root{--pink:#e5a5c6;--purple:#b99bdb;--ink:#765c7b;--paper:#fffdfd}
 *{box-sizing:border-box}
 body{margin:0;min-height:100svh;padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle,#dba5c244 2px,transparent 2.5px),linear-gradient(135deg,#fcf5f9,#f4effa);background-size:28px 28px,100% 100%;background-attachment:fixed}
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
 header{text-align:center;padding:5px 12px}
 header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;margin:0}
 .subtitle{font-size:12px;font-weight:700;letter-spacing:1.8px;color:#a48ab9;margin-top:7px}
@@ -25,17 +24,15 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .page.left{border-radius:9px 0 0 9px;box-shadow:inset -8px 0 12px -12px #745d82}
 .page.right{border-radius:0 9px 9px 0;box-shadow:inset 8px 0 12px -12px #745d82}
 .page-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;isolation:isolate}
-.date,.caption{position:absolute;z-index:12;left:50%;transform:translateX(-50%);max-width:82%;padding:5px 12px;border-radius:20px;background:#fffaf3e8;text-align:center;overflow-wrap:anywhere}
+.date,.caption{position:absolute;z-index:32;left:50%;transform:translateX(-50%);max-width:82%;padding:5px 12px;border-radius:20px;background:#fffaf3e8;text-align:center;overflow-wrap:anywhere}
 .date{top:clamp(13px,2.5vw,23px);color:#bd87ae;font:700 14px 'Playfair Display',serif}
 .caption{bottom:clamp(13px,2.5vw,23px);color:#987da7;font:italic 14px 'Playfair Display',serif}
-.number{position:absolute;z-index:13;bottom:7px;font-size:10px;color:#a58cae}
-.left .number{left:9px}
-.right .number{right:9px}
-.edit-page{position:absolute;right:8px;top:8px;z-index:15;border:0;background:#f7eafa;color:#987cac;border-radius:20px;padding:6px 10px;font-size:10px}
+.number{position:absolute;z-index:33;bottom:7px;font-size:10px;color:#a58cae}
+.left .number{left:9px}.right .number{right:9px}
+.edit-page{position:absolute;right:8px;top:8px;z-index:35;border:0;background:#f7eafa;color:#987cac;border-radius:20px;padding:6px 10px;font-size:10px}
 .book-shadow{position:absolute;top:0;bottom:0;left:50%;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#8c75901c,transparent,#8c759018);z-index:3;pointer-events:none}
-.flip{position:absolute;top:0;bottom:0;width:50%;z-index:20;transform-style:preserve-3d;pointer-events:none;display:none}
-.flip.next{right:0;transform-origin:left center}
-.flip.prev{left:0;transform-origin:right center}
+.flip{position:absolute;top:0;bottom:0;width:50%;z-index:40;transform-style:preserve-3d;pointer-events:none;display:none}
+.flip.next{right:0;transform-origin:left center}.flip.prev{left:0;transform-origin:right center}
 .flip.go.next{display:block;animation:turnNext .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
 .flip.go.prev{display:block;animation:turnPrev .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
 .flip-face{position:absolute;inset:0;background:var(--paper);backface-visibility:hidden;overflow:hidden;padding:clamp(9px,1.5vw,16px);border:1px solid #eee4ef}
@@ -50,24 +47,24 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .book.cover-mode .book-shadow{display:none}
 .book.cover-mode .flip.next{width:100%;right:0;transform-origin:left center}
 .book.cover-mode .flip-face{padding:0}
-.cover-inside{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;background:#fffafd;border:3px solid #e5a5c6;border-radius:9px;overflow:hidden}
-.cover-inside:before{content:"";position:absolute;inset:12px;border:2px dashed #e5a5c6;pointer-events:none;z-index:2}
-.cover-photo{display:block;position:absolute;inset:7% 8%;width:84%;height:86%;max-width:none;object-fit:cover;border:5px solid #e5a5c6;border-radius:12px;background:#fbf1f8}
+.cover-inside{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;background:#fffafd;border:2pt solid #e5a5c6;border-radius:9px;overflow:hidden}
+.cover-inside:before{content:"";position:absolute;inset:12px;border:2pt dashed #e5a5c6;pointer-events:none;z-index:2}
+.cover-photo{display:block;position:absolute;inset:7% 8%;width:84%;height:86%;max-width:none;object-fit:cover;border:2pt solid #e5a5c6;border-radius:12px;background:#fbf1f8}
 .cover-photo.empty{display:flex;align-items:center;justify-content:center;color:#b99cbd;font:italic 18px 'Playfair Display',serif}
 .cover-title{position:absolute;z-index:4;left:9%;right:9%;bottom:12%;text-align:center;color:#fff;font:700 clamp(27px,6vw,43px) 'Playfair Display',serif;line-height:1.12;overflow-wrap:anywhere;text-shadow:0 2px 10px #392039,0 1px 3px #392039;pointer-events:none}
 .cover-edit{position:absolute;z-index:10;right:8px;top:8px;border:0;border-radius:20px;background:#f7eafa;color:#987cac;padding:7px 11px;font-size:10px}
 #pageInfo{font-size:12px;color:#9c87aa;min-width:110px;text-align:center}
 .hint,footer{text-align:center;color:#a995b5;font-size:11px;padding:3px 12px}
 
-/* COLLAGES AND PHOTO BORDERS */
+/* ALL PHOTO BORDERS EXACTLY 2PT */
 .photos{position:absolute;inset:0;width:100%;height:100%;display:grid;min-width:0;min-height:0;z-index:1;background:#fffafd;overflow:visible}
-.photo-frame{position:relative;isolation:isolate;z-index:2;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;padding:6px;background:var(--pc,#f6bfd5);border:3px solid var(--pc,#f6bfd5);border-radius:5px}
-.photo-frame:hover{z-index:8}
-.photo-frame img{position:absolute;inset:6px;display:block;width:calc(100% - 12px);height:calc(100% - 12px);object-fit:cover;border-radius:2px}
-.photo-frame[data-border="stitched"]{border:3px dashed var(--pc)}
-.photo-frame[data-border="stitched"]:after{content:"";position:absolute;inset:3px;border:1px dashed #ffffffc9;pointer-events:none;opacity:.95;z-index:2}
-.photo-frame[data-border="dotted"]{border:4px dotted var(--pc);background:#fffafd}
-.photo-frame[data-border="plain"]{border:3px solid var(--pc)}
+.photo-frame{position:relative;isolation:auto;z-index:2;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;padding:2pt;background:var(--pc,#f6bfd5);border:2pt solid var(--pc,#f6bfd5);border-radius:3px}
+.photo-frame:hover{z-index:20}
+.photo-frame img{position:absolute;inset:2pt;display:block;width:calc(100% - 4pt);height:calc(100% - 4pt);object-fit:cover;border-radius:2px}
+.photo-frame[data-border="stitched"]{border:2pt dashed var(--pc);background:#fffafd}
+.photo-frame[data-border="stitched"]:after{content:"";position:absolute;inset:1pt;border:0;pointer-events:none}
+.photo-frame[data-border="dotted"]{border:2pt dotted var(--pc);background:#fffafd}
+.photo-frame[data-border="plain"]{border:2pt solid var(--pc)}
 .photos .empty{grid-area:1/1/-1/-1;display:flex;align-items:center;justify-content:center;background:#fdf9fd;color:#c4afcf;font:20px 'Playfair Display',serif;border:2pt dashed #e8d9eb}
 
 /* COLLAGE LAYOUTS */
@@ -92,26 +89,26 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-left-strip{grid-template:1fr/1.3fr .7fr}
 .layout-right-strip{grid-template:1fr/.7fr 1.3fr}
 
-/* STICKERS: FULLY VISIBLE AND X-Y-Y-X */
-.photo-doodles{position:absolute;inset:0;z-index:9;pointer-events:none;overflow:visible}
-.doodle-sticker{position:absolute;width:27px;height:27px;display:block;z-index:10}
+/* SMALL STICKERS — 2PT OUTLINE */
+.photo-doodles{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:visible}
+.doodle-sticker{position:absolute;width:16px;height:16px;display:block;z-index:31}
 .doodle-sticker svg{width:100%;height:100%;display:block;overflow:visible}
-.doodle-sticker .outline{stroke:#493126;stroke-width:7;stroke-linejoin:round;stroke-linecap:round}
-.doodle-sticker .detail{fill:none;stroke:#493126;stroke-width:5;stroke-linecap:round}
+.doodle-sticker .outline{stroke:#493126;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.doodle-sticker .detail{fill:none;stroke:#493126;stroke-width:2;stroke-linecap:round}
 .doodle-sticker .pink{fill:#f5a6c4}
 .doodle-sticker .yellow{fill:#ffce61}
 .doodle-sticker .green{fill:#91c77d}
 .doodle-sticker .purple{fill:#c9a8e7}
 .doodle-sticker .red{fill:#e96f70}
 .doodle-sticker .cream{fill:#ffe3a6}
-.doodle-sticker.tl{top:-13px;left:-13px}
-.doodle-sticker.tr{top:-13px;right:-13px}
-.doodle-sticker.bl{bottom:-13px;left:-13px}
-.doodle-sticker.br{bottom:-13px;right:-13px}
+.doodle-sticker.tl{top:-8px;left:-8px}
+.doodle-sticker.tr{top:-8px;right:-8px}
+.doodle-sticker.bl{bottom:-8px;left:-8px}
+.doodle-sticker.br{bottom:-8px;right:-8px}
 .photo-frame[data-doodle="none"] .photo-doodles{display:none}
 
 /* EDITOR */
-.modal{display:none;position:fixed;inset:0;z-index:40;background:#4c3c5866;align-items:center;justify-content:center;padding:14px}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#4c3c5866;align-items:center;justify-content:center;padding:14px}
 .modal.show{display:flex}
 .modal-box{width:min(600px,100%);max-height:92vh;overflow:auto;background:#fffafd;border-radius:20px;padding:21px;box-shadow:0 15px 50px #39244730}
 .modal-box h2{font:500 25px 'Playfair Display',serif;color:#b17fae;margin:0 0 14px}
@@ -143,21 +140,22 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-icon.right-strip{grid-template:1fr/.7fr 1.3fr}
 .photo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 .photo-item{min-width:0;padding:7px;border:1px solid #eaddec;border-radius:12px;background:white}
-.photo-thumb{height:110px;padding:5px;border:3px solid var(--pc);border-radius:5px;overflow:hidden}
+.photo-thumb{height:110px;padding:2pt;border:2pt solid var(--pc);border-radius:5px;overflow:hidden}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:2px}
-.photo-thumb[data-border="stitched"]{border:3px dashed var(--pc);outline:1px dashed #fff;outline-offset:-5px}
-.photo-thumb[data-border="dotted"]{border:4px dotted var(--pc)}
-.photo-thumb[data-border="plain"]{border:3px solid var(--pc)}
+.photo-thumb[data-border="stitched"]{border:2pt dashed var(--pc)}
+.photo-thumb[data-border="dotted"]{border:2pt dotted var(--pc)}
+.photo-thumb[data-border="plain"]{border:2pt solid var(--pc)}
 .photo-controls{display:grid;gap:5px;margin-top:7px}
 .photo-controls label{font-size:10px;color:#987da7}
 .photo-controls select{width:100%;padding:7px;border:1px solid #eaddec;border-radius:7px;background:#fffafd;color:#806a98;font-size:11px}
 .photo-controls input[type=color]{width:42px;height:30px;padding:2px}
 .photo-preview-stickers{height:55px;position:relative;background:#fff8fc;border:1px solid #f0dfeb;border-radius:8px;margin-top:5px;overflow:visible}
-.photo-preview-stickers .doodle-sticker{width:20px;height:20px}
+.photo-preview-stickers .doodle-sticker{width:14px;height:14px}
 .replace-photo,.remove-photo{width:100%;margin-top:6px;padding:7px;border:0;border-radius:7px;font-size:11px}
 .replace-photo{background:#f0e9fa;color:#866b9c}
 .remove-photo{background:#faedf5;color:#a36f91}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+
 @media(max-width:520px){
  header{padding-top:4px}
  .toolbar{gap:6px;padding:7px}
@@ -168,7 +166,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  .page{padding:5px 4px}
  .date{font-size:10px;top:12px;padding:4px 7px}
  .caption{font-size:10px;bottom:12px;padding:4px 7px}
- .doodle-sticker{width:24px;height:24px}
+ .doodle-sticker{width:14px;height:14px}
  .photo-list{grid-template-columns:1fr 1fr}
  .controls{gap:5px}
  .controls .btn{min-width:75px}
@@ -323,9 +321,9 @@ function doodleMarkup(theme){
  if(!theme||theme==='none')return '';
  const partners={fruit:'flower',flower:'fruit',star:'heart',heart:'star',bow:'heart',sweet:'star',carrot:'flower',bunny:'heart',teddy:'bow',envelope:'heart',music:'star'};
  const second=partners[theme]||'flower';
- const cornerDesigns={tl:theme,tr:second,bl:second,br:theme};
- const positions=['tl','tr','bl','br'];
- return `<div class="photo-doodles">${positions.map(pos=>sticker(cornerDesigns[pos],pos)).join('')}</div>`;
+ const positions=['tl','tr','br','bl'];
+ const designs=[theme,second,second,theme];
+ return `<div class="photo-doodles">${positions.map((pos,i)=>sticker(designs[i],pos)).join('')}</div>`;
 }
 
 /* PAGE RENDER */
