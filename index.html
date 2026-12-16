@@ -7,9 +7,22 @@
 <title>2027 ♡ myancahalbum</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
-:root{--pink:#e5a5c6;--purple:#b99bdb;--ink:#765c7b;--paper:#fffdfd}
+
+:root{
+ --pink:#e5a5c6;
+ --purple:#b99bdb;
+ --ink:#765c7b;
+ --paper:#fffdfd;
+}
 *{box-sizing:border-box}
-body{margin:0;min-height:100svh;padding:12px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'DM Sans',sans-serif;color:var(--ink);background:radial-gradient(circle,#dba5c244 2px,transparent 2.5px),linear-gradient(135deg,#fcf5f9,#f4effa);background-size:28px 28px,100% 100%;background-attachment:fixed}
+body{
+ margin:0;min-height:100svh;padding:12px 0;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ font-family:'DM Sans',sans-serif;color:var(--ink);
+ background:radial-gradient(circle,#dba5c244 2px,transparent 2.5px),linear-gradient(135deg,#fcf5f9,#f4effa);
+ background-size:28px 28px,100% 100%;
+ background-attachment:fixed
+}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{text-align:center;padding:5px 12px}
@@ -20,51 +33,150 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .btn.primary{background:linear-gradient(110deg,var(--pink),var(--purple));color:white;border:0}
 .btn:disabled{opacity:.35;cursor:not-allowed}
 .book-area{width:100%;display:flex;align-items:center;justify-content:center;padding:8px}
-.book{width:min(960px,calc((100svh - 210px)*1.5),100%);aspect-ratio:3/2;display:grid;grid-template-columns:1fr 1fr;position:relative;perspective:2000px;filter:drop-shadow(0 15px 20px #78628a25)}
-.page{position:relative;min-width:0;min-height:0;background:var(--paper);overflow:hidden;padding:clamp(9px,1.5vw,16px);border:1px solid #eee4ef}
+.book{
+ width:min(960px,calc((100svh - 210px)*1.5),100%);
+ aspect-ratio:3/2;display:grid;grid-template-columns:1fr 1fr;
+ position:relative;perspective:2000px;
+ filter:drop-shadow(0 15px 20px #78628a25)
+}
+.page{
+ position:relative;min-width:0;min-height:0;
+ background:var(--paper);overflow:hidden;
+ padding:clamp(8px,1.2vw,13px);
+ border:1px solid #eee4ef
+}
 .page.left{border-radius:9px 0 0 9px;box-shadow:inset -8px 0 12px -12px #745d82}
 .page.right{border-radius:0 9px 9px 0;box-shadow:inset 8px 0 12px -12px #745d82}
-.page-inner{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px;isolation:isolate}
-.date,.caption{position:absolute;z-index:32;left:50%;transform:translateX(-50%);max-width:82%;padding:5px 12px;border-radius:20px;background:#fffaf3e8;text-align:center;overflow-wrap:anywhere}
+.page-inner{
+ position:relative;width:100%;height:100%;overflow:hidden;
+ border-radius:4px;isolation:isolate;background:#fffafd
+}
+.date,.caption{
+ position:absolute;z-index:32;left:50%;transform:translateX(-50%);
+ max-width:82%;padding:5px 12px;border-radius:20px;
+ background:#fffaf3e8;text-align:center;overflow-wrap:anywhere
+}
 .date{top:clamp(13px,2.5vw,23px);color:#bd87ae;font:700 14px 'Playfair Display',serif}
 .caption{bottom:clamp(13px,2.5vw,23px);color:#987da7;font:italic 14px 'Playfair Display',serif}
 .number{position:absolute;z-index:33;bottom:7px;font-size:10px;color:#a58cae}
 .left .number{left:9px}
 .right .number{right:9px}
-.edit-page{position:absolute;right:8px;top:8px;z-index:35;border:0;background:#f7eafa;color:#987cac;border-radius:20px;padding:6px 10px;font-size:10px}
-.book-shadow{position:absolute;top:0;bottom:0;left:50%;width:12px;transform:translateX(-50%);background:linear-gradient(90deg,#8c75901c,transparent,#8c759018);z-index:3;pointer-events:none}
-.flip{position:absolute;top:0;bottom:0;width:50%;z-index:40;transform-style:preserve-3d;pointer-events:none;display:none}
+.edit-page{
+ position:absolute;right:8px;top:8px;z-index:35;border:0;
+ background:#f7eafa;color:#987cac;border-radius:20px;
+ padding:6px 10px;font-size:10px
+}
+.book-shadow{
+ position:absolute;top:0;bottom:0;left:50%;width:12px;
+ transform:translateX(-50%);
+ background:linear-gradient(90deg,#8c75901c,transparent,#8c759018);
+ z-index:3;pointer-events:none
+}
+.flip{
+ position:absolute;top:0;bottom:0;width:50%;z-index:40;
+ transform-style:preserve-3d;pointer-events:none;display:none
+}
 .flip.next{right:0;transform-origin:left center}
 .flip.prev{left:0;transform-origin:right center}
 .flip.go.next{display:block;animation:turnNext .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
 .flip.go.prev{display:block;animation:turnPrev .38s cubic-bezier(.2,.72,.25,1) forwards;will-change:transform}
-.flip-face{position:absolute;inset:0;background:var(--paper);backface-visibility:hidden;overflow:hidden;padding:clamp(9px,1.5vw,16px);border:1px solid #eee4ef}
+.flip-face{
+ position:absolute;inset:0;background:var(--paper);
+ backface-visibility:hidden;overflow:hidden;
+ padding:clamp(8px,1.2vw,13px);border:1px solid #eee4ef
+}
 .flip-face.back{transform:rotateY(180deg)}
 @keyframes turnNext{to{transform:rotateY(-180deg)}}
 @keyframes turnPrev{to{transform:rotateY(180deg)}}
 
 /* COVER */
-.book.cover-mode{width:min(480px,calc((100svh - 210px)*.75),50vw);aspect-ratio:3/4;grid-template-columns:1fr}
+.book.cover-mode{
+ width:min(480px,calc((100svh - 210px)*.75),50vw);
+ aspect-ratio:3/4;grid-template-columns:1fr
+}
 .book.cover-mode .page.left{display:none}
-.book.cover-mode .page.right{grid-column:1;border-radius:9px;box-shadow:0 8px 18px #78628a20;padding:0}
+.book.cover-mode .page.right{
+ grid-column:1;border-radius:9px;
+ box-shadow:0 8px 18px #78628a20;padding:0
+}
 .book.cover-mode .book-shadow{display:none}
 .book.cover-mode .flip.next{width:100%;right:0;transform-origin:left center}
 .book.cover-mode .flip-face{padding:0}
-.cover-inside{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;background:#fffafd;border:2pt solid #e5a5c6;border-radius:9px;overflow:hidden}
-.cover-inside:before{content:"";position:absolute;inset:12px;border:2pt dashed #e5a5c6;pointer-events:none;z-index:2}
-.cover-photo{display:block;position:absolute;inset:7% 8%;width:84%;height:86%;max-width:none;object-fit:cover;border:2pt solid #e5a5c6;border-radius:12px;background:#fbf1f8}
+.cover-inside{
+ position:absolute;inset:0;width:100%;height:100%;
+ display:block;padding:0;margin:0;background:#fffafd;
+ border:2pt solid #e5a5c6;border-radius:9px;overflow:hidden
+}
+.cover-inside:before{
+ content:"";position:absolute;inset:9px;
+ border:1pt dashed #e5a5c6;pointer-events:none;z-index:2
+}
+.cover-photo{
+ display:block;position:absolute;inset:5%;
+ width:90%;height:90%;max-width:none;object-fit:cover;
+ border:1pt solid #e5a5c6;border-radius:7px;background:#fbf1f8
+}
 .cover-photo.empty{display:flex;align-items:center;justify-content:center;color:#b99cbd;font:italic 18px 'Playfair Display',serif}
-.cover-title{position:absolute;z-index:4;left:9%;right:9%;bottom:12%;text-align:center;color:#fff;font:700 clamp(27px,6vw,43px) 'Playfair Display',serif;line-height:1.12;overflow-wrap:anywhere;text-shadow:0 2px 10px #392039,0 1px 3px #392039;pointer-events:none}
-.cover-edit{position:absolute;z-index:10;right:8px;top:8px;border:0;border-radius:20px;background:#f7eafa;color:#987cac;padding:7px 11px;font-size:10px}
+.cover-title{
+ position:absolute;z-index:4;left:9%;right:9%;bottom:12%;
+ text-align:center;color:#fff;
+ font:700 clamp(27px,6vw,43px) 'Playfair Display',serif;
+ line-height:1.12;overflow-wrap:anywhere;
+ text-shadow:0 2px 10px #392039,0 1px 3px #392039;
+ pointer-events:none
+}
+.cover-edit{
+ position:absolute;z-index:10;right:8px;top:8px;border:0;
+ border-radius:20px;background:#f7eafa;color:#987cac;
+ padding:7px 11px;font-size:10px
+}
 #pageInfo{font-size:12px;color:#9c87aa;min-width:110px;text-align:center}
 .hint,footer{text-align:center;color:#a995b5;font-size:11px;padding:3px 12px}
 
-/* PHOTO FRAMES: ALL BORDERS EXACTLY 2PT */
-.photos{position:absolute;inset:0;width:100%;height:100%;display:grid;min-width:0;min-height:0;z-index:1;background:#fffafd;overflow:hidden}
-.photo-frame{position:relative;isolation:isolate;z-index:1;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden;padding:2pt;background:var(--pc,#f6bfd5);border:2pt solid var(--pc,#f6bfd5);border-radius:3px}
-.photo-frame img{position:absolute;inset:2pt;display:block;width:calc(100% - 4pt);height:calc(100% - 4pt);object-fit:cover;border-radius:2px;z-index:0}
+/* SAME FULL-PAGE TEMPLATE FOR EMPTY AND PHOTO PAGES */
+.page-inner{
+ border:2pt solid #e5a5c6;
+ border-radius:7px;
+ padding:5px;
+}
+.photos{
+ position:absolute;inset:5px;
+ width:auto;height:auto;
+ display:grid;min-width:0;min-height:0;
+ z-index:1;background:#fffafd;overflow:hidden;
+ gap:5px;padding:0
+}
+.empty{
+ position:absolute;inset:5px;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;
+ color:#b49ab8;
+ font:500 clamp(24px,4vw,42px) 'Playfair Display',serif;
+ line-height:1.35;
+ padding:18px;
+ background:#fffafd;
+ border:1pt dashed #e5cddd;
+ border-radius:5px;
+ overflow:hidden
+}
+.empty span{display:block}
+.empty .empty-heart{font-size:1.05em;margin-top:12px}
+
+/* PHOTO FRAMES */
+.photo-frame{
+ position:relative;isolation:isolate;z-index:1;
+ min-width:0;min-height:0;width:100%;height:100%;
+ overflow:hidden;padding:1pt;
+ background:var(--pc,#f6bfd5);
+ border:2pt solid var(--pc,#f6bfd5);
+ border-radius:3px
+}
+.photo-frame img{
+ position:absolute;inset:1pt;display:block;
+ width:calc(100% - 2pt);height:calc(100% - 2pt);
+ object-fit:cover;border-radius:2px;z-index:0
+}
 .photo-frame[data-border="stitched"]{border:2pt dashed var(--pc);background:#fffafd}
-.photo-frame[data-border="stitched"]:after{content:"";position:absolute;inset:1pt;border:0;pointer-events:none}
 .photo-frame[data-border="dotted"]{border:2pt dotted var(--pc);background:#fffafd}
 .photo-frame[data-border="plain"]{border:2pt solid var(--pc)}
 
@@ -90,9 +202,9 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-left-strip{grid-template:1fr/1.3fr .7fr}
 .layout-right-strip{grid-template:1fr/.7fr 1.3fr}
 
-/* SMALL STICKERS: INSIDE EACH PHOTO, 1MM FROM EDGES */
+/* STICKERS */
 .photo-doodles{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
-.doodle-sticker{position:absolute;width:16px;height:16px;display:block;z-index:6}
+.doodle-sticker{position:absolute;width:13px;height:13px;display:block;z-index:6}
 .doodle-sticker svg{width:100%;height:100%;display:block;overflow:hidden}
 .doodle-sticker .outline{stroke:#493126;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .doodle-sticker .detail{fill:none;stroke:#493126;stroke-width:2;stroke-linecap:round}
@@ -141,7 +253,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-icon.right-strip{grid-template:1fr/.7fr 1.3fr}
 .photo-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
 .photo-item{min-width:0;padding:7px;border:1px solid #eaddec;border-radius:12px;background:white}
-.photo-thumb{height:110px;padding:2pt;border:2pt solid var(--pc);border-radius:5px;overflow:hidden}
+.photo-thumb{height:110px;padding:1pt;border:2pt solid var(--pc);border-radius:5px;overflow:hidden}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;border-radius:2px}
 .photo-thumb[data-border="stitched"]{border:2pt dashed var(--pc)}
 .photo-thumb[data-border="dotted"]{border:2pt dotted var(--pc)}
@@ -151,30 +263,37 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .photo-controls select{width:100%;padding:7px;border:1px solid #eaddec;border-radius:7px;background:#fffafd;color:#806a98;font-size:11px}
 .photo-controls input[type=color]{width:42px;height:30px;padding:2px}
 .photo-preview-stickers{height:55px;position:relative;background:#fff8fc;border:1px solid #f0dfeb;border-radius:8px;margin-top:5px;overflow:hidden}
-.photo-preview-stickers .doodle-sticker{width:14px;height:14px}
+.photo-preview-stickers .doodle-sticker{width:13px;height:13px}
 .replace-photo,.remove-photo{width:100%;margin-top:6px;padding:7px;border:0;border-radius:7px;font-size:11px}
 .replace-photo{background:#f0e9fa;color:#866b9c}
 .remove-photo{background:#faedf5;color:#a36f91}
 .modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:18px}
+
 @media(max-width:520px){
  header{padding-top:4px}
  .toolbar{gap:6px;padding:7px}
  .btn{padding:9px 12px;font-size:11px}
  .book-area{padding:5px}
  .book:not(.cover-mode){width:min(100%,calc((100svh - 190px)*1.5));aspect-ratio:3/2}
- .book.cover-mode{width:min(50vw,calc((100svh - 190px)*.75),310px);aspect-ratio:3/4}
- .page{padding:5px 4px}
+ .book.cover-mode{width:min(50vw,calc((100svh - 190px)*.75));aspect-ratio:3/4}
+ .page{padding:4px 3px}
  .date{font-size:10px;top:12px;padding:4px 7px}
  .caption{font-size:10px;bottom:12px;padding:4px 7px}
- .doodle-sticker{width:14px;height:14px}
+ .doodle-sticker{width:12px;height:12px}
  .photo-list{grid-template-columns:1fr 1fr}
  .controls{gap:5px}
  .controls .btn{min-width:75px}
+ .empty{font-size:clamp(22px,6vw,34px);padding:12px}
 }
 </style>
 </head>
 <body>
-<header><h1>2027 ♡</h1><div class="subtitle">another 12 months of myancah</div></header>
+
+<header>
+ <h1>2027 ♡</h1>
+ <div class="subtitle">another 12 months of myancah</div>
+</header>
+
 <div class="toolbar">
  <button class="btn primary" onclick="editCurrent()">✎ Edit current page</button>
  <button class="btn" onclick="editCover()">♡ Edit cover</button>
@@ -182,15 +301,23 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  <button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button>
  <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
 </div>
+
 <div class="book-area">
  <div class="book cover-mode" id="book">
   <div class="page left" id="leftPage"></div>
   <div class="page right" id="rightPage"></div>
   <div class="book-shadow"></div>
-  <div class="flip next" id="flipNext"><div class="flip-face front" id="nextFront"></div><div class="flip-face back" id="nextBack"></div></div>
-  <div class="flip prev" id="flipPrev"><div class="flip-face front" id="prevFront"></div><div class="flip-face back" id="prevBack"></div></div>
+  <div class="flip next" id="flipNext">
+   <div class="flip-face front" id="nextFront"></div>
+   <div class="flip-face back" id="nextBack"></div>
+  </div>
+  <div class="flip prev" id="flipPrev">
+   <div class="flip-face front" id="prevFront"></div>
+   <div class="flip-face back" id="prevBack"></div>
+  </div>
  </div>
 </div>
+
 <div class="controls">
  <button class="btn" id="prevBtn" onclick="turnPage('prev')">← Previous</button>
  <span id="pageInfo">Cover ♡</span>
@@ -204,28 +331,50 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
   <h2>Edit your front cover ♡</h2>
   <div class="field"><label>Cover photo (3:4)</label><input type="file" id="coverUpload" accept="image/*"></div>
   <div class="field"><label>Front page title (optional)</label><input id="coverTitleInput" maxlength="45" placeholder="e.g. our little memories ♡"></div>
-  <div class="modal-actions"><button class="btn" onclick="closeCover()">Cancel</button><button class="btn primary" onclick="saveCover()">Save cover ♡</button></div>
+  <div class="modal-actions">
+   <button class="btn" onclick="closeCover()">Cancel</button>
+   <button class="btn primary" onclick="saveCover()">Save cover ♡</button>
+  </div>
  </div>
 </div>
+
 <div class="modal" id="editor">
  <div class="modal-box">
   <h2>Edit your page ♡</h2>
-  <div class="field"><label>Date (2027 is fixed)</label><div class="date-pickers">
-   <select id="monthInput"><option value="">Select month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
-   <select id="dayInput"><option value="">Day</option></select>
-   <span class="fixed-year">2027</span>
-  </div></div>
+  <div class="field">
+   <label>Date (2027 is fixed)</label>
+   <div class="date-pickers">
+    <select id="monthInput">
+     <option value="">Select month</option>
+     <option>January</option><option>February</option><option>March</option>
+     <option>April</option><option>May</option><option>June</option>
+     <option>July</option><option>August</option><option>September</option>
+     <option>October</option><option>November</option><option>December</option>
+    </select>
+    <select id="dayInput"><option value="">Day</option></select>
+    <span class="fixed-year">2027</span>
+   </div>
+  </div>
   <div class="field"><label>Caption</label><textarea id="captionInput" placeholder="Write something about this memory..."></textarea></div>
   <div class="section-title">♡ COLLAGE LAYOUT — 3:4 PAGE</div>
   <div class="layout-options" id="layoutOptions"></div>
   <div class="section-title">♡ YOUR PHOTOS</div>
-  <div class="field"><label>Add photos (maximum 5)</label><input type="file" id="photoInput" accept="image/*" multiple><p class="small-note">Use Replace photo to change a picture without changing its slot or design.</p><div class="photo-list" id="photoList"></div></div>
-  <div class="modal-actions"><button class="btn" onclick="closeEditor()">Cancel</button><button class="btn primary" onclick="savePage()">Save page ♡</button></div>
+  <div class="field">
+   <label>Add photos (maximum 5)</label>
+   <input type="file" id="photoInput" accept="image/*" multiple>
+   <p class="small-note">Use Replace photo to change a picture without changing its slot or design.</p>
+   <div class="photo-list" id="photoList"></div>
+  </div>
+  <div class="modal-actions">
+   <button class="btn" onclick="closeEditor()">Cancel</button>
+   <button class="btn primary" onclick="savePage()">Save page ♡</button>
+  </div>
  </div>
 </div>
 
 <script>
 const KEY='myancahalbum_flipbook_v2',COVER_KEY='myancahalbum_cover_v1',TOTAL=24;
+
 const layouts=[
  ['full','One big photo','Full-page photo',1],
  ['vertical','Two vertical','Side by side',2],
@@ -237,6 +386,7 @@ const layouts=[
  ['left-strip','Two photos','Large left + small right',2],
  ['right-strip','Two photos','Small left + large right',2]
 ];
+
 const borders=[['dotted','Dotted'],['stitched','Stitched'],['plain','Plain']];
 const colors=['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f4c6b5','#c5e5e7','#f2c7df'];
 const doodles=[
@@ -244,29 +394,60 @@ const doodles=[
  ['bow','Ribbon'],['sweet','Ice cream'],['carrot','Carrot'],['bunny','Bunny'],
  ['teddy','Teddy bear'],['envelope','Envelope'],['music','Music'],['none','No stickers']
 ];
+
 let pages=[],spread=-1,editingIndex=0,turning=false,selectedLayout='feature-left';
 let cover={photo:'',title:''};
 const monthNames=['January','February','March','April','May','June','July','August','September','October','November','December'];
 
 function blankPage(){return {date:'',caption:'',layout:'feature-left',photos:[]}}
+
 function normalizePhoto(p,i){
  if(typeof p==='string')p={src:p};
  p=p||{};
- return {src:p.src||p.data||'',border:borders.some(x=>x[0]===p.border)?p.border:'stitched',color:p.color||colors[i%colors.length],doodle:doodles.some(x=>x[0]===p.doodle)?p.doodle:'fruit'};
+ return {
+  src:p.src||p.data||'',
+  border:borders.some(x=>x[0]===p.border)?p.border:'stitched',
+  color:p.color||colors[i%colors.length],
+  doodle:doodles.some(x=>x[0]===p.doodle)?p.doodle:'fruit'
+ };
 }
+
 function normalizePage(p){
  p=p||{};
- return {date:p.date||'',caption:p.caption||'',layout:layouts.some(x=>x[0]===p.layout)?p.layout:'feature-left',photos:Array.isArray(p.photos)?p.photos.slice(0,5).map(normalizePhoto):[]};
+ return {
+  date:p.date||'',
+  caption:p.caption||'',
+  layout:layouts.some(x=>x[0]===p.layout)?p.layout:'feature-left',
+  photos:Array.isArray(p.photos)?p.photos.slice(0,5).map(normalizePhoto):[]
+ };
 }
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function esc(s){
+ return String(s||'').replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+
 function load(){
- try{const d=JSON.parse(localStorage.getItem(KEY)||'[]');if(Array.isArray(d))pages=d.slice(0,TOTAL).map(normalizePage)}catch(e){}
+ try{
+  const d=JSON.parse(localStorage.getItem(KEY)||'[]');
+  if(Array.isArray(d))pages=d.slice(0,TOTAL).map(normalizePage);
+ }catch(e){}
  while(pages.length<TOTAL)pages.push(blankPage());
  try{cover={...cover,...JSON.parse(localStorage.getItem(COVER_KEY)||'{}')}}catch(e){}
  render();
 }
-function save(){try{localStorage.setItem(KEY,JSON.stringify(pages))}catch(e){alert('Storage is full. Try smaller photos or save a backup.')}}
-function saveCoverData(){try{localStorage.setItem(COVER_KEY,JSON.stringify(cover))}catch(e){alert('Storage is full. Try a smaller cover photo.')}}
+
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(pages))}
+ catch(e){alert('Storage is full. Try smaller photos or save a backup.')}
+}
+
+function saveCoverData(){
+ try{localStorage.setItem(COVER_KEY,JSON.stringify(cover))}
+ catch(e){alert('Storage is full. Try a smaller cover photo.')}
+}
+
 function resizeImage(file){
  return new Promise((resolve,reject)=>{
   const r=new FileReader();
@@ -274,29 +455,49 @@ function resizeImage(file){
    const im=new Image();
    im.onload=()=>{
     const s=Math.min(1,1200/Math.max(im.width,im.height));
-    const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);
+    const c=document.createElement('canvas');
+    c.width=Math.round(im.width*s);
+    c.height=Math.round(im.height*s);
     c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     resolve(c.toDataURL('image/jpeg',.78));
-   };im.onerror=reject;im.src=r.result;
-  };r.onerror=reject;r.readAsDataURL(file);
+   };
+   im.onerror=reject;
+   im.src=r.result;
+  };
+  r.onerror=reject;
+  r.readAsDataURL(file);
  });
 }
 
 /* COVER */
 function coverHTML(){
- return `<div class="page-inner"><div class="cover-inside">${cover.photo?`<img class="cover-photo" src="${cover.photo}" alt="Cover photo">`:`<div class="cover-photo empty">Add your cover photo ♡</div>`}${cover.title?`<div class="cover-title">${esc(cover.title)}</div>`:''}</div><button class="cover-edit" onclick="editCover()">Edit cover ✎</button></div>`;
+ return `<div class="page-inner">
+  <div class="cover-inside">
+   ${cover.photo?`<img class="cover-photo" src="${cover.photo}" alt="Cover photo">`:`<div class="cover-photo empty">Add your cover photo ♡</div>`}
+   ${cover.title?`<div class="cover-title">${esc(cover.title)}</div>`:''}
+  </div>
+  <button class="cover-edit" onclick="editCover()">Edit cover ✎</button>
+ </div>`;
 }
+
 function editCover(){
  document.getElementById('coverUpload').value='';
  document.getElementById('coverTitleInput').value=cover.title||'';
  document.getElementById('coverEditor').classList.add('show');
 }
+
 function closeCover(){document.getElementById('coverEditor').classList.remove('show')}
+
 async function saveCover(){
  const f=document.getElementById('coverUpload').files[0];
  cover.title=document.getElementById('coverTitleInput').value.trim();
- if(f){try{cover.photo=await resizeImage(f)}catch(e){alert('Could not load that photo.');return}}
- saveCoverData();closeCover();render();
+ if(f){
+  try{cover.photo=await resizeImage(f)}
+  catch(e){alert('Could not load that photo.');return}
+ }
+ saveCoverData();
+ closeCover();
+ render();
 }
 
 /* STICKER ART */
@@ -316,30 +517,54 @@ function iconSVG(t){
  };
  return `<svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet">${art[t]||art.star}</svg>`;
 }
+
 function sticker(t,pos){return `<span class="doodle-sticker ${pos}">${iconSVG(t)}</span>`}
+
 function doodleMarkup(theme){
  if(!theme||theme==='none')return '';
- const partners={fruit:'flower',flower:'fruit',star:'heart',heart:'star',bow:'heart',sweet:'star',carrot:'flower',bunny:'heart',teddy:'bow',envelope:'heart',music:'star'};
+ const partners={
+  fruit:'flower',flower:'fruit',star:'heart',heart:'star',
+  bow:'heart',sweet:'star',carrot:'flower',bunny:'heart',
+  teddy:'bow',envelope:'heart',music:'star'
+ };
  const second=partners[theme]||'flower';
  const positions=['tl','tr','br','bl'];
- const designs=[theme,second,second,theme];
+ const designs=[theme,second,theme,second];
  return `<div class="photo-doodles">${positions.map((pos,i)=>sticker(designs[i],pos)).join('')}</div>`;
 }
 
 /* PAGE RENDER */
 function pageHTML(index){
  const p=pages[index]||blankPage();
- const content=p.photos.length?p.photos.map((raw,i)=>{
-  const ph=normalizePhoto(raw,i);
-  return `<div class="photo-frame" data-border="${ph.border}" data-doodle="${ph.doodle}" style="--pc:${ph.color}"><img src="${ph.src}" alt="Memory photo">${doodleMarkup(ph.doodle)}</div>`;
- }).join(''):'<div class="empty">your memory goes here ♡</div>';
- return `<div class="page-inner"><div class="photos layout-${p.layout}">${content}</div>${p.date?`<div class="date">${esc(p.date)}</div>`:''}${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}<div class="number">${index+1}</div></div>`;
+
+ const content=p.photos.length
+  ?p.photos.map((raw,i)=>{
+    const ph=normalizePhoto(raw,i);
+    return `<div class="photo-frame" data-border="${ph.border}" data-doodle="${ph.doodle}" style="--pc:${ph.color}">
+      ${ph.src?`<img src="${ph.src}" alt="Memory photo">`:''}
+      ${doodleMarkup(ph.doodle)}
+     </div>`;
+   }).join('')
+  :`<div class="empty"><div><span>your memory</span><span>goes here</span><span class="empty-heart">♡</span></div></div>`;
+
+ return `<div class="page-inner">
+  <div class="photos ${p.photos.length?'layout-'+p.layout:''}">${content}</div>
+  ${p.date?`<div class="date">${esc(p.date)}</div>`:''}
+  ${p.caption?`<div class="caption">${esc(p.caption)}</div>`:''}
+  <div class="number">${index+1}</div>
+ </div>`;
 }
+
 function render(){
- const book=document.getElementById('book'),left=document.getElementById('leftPage'),right=document.getElementById('rightPage');
+ const book=document.getElementById('book');
+ const left=document.getElementById('leftPage');
+ const right=document.getElementById('rightPage');
+
  book.classList.toggle('cover-mode',spread===-1);
+
  if(spread===-1){
-  left.innerHTML='';right.innerHTML=coverHTML();
+  left.innerHTML='';
+  right.innerHTML=coverHTML();
   document.getElementById('pageInfo').textContent='Cover ♡';
   document.getElementById('nextBtn').textContent='Flip cover →';
   document.querySelector('.hint').textContent='Flip the cover to begin your memories ♡';
@@ -350,6 +575,7 @@ function render(){
   document.getElementById('nextBtn').textContent='Next →';
   document.querySelector('.hint').textContent='24 little pages filled with memories ♡';
  }
+
  document.getElementById('prevBtn').disabled=spread===-1;
  document.getElementById('nextBtn').disabled=spread>=22;
 }
@@ -359,8 +585,11 @@ function turnPage(dir){
  if(turning)return;
  if(dir==='next'&&spread>=22)return;
  if(dir==='prev'&&spread===-1)return;
+
  turning=true;
- const next=dir==='next',flip=document.getElementById(next?'flipNext':'flipPrev');
+ const next=dir==='next';
+ const flip=document.getElementById(next?'flipNext':'flipPrev');
+
  if(next&&spread===-1){
   document.getElementById('nextFront').innerHTML=coverHTML();
   document.getElementById('nextBack').innerHTML=pageHTML(0);
@@ -374,128 +603,231 @@ function turnPage(dir){
   document.getElementById('prevFront').innerHTML=pageHTML(spread);
   document.getElementById('prevBack').innerHTML=pageHTML(spread-1);
  }
+
  flip.className='flip '+dir;
  void flip.offsetWidth;
  flip.classList.add('go');
+
  flip.addEventListener('animationend',function(){
   if(next&&spread===-1)spread=0;
   else if(!next&&spread===0)spread=-1;
   else spread+=next?2:-2;
+
   flip.className='flip '+dir;
-  turning=false;render();
+  turning=false;
+  render();
  },{once:true});
 }
 
 /* EDITOR */
-function editCurrent(){if(spread===-1)editCover();else openEditor(spread)}
+function editCurrent(){
+ if(spread===-1)editCover();
+ else openEditor(spread);
+}
+
 function openEditor(i){
  editingIndex=i;
  const p=pages[i],parsed=parseDate(p.date);
+
  document.getElementById('monthInput').value=parsed.month;
  fillDays();
  document.getElementById('dayInput').value=parsed.day;
  document.getElementById('captionInput').value=p.caption;
+
  selectedLayout=p.layout;
- renderLayouts();showPhotoList();
+ renderLayouts();
+ showPhotoList();
+ document.getElementById('photoInput').value='';
  document.getElementById('editor').classList.add('show');
 }
+
 function closeEditor(){document.getElementById('editor').classList.remove('show')}
+
 function parseDate(value){
  const m=String(value||'').match(/^([A-Za-z]+)\s+(\d{1,2})(?:,?\s*2027)?$/);
  if(!m)return {month:'',day:''};
  const month=monthNames.find(x=>x.toLowerCase()===m[1].toLowerCase());
  return {month:month||'',day:month?m[2]:''};
 }
+
 function fillDays(){
- const month=document.getElementById('monthInput').value,daySelect=document.getElementById('dayInput'),old=daySelect.value;
+ const month=document.getElementById('monthInput').value;
+ const daySelect=document.getElementById('dayInput');
+ const old=daySelect.value;
  const count=month?new Date(2027,monthNames.indexOf(month)+1,0).getDate():31;
- daySelect.innerHTML='<option value="">Day</option>'+Array.from({length:count},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
+ daySelect.innerHTML='<option value="">Day</option>'+
+  Array.from({length:count},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+
  if(Number(old)<=count)daySelect.value=old;
 }
+
 document.getElementById('monthInput').addEventListener('change',fillDays);
+
 function renderLayouts(){
- document.getElementById('layoutOptions').innerHTML=layouts.map(([id,name,desc,n])=>`<button class="layout-choice ${selectedLayout===id?'selected':''}" onclick="chooseLayout('${id}')"><div class="layout-icon ${id}">${Array.from({length:n},()=>'<i></i>').join('')}</div><b>${name}</b><br>${desc}</button>`).join('');
+ document.getElementById('layoutOptions').innerHTML=layouts.map(([id,name,desc,n])=>
+  `<button type="button" class="layout-choice ${selectedLayout===id?'selected':''}" onclick="chooseLayout('${id}')">
+   <div class="layout-icon ${id}">${Array.from({length:n},()=>'<i></i>').join('')}</div>
+   <b>${name}</b><br>${desc}
+  </button>`
+ ).join('');
 }
-function chooseLayout(id){selectedLayout=id;renderLayouts()}
+
+function chooseLayout(id){
+ selectedLayout=id;
+ renderLayouts();
+}
+
 function showPhotoList(){
  document.getElementById('photoList').innerHTML=pages[editingIndex].photos.map((raw,i)=>{
   const p=normalizePhoto(raw,i);
+
   return `<div class="photo-item">
-   <div class="photo-thumb" data-border="${p.border}" style="--pc:${p.color}"><img src="${p.src}" alt="Photo preview"></div>
+   <div class="photo-thumb" data-border="${p.border}" style="--pc:${p.color}">
+    ${p.src?`<img src="${p.src}" alt="Photo preview">`:''}
+   </div>
    <div class="photo-controls">
     <label>Border pattern</label>
-    <select onchange="setPhoto(${i},'border',this.value)">${borders.map(([v,n])=>`<option value="${v}" ${p.border===v?'selected':''}>${n}</option>`).join('')}</select>
+    <select onchange="setPhoto(${i},'border',this.value)">
+     ${borders.map(([v,n])=>`<option value="${v}" ${p.border===v?'selected':''}>${n}</option>`).join('')}
+    </select>
+
     <label>Border color</label>
     <input type="color" value="${p.color}" onchange="setPhoto(${i},'color',this.value)">
+
     <label>Sticker design</label>
-    <select onchange="setPhoto(${i},'doodle',this.value)">${doodles.map(([v,n])=>`<option value="${v}" ${p.doodle===v?'selected':''}>${n}</option>`).join('')}</select>
+    <select onchange="setPhoto(${i},'doodle',this.value)">
+     ${doodles.map(([v,n])=>`<option value="${v}" ${p.doodle===v?'selected':''}>${n}</option>`).join('')}
+    </select>
+
     <div class="photo-preview-stickers">${doodleMarkup(p.doodle)}</div>
    </div>
-   <button class="replace-photo" onclick="replacePhoto(${i})">↻ Replace photo</button>
-   <button class="remove-photo" onclick="removePhoto(${i})">Remove photo ×</button>
+   <button type="button" class="replace-photo" onclick="replacePhoto(${i})">↻ Replace photo</button>
+   <button type="button" class="remove-photo" onclick="removePhoto(${i})">Remove photo ×</button>
   </div>`;
  }).join('');
 }
-function setPhoto(i,key,value){pages[editingIndex].photos[i][key]=value;showPhotoList()}
-function removePhoto(i){pages[editingIndex].photos.splice(i,1);showPhotoList()}
+
+function setPhoto(i,key,value){
+ pages[editingIndex].photos[i][key]=value;
+ showPhotoList();
+}
+
+function removePhoto(i){
+ pages[editingIndex].photos.splice(i,1);
+ showPhotoList();
+}
+
 function replacePhoto(i){
- const input=document.createElement('input');input.type='file';input.accept='image/*';
+ const input=document.createElement('input');
+ input.type='file';
+ input.accept='image/*';
+
  input.onchange=async()=>{
   if(!input.files[0])return;
-  try{pages[editingIndex].photos[i].src=await resizeImage(input.files[0]);showPhotoList()}
-  catch(e){alert('Could not replace photo.')}
+  try{
+   pages[editingIndex].photos[i].src=await resizeImage(input.files[0]);
+   showPhotoList();
+  }catch(e){alert('Could not replace photo.')}
  };
+
  input.click();
 }
+
 document.getElementById('photoInput').addEventListener('change',async function(){
- const files=Array.from(this.files||[]),arr=pages[editingIndex].photos,allowed=files.slice(0,5-arr.length);
+ const files=Array.from(this.files||[]);
+ const arr=pages[editingIndex].photos;
+ const allowed=files.slice(0,5-arr.length);
+
  if(files.length>allowed.length)alert('Maximum of 5 photos per page!');
+
  for(const f of allowed){
-  try{arr.push({src:await resizeImage(f),border:'stitched',color:colors[arr.length%colors.length],doodle:'fruit'});showPhotoList()}
-  catch(e){alert('Could not add photo.')}
+  try{
+   arr.push({
+    src:await resizeImage(f),
+    border:'stitched',
+    color:colors[arr.length%colors.length],
+    doodle:'fruit'
+   });
+   showPhotoList();
+  }catch(e){alert('Could not add photo.')}
  }
  this.value='';
 });
+
 function savePage(){
- const p=pages[editingIndex],month=document.getElementById('monthInput').value,day=document.getElementById('dayInput').value;
+ const p=pages[editingIndex];
+ const month=document.getElementById('monthInput').value;
+ const day=document.getElementById('dayInput').value;
+
  p.date=month&&day?`${month} ${day}, 2027`:'';
  p.caption=document.getElementById('captionInput').value.trim();
- p.layout=selectedLayout;p.photos=p.photos.map(normalizePhoto);
- save();closeEditor();render();
+ p.layout=selectedLayout;
+ p.photos=p.photos.map(normalizePhoto);
+
+ save();
+ closeEditor();
+ render();
 }
 
 /* BACKUP AND RESTORE */
 function backup(){
- const blob=new Blob([JSON.stringify({pages,cover})],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download='2027-with-heart-backup.json';a.click();
+ const blob=new Blob([JSON.stringify({pages,cover})],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;
+ a.download='2027-with-heart-backup.json';
+ a.click();
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
 function restoreBackup(event){
- const f=event.target.files[0];if(!f)return;
+ const f=event.target.files[0];
+ if(!f)return;
+
  const r=new FileReader();
  r.onload=()=>{
   try{
-   const d=JSON.parse(r.result),list=Array.isArray(d)?d:d.pages;
+   const d=JSON.parse(r.result);
+   const list=Array.isArray(d)?d:d.pages;
    if(!Array.isArray(list))throw Error();
+
    pages=list.slice(0,TOTAL).map(normalizePage);
    while(pages.length<TOTAL)pages.push(blankPage());
-   if(d.cover){cover={...cover,...d.cover};saveCoverData()}
-   spread=-1;save();render();alert('Your album backup has been restored ♡');
+
+   if(d.cover){
+    cover={...cover,...d.cover};
+    saveCoverData();
+   }
+
+   spread=-1;
+   save();
+   render();
+   alert('Your album backup has been restored ♡');
   }catch(e){alert('Invalid backup file.')}
   event.target.value='';
  };
  r.readAsText(f);
 }
-document.getElementById('editor').addEventListener('click',e=>{if(e.target.id==='editor')closeEditor()});
-document.getElementById('coverEditor').addEventListener('click',e=>{if(e.target.id==='coverEditor')closeCover()});
+
+document.getElementById('editor').addEventListener('click',e=>{
+ if(e.target.id==='editor')closeEditor();
+});
+document.getElementById('coverEditor').addEventListener('click',e=>{
+ if(e.target.id==='coverEditor')closeCover();
+});
 
 /* SWIPE */
 let touchX=0;
-document.getElementById('book').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+document.getElementById('book').addEventListener('touchstart',e=>{
+ touchX=e.changedTouches[0].screenX;
+},{passive:true});
+
 document.getElementById('book').addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].screenX-touchX;
  if(Math.abs(dx)>45)turnPage(dx<0?'next':'prev');
 },{passive:true});
+
 load();
 </script>
 </body>
