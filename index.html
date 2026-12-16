@@ -61,28 +61,19 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .number{position:absolute;z-index:33;bottom:7px;font-size:10px;color:#a58cae}
 .left .number{left:9px}
 .right .number{right:9px}
- /* KEEP PAGE NUMBERS IN THE CORRECT CORNER DURING FLIPS */
-
-/* Forward flip */
-.flip.next .front .number {
-  right: 9px;
-  left: auto;
+ /* PAGE NUMBERS: FIX FLIP POSITION */
+.flip.next .flip-face.front .page-inner .number,
+.flip.next .flip-face.back .page-inner .number {
+  right: 9px !important;
+  left: auto !important;
+  bottom: 7px !important;
 }
 
-.flip.next .back .number {
-  right: 9px;
-  left: auto;
-}
-
-/* Backward flip */
-.flip.prev .front .number {
-  left: 9px;
-  right: auto;
-}
-
-.flip.prev .back .number {
-  left: 9px;
-  right: auto;
+.flip.prev .flip-face.front .page-inner .number,
+.flip.prev .flip-face.back .page-inner .number {
+  left: 9px !important;
+  right: auto !important;
+  bottom: 7px !important;
 }
 .edit-page{
  position:absolute;right:8px;top:8px;z-index:35;border:0;
