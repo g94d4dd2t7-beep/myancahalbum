@@ -6,218 +6,341 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>myancahalbum ♡</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
 
 *{box-sizing:border-box}
 body{
- margin:0;padding:25px 12px 45px;
- font-family:'DM Sans',sans-serif;color:#684d79;
- background:linear-gradient(135deg,#fce4f1,#eadfff,#f9e8f5);
- min-height:100vh
+ margin:0;min-height:100vh;
+ background:radial-gradient(circle at top,#fff5fc,#eadcf9 55%,#d9c5ef);
+ color:#684d78;font-family:'DM Sans',sans-serif;
 }
-header{text-align:center;margin-bottom:22px}
-h1{font:700 clamp(2rem,6vw,3.2rem) 'Playfair Display',serif;color:#956db7;margin:5px}
-header p{color:#a17eae}
-button,select,input,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:25px;padding:11px 17px;background:#a982cb;color:white;font-weight:bold}
-button.pink{background:#e9adce}
-button.light{background:white;color:#906da9}
-.toolbar{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:18px}
-.book{max-width:850px;margin:auto;background:#fffaff;border:9px solid #c7a8df;border-radius:17px;padding:22px;box-shadow:0 18px 40px #87649a55;transition:.3s}
-.book.turn{transform:rotateY(-5deg)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.title{font:600 1.4rem 'Playfair Display',serif;color:#936eae;border:0;border-bottom:1px dashed #d8b9e8;background:transparent;width:70%;padding:8px}
-.count{font-size:12px;background:#f5e7fa;padding:8px 12px;border-radius:20px}
-.photos{display:grid;gap:12px;margin-top:18px}
-.photos.one{grid-template-columns:1fr}
-.photos.two,.photos.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-.photos.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.photos.three .card:first-child{grid-row:span 2}
-.photos.five{grid-template-columns:repeat(6,minmax(0,1fr))}
-.photos.five .card:nth-child(-n+2){grid-column:span 3}
-.photos.five .card:nth-child(n+3){grid-column:span 2}
-.card{background:white;border:1px solid #ead9ef;padding:8px;border-radius:12px;min-width:0;box-shadow:0 4px 12px #b58bc51c}
-.card img{width:100%;height:190px;object-fit:cover;border-radius:8px;display:block;background:#f5eafa}
-.photos.one .card img{height:350px}
-.photos.three .card:first-child img{height:100%;min-height:220px}
-.photos.five .card img{height:130px}
-.card input,.card textarea{width:100%;margin-top:7px;padding:8px;border:0;border-radius:7px;background:#fff4fa;color:#765987;font-size:13px}
-.card textarea{min-height:55px;resize:vertical}
-.remove{background:#f8e3ef;color:#a25d84;padding:6px 10px;font-size:12px;margin-top:7px}
-.empty{min-height:300px;display:grid;place-items:center;text-align:center;border:2px dashed #d8bce9;border-radius:14px;color:#a184b6;padding:20px;margin-top:18px}
-.empty strong{display:block;font:600 1.4rem 'Playfair Display';margin-bottom:8px}
-.note{width:100%;margin-top:17px;border:1px dashed #d9c1e8;border-radius:10px;padding:12px;background:#fff8fd;color:#765987}
-.settings,.controls{max-width:850px;margin:15px auto;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
-.settings{background:#ffffffaa;padding:13px;border-radius:15px}
-select{border:1px solid #dac3e9;border-radius:20px;padding:9px;color:#765987;background:white}
-input[type=file]{display:none}
-.hint{text-align:center;font-size:12px;color:#987da9;margin-top:17px}
-@media(max-width:550px){
- .book{padding:12px;border-width:5px}
- .card{padding:5px}
- .card img{height:140px}
- .photos.one .card img{height:260px}
- .photos.five .card img{height:105px}
+header{text-align:center;padding:24px 12px 8px}
+h1{font:italic 34px 'Playfair Display',serif;margin:0;color:#9466a9}
+header p{font-size:12px;letter-spacing:2px;color:#a47db3}
+.toolbar{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:12px}
+button,.upload-label,select{
+ border:1px solid #e5cbea;background:#fff8ff;color:#865e9a;
+ border-radius:20px;padding:9px 14px;font:600 12px 'DM Sans';cursor:pointer;
+}
+button:hover,.upload-label:hover{background:#f3e4fa}
+button:disabled{opacity:.35;cursor:not-allowed}
+.book-wrap{width:min(950px,96vw);margin:12px auto 20px;padding:10px}
+.book{
+ position:relative;display:flex;width:100%;aspect-ratio:1.45;
+ min-height:340px;max-height:620px;
+ background:#fff8f7;border-radius:7px 18px 18px 7px;
+ box-shadow:0 18px 45px #8e6aa64a,0 3px 8px #8e6aa633;
+ perspective:1800px;overflow:hidden;
+}
+.book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;
+ background:linear-gradient(90deg,#d8c4db,#fff,#d8c4db);z-index:5}
+.page{
+ width:50%;height:100%;position:relative;overflow:hidden;
+ padding:clamp(12px,3vw,28px);
+ background:linear-gradient(110deg,#fffdfc,#fff6fc);
+}
+.page.left{border-right:1px solid #eadbea}
+.page.right{border-left:1px solid #f3e6f2}
+.page-inner{height:100%;display:flex;flex-direction:column;gap:9px}
+.page-number{font-size:10px;letter-spacing:2px;color:#c09ac8;text-align:center}
+.page-title{
+ width:100%;border:0;border-bottom:1px dashed #e5cbe8;
+ background:transparent;text-align:center;color:#9569a2;
+ font:italic clamp(16px,2.4vw,23px) 'Playfair Display';
+ outline:none;padding:5px;
+}
+.date{
+ border:0;border-bottom:1px solid #eedcf0;background:transparent;
+ text-align:center;color:#ad83b8;font:12px 'DM Sans';padding:5px;
+}
+.caption{
+ resize:none;width:100%;min-height:45px;max-height:75px;
+ border:0;background:#fff7fc;border-radius:10px;padding:9px;
+ color:#80618d;font:12px 'DM Sans';outline:none;
+}
+.photos{flex:1;min-height:0;display:grid;gap:7px;overflow:hidden}
+.photos.one{grid-template-columns:1fr;grid-template-rows:1fr}
+.photos.two{grid-template-columns:1fr 1fr;grid-template-rows:1fr}
+.photos.three{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.photos.three .photo:first-child{grid-column:span 2}
+.photos.four{grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.photos.five{grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr}
+.photos.five .photo:nth-child(-n+2){grid-column:span 3}
+.photos.five .photo:nth-child(n+3){grid-column:span 2}
+.photo{
+ position:relative;min-width:0;min-height:0;border-radius:8px;
+ overflow:hidden;background:#f4e6f5;border:2px solid white;
+ box-shadow:0 2px 7px #b79ac333;
+}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo button{
+ position:absolute;top:4px;right:4px;padding:3px 7px;
+ background:#fff9;border:0;color:#80558d;font-size:11px;
+}
+.empty{
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;color:#c09bc8;font:italic 14px 'Playfair Display';
+ border:1px dashed #dfc5e5;border-radius:10px;padding:10px;
+}
+.page-bottom{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.page-bottom small{font-size:9px;color:#c19cc9}
+.page-bottom select{padding:5px 8px;font-size:10px;max-width:125px}
+.add-photos{font-size:10px;padding:7px 10px}
+.flip-sheet{
+ position:absolute;top:0;bottom:0;left:50%;width:50%;z-index:10;
+ transform-style:preserve-3d;transform-origin:left center;
+ display:none;
+}
+.flip-sheet.go{display:block;animation:turn .7s ease-in-out forwards}
+.flip-sheet.back{left:0;transform-origin:right center}
+.flip-sheet.back.go{animation:turnBack .7s ease-in-out forwards}
+.flip-face{
+ position:absolute;inset:0;backface-visibility:hidden;
+ background:#fff8fc;border:1px solid #ead9ec;
+ padding:clamp(12px,3vw,28px);overflow:hidden;
+}
+.flip-face.rear{transform:rotateY(180deg)}
+@keyframes turn{to{transform:rotateY(-180deg)}}
+@keyframes turnBack{from{transform:rotateY(-180deg)}to{transform:rotateY(0)}}
+.cover{
+ position:absolute;inset:0;z-index:20;background:linear-gradient(135deg,#d9b9ec,#f7cde7);
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ text-align:center;color:white;cursor:pointer;
+ border:10px solid #fff5fa;box-shadow:inset 0 0 0 2px #ffffff88;
+}
+.cover h2{font:italic clamp(30px,6vw,54px) 'Playfair Display';margin:10px}
+.cover p{letter-spacing:3px;font-size:11px}
+.cover span{font-size:35px}
+.hint{text-align:center;font-size:11px;color:#a17bb0;margin:8px}
+#fileInput{display:none}
+@media(max-width:600px){
+ header{padding-top:17px}
+ h1{font-size:28px}
+ .book-wrap{padding:3px;width:100%}
+ .book{min-height:380px;aspect-ratio:.94;border-radius:5px 12px 12px 5px}
+ .page{padding:10px 8px}
+ .page-inner{gap:6px}
+ .page-title{font-size:15px}
+ .date{font-size:10px}
+ .caption{font-size:10px;min-height:40px;padding:6px}
+ .page-bottom{flex-wrap:wrap;justify-content:center}
+ .page-bottom select{max-width:90px}
+ .add-photos{font-size:9px;padding:6px}
+ .page-number{font-size:8px}
 }
 </style>
 </head>
 <body>
 <header>
-<h1>myancahalbum ♡</h1>
-<p>a little book of our favorite memories ✧</p>
+ <h1>myancahalbum ♡</h1>
+ <p>A LITTLE BOOK OF OUR MEMORIES</p>
 </header>
 
 <div class="toolbar">
-<button class="pink" id="addPage">＋ Add a page</button>
-<button id="addPhotos">♡ Add photos</button>
-<button class="light" id="backup">Save album backup</button>
-<button class="light" id="restore">Restore backup</button>
-<input type="file" id="files" accept="image/*" multiple>
-<input type="file" id="backupFile" accept=".json">
+ <button onclick="previous()">← Previous</button>
+ <button onclick="next()">Next →</button>
+ <button onclick="addPage()">＋ Add page</button>
+ <button onclick="saveBackup()">♡ Backup</button>
+ <button onclick="document.getElementById('restore').click()">Restore</button>
+ <input id="restore" type="file" accept=".json" hidden onchange="restoreBackup(event)">
 </div>
 
-<div class="settings">
-<strong>Page layout:</strong>
-<select id="layout">
-<option value="one">1 photo · Solo</option>
-<option value="two">2 photos · Classic</option>
-<option value="three">3 photos · Trio</option>
-<option value="four">4 photos · Grid</option>
-<option value="five">5 photos · Collage</option>
-</select>
-<span class="count" id="limit">0 / 5 photos</span>
+<div class="book-wrap">
+ <div class="book" id="book">
+  <div class="page left" id="leftPage"></div>
+  <div class="page right" id="rightPage"></div>
+  <div class="flip-sheet" id="flipSheet">
+   <div class="flip-face" id="flipFront"></div>
+   <div class="flip-face rear" id="flipRear"></div>
+  </div>
+  <div class="cover" id="cover" onclick="openBook()">
+   <span>♡ ✿ ♡</span>
+   <h2>Our Little Memories</h2>
+   <p>OPEN ME TO SEE OUR STORY</p>
+   <span>✧</span>
+  </div>
+ </div>
 </div>
-
-<main class="book" id="book">
-<div class="top">
-<input class="title" id="pageTitle" value="little moments ♡">
-<span class="count" id="pageCount">Page 1 of 1</span>
-</div>
-<div class="photos two" id="photos"></div>
-<textarea class="note" id="note" rows="2" placeholder="Write a little note for this page..."></textarea>
-</main>
-
-<div class="controls">
-<button class="light" id="prev">← Back</button>
-<button class="pink" id="delete">Delete page</button>
-<button id="next">Next →</button>
-</div>
-<p class="hint">♡ Up to 5 photos per page · Unlimited pages · Made with love ♡</p>
+<p class="hint">♡ Tap Next or Previous to turn the pages ♡</p>
 
 <script>
-const KEY='myancahalbum_v1';
-const blank=()=>({title:'little moments ♡',note:'',layout:'two',photos:[]});
-let pages;
-try{pages=JSON.parse(localStorage.getItem(KEY))||[blank()]}catch(e){pages=[blank()]}
-if(!Array.isArray(pages)||!pages.length)pages=[blank()];
-let current=0;
-const $=id=>document.getElementById(id);
+const KEY='myancahalbum_flipbook_v1';
+let pages=[];
+let spread=0;
+let isOpen=false;
+let busy=false;
+
+function blank(){
+ return {title:'little moments ♡',date:'',caption:'',layout:'two',photos:[]};
+}
+function load(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(KEY));
+  if(Array.isArray(saved)&&saved.length) pages=saved;
+ }catch(e){}
+ if(!pages.length) pages=[blank(),blank()];
+ pages.forEach(p=>{
+  p.photos=p.photos||[];
+  p.title=p.title||'little moments ♡';
+  p.date=p.date||'';
+  p.caption=p.caption||'';
+  p.layout=p.layout||'two';
+ });
+}
 function save(){
  try{localStorage.setItem(KEY,JSON.stringify(pages))}
- catch(e){alert('Storage full! Save a backup and use smaller photos.')}
+ catch(e){alert('Storage is full. Please download a backup and use smaller photos.')}
+}
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function pageHTML(index,side){
+ if(index<0||index>=pages.length)
+  return '<div class="page-inner"><div class="empty" style="height:100%">♡ Add a page to begin ♡</div></div>';
+ const p=pages[index];
+ const photos=p.photos||[];
+ let photoHTML=photos.map((src,i)=>`
+  <div class="photo"><img src="${src}" alt="Memory ${i+1}">
+   <button onclick="removePhoto(${index},${i})">×</button>
+  </div>`).join('');
+ if(!photos.length) photoHTML='<div class="empty" style="grid-column:1/-1">♡<br>your memories go here<br>＋ Add photos</div>';
+ return `
+ <div class="page-inner">
+  <div class="page-number">♡ PAGE ${index+1} ♡</div>
+  <input class="page-title" aria-label="Page title" value="${esc(p.title)}"
+   onchange="edit(${index},'title',this.value)">
+  <input class="date" type="date" aria-label="Page date" value="${esc(p.date)}"
+   onchange="edit(${index},'date',this.value)">
+  <div class="photos ${p.layout}">${photoHTML}</div>
+  <textarea class="caption" aria-label="Page caption" placeholder="Write a little memory here ♡"
+   onchange="edit(${index},'caption',this.value)">${esc(p.caption)}</textarea>
+  <div class="page-bottom">
+   <label class="upload-label add-photos" for="upload${index}">＋ Photos (${photos.length}/5)</label>
+   <input id="upload${index}" type="file" accept="image/*" multiple hidden onchange="uploadPhotos(event,${index})">
+   <select aria-label="Photo layout" onchange="edit(${index},'layout',this.value)">
+    <option value="one" ${p.layout==='one'?'selected':''}>1 photo</option>
+    <option value="two" ${p.layout==='two'?'selected':''}>2 photos</option>
+    <option value="three" ${p.layout==='three'?'selected':''}>3 photos</option>
+    <option value="four" ${p.layout==='four'?'selected':''}>4 photos</option>
+    <option value="five" ${p.layout==='five'?'selected':''}>5 photos</option>
+   </select>
+   <button class="add-photos" onclick="deletePage(${index})">Delete</button>
+  </div>
+ </div>`;
 }
 function render(){
- let p=pages[current];
- $('pageTitle').value=p.title;
- $('note').value=p.note;
- $('layout').value=p.layout;
- $('pageCount').textContent=`Page ${current+1} of ${pages.length}`;
- $('limit').textContent=`${p.photos.length} / 5 photos`;
- $('prev').disabled=current===0;
- $('next').disabled=current===pages.length-1;
- const area=$('photos');
- area.className='photos '+p.layout;
- area.innerHTML='';
- if(!p.photos.length){
- area.innerHTML='<div class="empty"><div><strong>Your memories go here ♡</strong>Tap Add photos to begin!<br>Choose up to five pictures.</div></div>';
- return;
- }
- p.photos.forEach((photo,i)=>{
- const card=document.createElement('div');
- card.className='card';
- const img=document.createElement('img');
- img.src=photo.src;
- const date=document.createElement('input');
- date.type='date';date.value=photo.date||'';
- date.addEventListener('change',()=>{photo.date=date.value;save()});
- const caption=document.createElement('textarea');
- caption.placeholder='Write a caption ♡';
- caption.value=photo.caption||'';
- caption.addEventListener('input',()=>{photo.caption=caption.value;save()});
- const remove=document.createElement('button');
- remove.className='remove';remove.textContent='Remove photo ×';
- remove.onclick=()=>{p.photos.splice(i,1);save();render()};
- card.append(img,date,caption,remove);
- area.append(card);
+ document.getElementById('leftPage').innerHTML=pageHTML(spread-1,'left');
+ document.getElementById('rightPage').innerHTML=pageHTML(spread,'right');
+}
+function edit(i,key,value){pages[i][key]=value;save()}
+function openBook(){
+ isOpen=true;
+ document.getElementById('cover').style.display='none';
+ render();
+}
+function addPage(){
+ pages.push(blank());
+ if(!isOpen)openBook();
+ save();
+ if(pages.length%2===1) spread=pages.length-1;
+ else spread=pages.length-2;
+ render();
+}
+function deletePage(i){
+ if(pages.length<=2){alert('Keep at least two pages in your album ♡');return}
+ if(!confirm('Delete this page and its memories?'))return;
+ pages.splice(i,1);
+ spread=Math.min(spread,pages.length-1);
+ if(spread%2===1)spread--;
+ spread=Math.max(0,spread);
+ save();render();
+}
+function removePhoto(i,j){
+ pages[i].photos.splice(j,1);save();render();
+}
+function resizeImage(file){
+ return new Promise((resolve,reject)=>{
+  const reader=new FileReader();
+  reader.onload=()=>{
+   const img=new Image();
+   img.onload=()=>{
+    const scale=Math.min(1,1200/Math.max(img.width,img.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.round(img.width*scale);
+    canvas.height=Math.round(img.height*scale);
+    canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+    resolve(canvas.toDataURL('image/jpeg',.78));
+   };
+   img.onerror=reject;img.src=reader.result;
+  };
+  reader.onerror=reject;reader.readAsDataURL(file);
  });
 }
-$('pageTitle').oninput=e=>{pages[current].title=e.target.value;save()};
-$('note').oninput=e=>{pages[current].note=e.target.value;save()};
-$('layout').onchange=e=>{pages[current].layout=e.target.value;save();render()};
-$('addPage').onclick=()=>{
- pages.splice(current+1,0,blank());current++;save();render();
-};
-$('addPhotos').onclick=()=>{
- if(pages[current].photos.length>=5)return alert('Maximum 5 photos per page! Add another page ♡');
- $('files').click();
-};
-$('files').onchange=async e=>{
- const p=pages[current];
- const selected=Array.from(e.target.files).slice(0,5-p.photos.length);
- for(const file of selected){
- if(!file.type.startsWith('image/'))continue;
- const src=await compress(file);
- p.photos.push({src,date:'',caption:''});
+async function uploadPhotos(event,i){
+ const files=Array.from(event.target.files||[]);
+ const remaining=5-pages[i].photos.length;
+ if(files.length>remaining)alert('You can add only '+remaining+' more photo(s) to this page.');
+ for(const file of files.slice(0,remaining)){
+  if(!file.type.startsWith('image/'))continue;
+  try{pages[i].photos.push(await resizeImage(file))}
+  catch(e){alert('Could not load one of your photos.')}
  }
- save();render();e.target.value='';
-};
-function compress(file){
- return new Promise((resolve,reject)=>{
+ save();render();
+}
+function next(){
+ if(busy)return;
+ if(spread+2>=pages.length){alert('You reached the last spread! Tap Add page to continue ♡');return}
+ turnPage('next');
+}
+function previous(){
+ if(busy||spread===0)return;
+ turnPage('previous');
+}
+function turnPage(direction){
+ busy=true;
+ const sheet=document.getElementById('flipSheet');
+ const front=document.getElementById('flipFront');
+ const rear=document.getElementById('flipRear');
+ sheet.className='flip-sheet';
+ if(direction==='next'){
+  front.innerHTML=pageHTML(spread,'right');
+  rear.innerHTML=pageHTML(spread+1,'left');
+  sheet.classList.remove('back');
+ }else{
+  front.innerHTML=pageHTML(spread-1,'left');
+  rear.innerHTML=pageHTML(spread-2,'right');
+  sheet.classList.add('back');
+ }
+ void sheet.offsetWidth;
+ sheet.classList.add('go');
+ setTimeout(()=>{
+  spread+=direction==='next'?2:-2;
+  render();
+  sheet.className='flip-sheet';
+  busy=false;
+ },720);
+}
+function saveBackup(){
+ const blob=new Blob([JSON.stringify(pages)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='myancahalbum-backup.json';a.click();
+ URL.revokeObjectURL(a.href);
+}
+function restoreBackup(event){
+ const file=event.target.files[0];if(!file)return;
  const reader=new FileReader();
  reader.onload=()=>{
- const image=new Image();
- image.onload=()=>{
- const scale=Math.min(1,1200/Math.max(image.width,image.height));
- const canvas=document.createElement('canvas');
- canvas.width=image.width*scale;canvas.height=image.height*scale;
- canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
- resolve(canvas.toDataURL('image/jpeg',.78));
+  try{
+   const data=JSON.parse(reader.result);
+   if(!Array.isArray(data)||!data.length)throw Error();
+   pages=data;pages.forEach(p=>{p.photos=p.photos||[]});
+   spread=0;save();openBook();render();alert('Album restored ♡');
+  }catch(e){alert('That backup file is not valid.')}
  };
- image.onerror=reject;image.src=reader.result;
- };
- reader.onerror=reject;reader.readAsDataURL(file);
- });
+ reader.readAsText(file);
 }
-function turn(n){
- if(n<0||n>=pages.length)return;
- $('book').classList.add('turn');
- setTimeout(()=>{current=n;render();$('book').classList.remove('turn')},180);
-}
-$('prev').onclick=()=>turn(current-1);
-$('next').onclick=()=>turn(current+1);
-$('delete').onclick=()=>{
- if(!confirm('Delete this page and its photos?'))return;
- if(pages.length===1)pages[0]=blank();
- else{pages.splice(current,1);current=Math.min(current,pages.length-1)}
- save();render();
-};
-$('backup').onclick=()=>{
- const blob=new Blob([JSON.stringify(pages)],{type:'application/json'});
- const url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;
- a.download='myancahalbum-backup.json';a.click();
- URL.revokeObjectURL(url);
-};
-$('restore').onclick=()=>$('backupFile').click();
-$('backupFile').onchange=async e=>{
- try{
- const data=JSON.parse(await e.target.files[0].text());
- if(!Array.isArray(data)||!data.length||!data.every(p=>Array.isArray(p.photos)&&p.photos.length<=5))throw Error();
- pages=data;current=0;save();render();alert('Album restored! ♡');
- }catch(err){alert('Invalid backup file.')}
- e.target.value='';
-};
-render();
+load();render();
 </script>
 </body>
 </html>
