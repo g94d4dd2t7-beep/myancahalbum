@@ -44,16 +44,16 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 @keyframes turnNext{to{transform:rotateY(-180deg)}}
 @keyframes turnPrev{to{transform:rotateY(180deg)}}
 
-/* ONE CENTERED FRONT COVER */
+/* FRONT COVER */
 .book.cover-mode{width:min(480px,calc((100svh - 210px)*.75),50vw);aspect-ratio:3/4;grid-template-columns:1fr}
 .book.cover-mode .page.left{display:none}
 .book.cover-mode .page.right{grid-column:1;border-radius:9px;box-shadow:0 8px 18px #78628a20;padding:0}
 .book.cover-mode .book-shadow{display:none}
 .book.cover-mode .flip.next{width:100%;right:0;transform-origin:left center}
 .book.cover-mode .flip-face{padding:0}
-.cover-inside{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;background:#fffafd;border:0;overflow:hidden}
-.cover-inside:before{display:none}
-.cover-photo{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;object-fit:cover;border:0;border-radius:0;background:#fbf1f8}
+.cover-inside{position:absolute;inset:0;width:100%;height:100%;display:block;padding:0;margin:0;background:#fffafd;border:3px solid #e5a5c6;border-radius:9px;overflow:hidden}
+.cover-inside:before{content:"";display:block;position:absolute;inset:12px;border:2px dashed #e5a5c6;pointer-events:none;z-index:2}
+.cover-photo{display:block;position:absolute;inset:7% 8%;width:84%;height:86%;max-width:none;aspect-ratio:auto;object-fit:cover;border:5px solid #e5a5c6;border-radius:12px;background:#fbf1f8}
 .cover-photo.empty{display:flex;align-items:center;justify-content:center;color:#b99cbd;font:italic 18px 'Playfair Display',serif}
 .cover-inside .cover-date,.cover-inside h2,.cover-inside p{display:none}
 .cover-edit{position:absolute;z-index:10;right:8px;top:8px;border:0;border-radius:20px;background:#f7eafa;color:#987cac;padding:7px 11px;font-size:10px}
@@ -64,10 +64,12 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .photos{position:absolute;inset:0;width:100%;height:100%;display:grid;min-width:0;min-height:0;z-index:1;background:#fffafd}
 .photo-frame{position:relative;isolation:isolate;min-width:0;min-height:0;width:100%;height:100%;overflow:visible;background:var(--pc,#f6bfd5);border:2pt solid var(--pc,#f6bfd5);border-radius:5px}
 .photo-frame img{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px}
-.photo-frame[data-border="stitched"]{border:2pt solid var(--pc)}
-.photo-frame[data-border="stitched"]:after{content:"";position:absolute;inset:4px;border:1.5pt dashed var(--pc);pointer-events:none}
+
+/* THREE DISTINCT BORDER PATTERNS */
+.photo-frame[data-border="stitched"]{border:2pt dashed var(--pc)}
+.photo-frame[data-border="stitched"]:after{content:"";position:absolute;inset:4px;border:1pt dashed var(--pc);pointer-events:none;opacity:.8}
 .photo-frame[data-border="dotted"]{border:2pt dotted var(--pc)}
-.photo-frame[data-border="plain"]{border:0}
+.photo-frame[data-border="plain"]{border:2pt solid var(--pc)}
 .photos .empty{grid-area:1/1/-1/-1;display:flex;align-items:center;justify-content:center;background:#fdf9fd;color:#c4afcf;font:20px 'Playfair Display',serif;border:2pt dashed #e8d9eb}
 
 /* COLLAGE LAYOUTS */
@@ -92,7 +94,7 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .layout-left-strip{grid-template:1fr/1.3fr .7fr}
 .layout-right-strip{grid-template:1fr/.7fr 1.3fr}
 
-/* CUTE DOODLE STICKERS */
+/* DOODLE STICKERS */
 .photo-doodles{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible}
 .doodle-sticker{position:absolute;width:22px;height:22px;display:block}
 .doodle-sticker svg{width:100%;height:100%;display:block;overflow:visible}
@@ -142,9 +144,9 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 .photo-item{min-width:0;padding:7px;border:1px solid #eaddec;border-radius:12px;background:white}
 .photo-thumb{height:110px;border:2pt solid var(--pc);border-radius:5px;overflow:hidden}
 .photo-thumb img{width:100%;height:100%;object-fit:cover}
-.photo-thumb[data-border="stitched"]{border:2pt solid var(--pc);outline:1.5pt dashed var(--pc);outline-offset:-5px}
+.photo-thumb[data-border="stitched"]{border:2pt dashed var(--pc);outline:1pt dashed var(--pc);outline-offset:-5px}
 .photo-thumb[data-border="dotted"]{border:2pt dotted var(--pc)}
-.photo-thumb[data-border="plain"]{border:0}
+.photo-thumb[data-border="plain"]{border:2pt solid var(--pc)}
 .photo-controls{display:grid;gap:5px;margin-top:7px}
 .photo-controls label{font-size:10px;color:#987da7}
 .photo-controls select{width:100%;padding:7px;border:1px solid #eaddec;border-radius:7px;background:#fffafd;color:#806a98;font-size:11px}
@@ -173,7 +175,6 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
 </style>
 </head>
 <body>
-
 <header><h1>2027 ♡</h1><div class="subtitle">another 12 months of myancah</div></header>
 <div class="toolbar">
  <button class="btn primary" onclick="editCurrent()">✎ Edit current page</button>
@@ -182,7 +183,6 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
  <button class="btn" onclick="document.getElementById('restoreFile').click()">Restore backup</button>
  <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
 </div>
-
 <div class="book-area">
  <div class="book cover-mode" id="book">
   <div class="page left" id="leftPage"></div>
@@ -207,7 +207,6 @@ header h1{font:700 clamp(36px,7vw,53px) 'Playfair Display',serif;color:#c17fa8;m
   <div class="modal-actions"><button class="btn" onclick="closeCover()">Cancel</button><button class="btn primary" onclick="saveCover()">Save cover ♡</button></div>
  </div>
 </div>
-
 <div class="modal" id="editor">
  <div class="modal-box">
   <h2>Edit your page ♡</h2>
@@ -234,11 +233,7 @@ const layouts=[
  ['left-strip','Two photos','Large left + small right',2],
  ['right-strip','Two photos','Small left + large right',2]
 ];
-const borders=[
- ['dotted','Dotted'],
- ['stitched','Stitched'],
- ['plain','Plain']
-];
+const borders=[['dotted','Dotted'],['stitched','Stitched'],['plain','Plain']];
 const colors=['#bfd3ff','#f6bfd5','#c7edcf','#f8e9a9','#d9c6f2','#f4c6b5','#c5e5e7','#f2c7df'];
 const doodles=[
  ['fruit','Strawberry'],['flower','Flower'],['star','Sparkle'],['heart','Heart'],
@@ -359,9 +354,10 @@ function doodleMarkup(theme){
   teddy:'bow',envelope:'heart',music:'star'
  };
  const second=partners[theme]||'flower';
- const corners=[theme,second,second,theme];
- const positions=['tl','tr','br','bl'];
- return `<div class="photo-doodles">${corners.map((t,i)=>sticker(t,positions[i])).join('')}</div>`;
+ /* Explicit visual order: X-Y on top, Y-X on bottom */
+ const cornerDesigns={tl:theme,tr:second,bl:second,br:theme};
+ const positions=['tl','tr','bl','br'];
+ return `<div class="photo-doodles">${positions.map(pos=>sticker(cornerDesigns[pos],pos)).join('')}</div>`;
 }
 
 /* RENDER PAGES */
@@ -403,7 +399,6 @@ function turnPage(dir){
  turning=true;
  const next=dir==='next';
  const flip=document.getElementById(next?'flipNext':'flipPrev');
-
  if(next&&spread===-1){
   document.getElementById('nextFront').innerHTML=coverHTML();
   document.getElementById('nextBack').innerHTML=pageHTML(0);
@@ -417,11 +412,9 @@ function turnPage(dir){
   document.getElementById('prevFront').innerHTML=pageHTML(spread);
   document.getElementById('prevBack').innerHTML=pageHTML(spread-1);
  }
-
  flip.className='flip '+dir;
  void flip.offsetWidth;
  flip.classList.add('go');
-
  flip.addEventListener('animationend',function finish(){
   if(next&&spread===-1)spread=0;
   else if(!next&&spread===0)spread=-1;
@@ -564,7 +557,6 @@ document.getElementById('book').addEventListener('touchend',e=>{
  const dx=e.changedTouches[0].screenX-touchX;
  if(Math.abs(dx)>45)turnPage(dx<0?'next':'prev');
 },{passive:true});
-
 load();
 </script>
 </body>
